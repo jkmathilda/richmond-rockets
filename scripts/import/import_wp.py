@@ -73,7 +73,94 @@ DEAD_EXTERNAL_IMAGES = (
     "https://www.viasport.ca/sites/default/files/Logos/viaSport-BCID-lockup-rgb-pos.jpg",
 )
 
+# Content corrections ("If anything collides, follow 2026-27 information": the website
+# manager's rule). Pages that present themselves as current but still carry text that
+# contradicts a 2026-27 source are corrected here, after cleaning. Each patch replaces
+# `old` (exact cleaned HTML, must occur exactly once) with `new`; the import stops with an
+# error if `old` is no longer found, so a changed snapshot is never patched blindly.
+# Only current pages are patched: dated posts and past-season pages stay as they were.
+# The original wording stays in snapshot/api/pages.json. WordPress HTML often contains
+# non-breaking spaces: write them as   in `old`. The applied patches are listed in
+# last-run.json ("contentPatches").
+CONTENT_PATCHES = [
+    {
+        "path": "/membership-fees/",
+        "old": '<td width="108"><strong>Beginner/New<br />\nGroup 1**\u00a0</strong></td>',
+        "new": '<td width="108"><strong>Beginner/Development<br />\nGroup 1**\u00a0</strong></td>',
+        "reason": "Group 1 name in the lesson table.",
+        "source": "/practices/ 2026-2027 Fall/Winter schedule: 'Group 1 Beginner/Development'.",
+    },
+    {
+        "path": "/membership-fees/",
+        "old": ('<div>3:30-4:15 Gr 1A</div>\n<div>4:15-5:00 Gr 1B</div>\n</td>\n'
+                '<td width="25"></td>\n<td width="148">2:30-3:30</td>'),
+        "new": '<div>4:00-5:00</div>\n</td>\n<td width="25"></td>\n<td width="148">2:30-4:00</td>',
+        "reason": "Sunday lesson times (old: Group 1A 3:30-4:15, Group 1B 4:15-5:00, Group 2 2:30-3:30).",
+        "source": "/practices/ 2026-2027 Fall/Winter schedule: Sunday Group 1 4:00-5:00 on-ice, "
+                  "Group 2 2:30-4:00 on-ice (one Group 1, no 1A/1B).",
+    },
+    {
+        "path": "/membership-fees/",
+        "old": ('<div>**Group 1 Sundays:\u00a0 Skaters will be placed in the appropriate skills group based on '
+                'the\u00a0Coach evaluation and Program Coordinator.</div>'),
+        "new": ('<div>**Group 1 skaters must have minimal fundamental skating skills, assessment is done during '
+                'Try-Speed Skating sessions.  Final group placement into Group 1 or Group 2 is determined by the '
+                'club following coach assessment for all skaters. Times shown are on-ice times; dryland times are '
+                'on the <a href="/practices/">Practice Schedule</a>.</div>'),
+        "reason": "The old footnote described Sunday sub-groups of Group 1 (1A/1B), which 2026-27 no longer has.",
+        "source": "/practices/ 2026-2027 schedule footnote (quoted) and its dryland times.",
+    },
+    {
+        "path": "/membership-fees/",
+        "old": ('<p>Parent volunteers are required to participate at the Richmond Rockets Oval Challenge interclub '
+                'meet in February and at least one of the Richmond Oval sanctioned events. A minimum of 16 hours '
+                '(per skater family) are required to fulfill your obligation to the Club. However, due to the '
+                'evolving provincial health guidelines and restrictions our volunteer coordinator will contact you '
+                'on required tasks and quantity of hours needed.</p>'),
+        "new": ('<p>For the Regular Season (Fall/Winter), a minimum of 20 hours (per skater family) is required to '
+                'fulfill your obligation to the Club. Our volunteer coordinator will contact you on required '
+                'tasks/volunteer activities and quantity of hours needed. See the '
+                '<a href="/volunteer-agreement/">RRSSC Volunteer Agreement</a>.</p>'),
+        "reason": "Minimum volunteer hours (old: 16 hours plus two mandatory events and a COVID-era caveat; "
+                  "the Agreement names no mandatory events).",
+        "source": "/volunteer-agreement/ (RRSSC Volunteer Agreement, 2026-10-26), quoted.",
+    },
+    {
+        "path": "/membership-fees/",
+        "old": ('<p><span style="color: #2a2a2a;"><span style="font-size: medium;"><em><strong>Please email '
+                '<a href="mailto:info@richmondrockets.org">info@richmondrockets.org</a> to arrange in advance'
+                '</strong> the introductory trial session(s).</em></span></span></p>'),
+        "new": ('<p><span style="color: #2a2a2a;"><span style="font-size: medium;"><em><strong>New skaters are '
+                'entered into the Waitlist system (<a href="/contact-us/">click here</a>).</strong> The Registrar '
+                'will contact you and send you a link to register for a 2-day Try Speed Skating session.'
+                '</em></span></span></p>'),
+        "reason": "How to get a Try Speed Skating trial (old: email info@ to arrange it in advance).",
+        "source": "/documents/ 'Fall 2026-2027 Regular Season Registration Process', step 2, quoted.",
+    },
+]
+
 PLACEHOLDER = '<div class="rr-form-placeholder" data-form="{}">This form is not yet available on the new site.</div>'
+
+
+def apply_content_patches(records):
+    """Apply CONTENT_PATCHES to the cleaned `html` of the records (pages, posts, ...) in place.
+    Stops the import if a patch's page is missing or its old text is not found exactly once."""
+    by_path = {}
+    for r in records:
+        by_path.setdefault(r["path"], []).append(r)
+    applied = []
+    for n, patch in enumerate(CONTENT_PATCHES, 1):
+        recs = by_path.get(patch["path"], [])
+        if len(recs) != 1:
+            sys.exit("CONTENT_PATCHES #%d: expected one page at %s, found %d" % (n, patch["path"], len(recs)))
+        rec = recs[0]
+        count = rec["html"].count(patch["old"])
+        if count != 1:
+            sys.exit("CONTENT_PATCHES #%d (%s): old text found %d times (expected 1); the snapshot has changed, "
+                     "review this patch.\n  old: %r" % (n, patch["path"], count, patch["old"][:160]))
+        rec["html"] = rec["html"].replace(patch["old"], patch["new"])
+        applied.append("%s: %s" % (patch["path"], patch["reason"]))
+    return applied
 
 
 def load(name):
@@ -604,6 +691,9 @@ def main():
                 v["where"] = info.get("Where")
                 v["openSpots"] = info.get("Open Volunteer Spots")
 
+    # ---- 2026-27 content corrections (CONTENT_PATCHES), before anything is written
+    patches_applied = apply_content_patches(out_pages + out_posts + out_vopps)
+
     # ---- write
     os.makedirs(DATA_OUT, exist_ok=True)
     for name, obj in (("pages.json", out_pages), ("posts.json", out_posts), ("categories.json", out_cats),
@@ -669,6 +759,7 @@ def main():
         "unreferencedUploads": {"files": len(unused), "bytes": unused_bytes, "pruned": bool(args.prune)},
         "excludedPages": {r["path"]: r["excluded"] for r in out_pages if r.get("excluded")},
         "formPlaceholders": cl.form_log,
+        "contentPatches": patches_applied,
         "unresolvedIdLinks": sorted(cl.unresolved_links),
         "emptyPages": [r["path"] for r in out_pages if not r["html"] and not r.get("excluded")],
         "validationProblems": problems,

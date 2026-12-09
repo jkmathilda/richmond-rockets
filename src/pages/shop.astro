@@ -2,12 +2,13 @@
 /** /shop/ : club merchandise from src/data/products.json. Ordering online is not available yet. */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProductGrid from '../components/ProductGrid.astro';
+import PageHeader from '../components/PageHeader.astro';
 import { products } from '../utils/content';
 ---
 
 <BaseLayout title="Shop">
+  <PageHeader title="Shop" />
   <div class="container content-main">
-    <h1 class="page-title">Shop</h1>
     <p class="notice">
       Online ordering is not available on the new site yet. For equipment purchases see the
       <a href="/store/">Store</a> page or <a href="/contact-us/">contact the club</a>.

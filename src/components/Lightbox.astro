@@ -130,12 +130,12 @@
     margin: 0;
     padding: 0;
     border: 0;
-    background: rgba(0, 0, 0, 0.92);
+    background: rgba(7, 22, 38, 0.96);
     color: #fff;
   }
 
   .rr-lightbox::backdrop {
-    background: rgba(0, 0, 0, 0.6);
+    background: rgba(7, 22, 38, 0.6);
   }
 
   html:has(.rr-lightbox[open]) {
@@ -157,11 +157,13 @@
     max-width: 100%;
     max-height: 100%;
     object-fit: contain;
+    border-radius: var(--radius-s);
   }
 
   .rr-lightbox figcaption {
     margin-top: 10px;
-    font-size: 1.5rem;
+    max-width: 60ch;
+    font-size: var(--step--1);
     text-align: center;
   }
 
@@ -179,12 +181,12 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 44px;
-    height: 44px;
+    width: 48px;
+    height: 48px;
     padding: 0;
-    border: 0;
+    border: 1px solid rgba(255, 255, 255, 0.25);
     border-radius: 50%;
-    background: rgba(0, 0, 0, 0.4);
+    background: rgba(10, 37, 64, 0.6);
     color: #fff;
     font-size: 34px;
     line-height: 1;
@@ -197,7 +199,7 @@
   }
 
   .rr-lightbox button:focus-visible {
-    outline: 2px solid #fff;
+    outline: 3px solid var(--color-focus-on-dark);
     outline-offset: 2px;
   }
 

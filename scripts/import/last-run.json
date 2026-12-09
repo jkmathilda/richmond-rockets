@@ -81,6 +81,13 @@
    "forminator-form-3770"
   ]
  },
+ "contentPatches": [
+  "/membership-fees/: Group 1 name in the lesson table.",
+  "/membership-fees/: Sunday lesson times (old: Group 1A 3:30-4:15, Group 1B 4:15-5:00, Group 2 2:30-3:30).",
+  "/membership-fees/: The old footnote described Sunday sub-groups of Group 1 (1A/1B), which 2026-27 no longer has.",
+  "/membership-fees/: Minimum volunteer hours (old: 16 hours plus two mandatory events and a COVID-era caveat; the Agreement names no mandatory events).",
+  "/membership-fees/: How to get a Try Speed Skating trial (old: email info@ to arrange it in advance)."
+ ],
  "unresolvedIdLinks": [
   "/?p=3530"
  ],

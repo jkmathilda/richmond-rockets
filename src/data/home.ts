@@ -1,10 +1,26 @@
 /**
- * Homepage content: the feature slides at the top, the intro block,
- * the affiliation logos and the sponsor tiers.
+ * Homepage content: the banner at the top, the welcome text and affiliation
+ * logos, and the sponsor tiers. The seven entry-point cards come from
+ * src/data/outline.ts; the "Rocket News" grid fills itself from the latest posts.
  *
  * Edit the text, links and image paths here. Images live under
  * public/wp/wp-content/uploads/ and are referenced by their site path.
  */
+
+/** Banner at the top of the homepage. */
+export const banner = {
+  title: 'Short Track Speed Skating at the Richmond Olympic Oval',
+  image: {
+    src: '/wp/wp-content/uploads/2024/07/IMG_8014-scaled.jpg',
+    width: 2560,
+    height: 1707,
+    alt: 'Rockets skaters racing on the short track at the Richmond Olympic Oval',
+  },
+  buttons: [
+    { label: 'Try Speed Skating', href: '/try-speed-skating/' },
+    { label: 'Programs & Schedule', href: '/programs/' },
+  ],
+};
 
 export interface Slide {
   title: string;
@@ -13,6 +29,10 @@ export interface Slide {
   image: string;
 }
 
+/**
+ * NOT SHOWN: the old homepage's feature slides (2026 events). Kept for reference;
+ * src/components/HeroSlider.astro can still display them (<HeroSlider slides={slides} />).
+ */
 export const slides: Slide[] = [
   {
     title: 'BC Short Track Championship 2026',
@@ -34,7 +54,11 @@ export const slides: Slide[] = [
   },
 ];
 
-/** Blue intro block under the slides. `html` values may contain simple HTML. */
+/**
+ * Welcome text and photo on the homepage (shown with `about` below the section
+ * cards). `html` values may contain simple HTML. `buttons` were part of the old
+ * homepage's blue intro block and are NOT SHOWN now (kept for reference).
+ */
 export const intro = {
   image: {
     src: '/wp/wp-content/uploads/2022/04/20220123_185359.jpg',
@@ -52,7 +76,7 @@ export const intro = {
   ],
 };
 
-/** "About the club" text and the affiliation logos beside it. */
+/** "About the club" text and the affiliation logos beside it (homepage, under the welcome text). */
 export const about = {
   html: `
     <p>Our club was founded in 2006 with the aim to provide training, coaching and social facilities for skaters and their families in the greater Richmond area of British Columbia, to allow speed skaters of all ages and abilities to develop, compete and enjoy the sport.</p>

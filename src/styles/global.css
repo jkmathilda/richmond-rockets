@@ -1,34 +1,124 @@
 /*
  * Site-wide styles: design tokens, reset, base typography, layout helpers,
- * buttons and shared pieces (pagination, post meta).
+ * buttons and shared pieces (page headers, pagination, post meta, notices).
+ *
+ * The look in one sentence: the club's red and blue on clean white and "ice"
+ * surfaces, deep navy for the frame (menu, footer, news), condensed italic
+ * headings that lean forward like a skater, and one recurring mark, the
+ * "lane stripe" (a slanted red bar and blue bar, see --stripe below).
  *
  * Sizes use rem with the root set to 10px-equivalent (62.5%), so 1.5rem = 15px.
  * Component-specific styles live next to their component in src/components/.
- * Styles for imported WordPress content live in content.css.
+ * Styles shared by the seven section pages live in sections.css; styles for
+ * imported WordPress content in content.css. Fonts are set up in fonts.css.
  */
 
 :root {
-  --color-text: rgba(0, 0, 0, 0.85);
-  --color-text-muted: rgba(0, 0, 0, 0.65);
-  --color-heading: rgba(0, 0, 0, 0.85);
-  --color-link: #006cd1;
-  --color-link-hover: #4d98df;
-  --color-title: #cc0000;
-  --color-topbar: #e14d43;
-  --color-brand-blue: #009eec;
-  --color-brand-red: #e2594e;
-  --color-button: #454545;
-  --color-button-hover: #323232;
-  --color-footer: #2b2b2b;
-  --color-page-edge: #454545;
-  --color-surface: #f5f5f5;
-  --color-border: rgba(0, 0, 0, 0.08);
+  /* ---------- Palette ----------
+     Red and blue come from the club logo and the old site. Use the roles
+     further down (--color-*) in components rather than these raw values. */
+  --red-50: #fdecec;
+  --red-100: #fbd3d4;
+  --red-500: #e8252c; /* the logo's rocket red: shapes and large areas */
+  --red-600: #d71f28; /* buttons and red bands (white text: 5.1:1) */
+  --red-700: #b3161e; /* hover, red text on light backgrounds */
 
-  --font-body: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --blue-50: #e9f6fd; /* "ice" surface */
+  --blue-100: #cdeafb;
+  --blue-300: #7fd0f7; /* light blue text on navy */
+  --blue-500: #009eec; /* the club's sky blue: shapes, stripes, accents */
+  --blue-600: #0077c8; /* buttons (white text: 4.7:1) */
+  --blue-700: #0068b0; /* links (5.8:1 on white) */
 
-  --container: 1040px;
-  --gutter: 20px;
-  --radius: 4px;
+  --navy-700: #164573;
+  --navy-800: #0e3358;
+  --navy-900: #0a2540; /* menu, footer, news band */
+
+  --ink-900: #0f1c2b; /* headings */
+  --ink-800: #1f2b3a; /* body text */
+  --ink-600: #4a5768; /* muted text (7.4:1) */
+  --ink-500: #5b6878; /* small muted text (5.7:1) */
+  --ink-300: #b8c2ce;
+  --ink-200: #d9e0e8;
+  --ink-150: #e6ebf1;
+  --ink-100: #eef2f6;
+  --ink-50: #f6f8fb;
+
+  --yellow-400: #ffd60a; /* the helmet yellow: focus ring on dark backgrounds only */
+
+  /* ---------- Colour roles ---------- */
+  --color-text: var(--ink-800);
+  --color-text-muted: var(--ink-600);
+  --color-text-subtle: var(--ink-500);
+  --color-heading: var(--ink-900);
+  --color-link: var(--blue-700);
+  --color-link-hover: var(--navy-800);
+  --color-brand-red: var(--red-600);
+  --color-brand-blue: var(--blue-500);
+  --color-accent: var(--red-600);
+  --color-primary: var(--blue-600);
+  --color-surface: #fff;
+  --color-surface-alt: var(--ink-50);
+  --color-surface-ice: var(--blue-50);
+  --color-surface-dark: var(--navy-900);
+  --color-on-dark: #fff;
+  --color-on-dark-muted: #b9c6d6;
+  --color-border: var(--ink-200);
+  --color-border-strong: var(--ink-300);
+  --color-focus: var(--blue-600);
+  --color-focus-on-dark: var(--yellow-400);
+
+  /* The lane stripe: a slanted red bar then a blue bar. Used as a background
+     on small decorative boxes (heading markers, card edges, footer edge). */
+  --stripe: linear-gradient(
+    110deg,
+    var(--red-500) 0 44%,
+    transparent 44% 56%,
+    var(--blue-500) 56% 100%
+  );
+
+  /* ---------- Type ---------- */
+  --font-body: 'Figtree', 'Figtree Fallback', 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Barlow Condensed', 'Barlow Condensed Fallback', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
+
+  /* Fluid type scale (min at 360px wide, max at about 1280px). */
+  --step--2: 1.3rem;
+  --step--1: 1.45rem;
+  --step-0: clamp(1.6rem, 1.52rem + 0.22vw, 1.75rem); /* body */
+  --step-1: clamp(1.85rem, 1.72rem + 0.36vw, 2.1rem);
+  --step-2: clamp(2.2rem, 1.95rem + 0.7vw, 2.7rem);
+  --step-3: clamp(2.7rem, 2.25rem + 1.25vw, 3.6rem);
+  --step-4: clamp(3.4rem, 2.6rem + 2.2vw, 5.2rem);
+  --step-5: clamp(3.8rem, 2.5rem + 3.6vw, 7rem);
+
+  /* Comfortable line length for running text. */
+  --measure: 68ch;
+
+  /* ---------- Space, shape, depth ---------- */
+  --space-3xs: 0.4rem;
+  --space-2xs: 0.8rem;
+  --space-xs: 1.2rem;
+  --space-s: 1.6rem;
+  --space-m: 2.4rem;
+  --space-l: 3.2rem;
+  --space-xl: 4.8rem;
+  --space-2xl: 6.4rem;
+  --space-section: clamp(5.6rem, 4rem + 4.5vw, 9.6rem); /* top/bottom of page bands */
+
+  --container: 1200px;
+  --gutter: clamp(16px, 4vw, 32px);
+
+  --radius-s: 4px;
+  --radius: 8px;
+  --radius-l: 14px;
+  --radius-pill: 999px;
+
+  --shadow-s: 0 1px 2px rgba(10, 37, 64, 0.06), 0 1px 3px rgba(10, 37, 64, 0.08);
+  --shadow-m: 0 2px 4px rgba(10, 37, 64, 0.05), 0 8px 20px rgba(10, 37, 64, 0.08);
+  --shadow-l: 0 4px 8px rgba(10, 37, 64, 0.06), 0 18px 40px rgba(10, 37, 64, 0.14);
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --duration: 180ms;
 }
 
 *,
@@ -42,16 +132,17 @@ html {
   -webkit-text-size-adjust: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
-  background-color: var(--color-page-edge);
+  background-color: var(--color-surface-dark);
   color: var(--color-text);
   font-family: var(--font-body);
-  font-size: 1.5rem;
-  line-height: 1.5;
+  font-size: var(--step-0);
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
 }
 
 h1,
@@ -62,7 +153,9 @@ h5,
 h6 {
   margin: 0;
   color: var(--color-heading);
-  font-weight: 400;
+  font-weight: 700;
+  line-height: 1.2;
+  text-wrap: balance;
 }
 
 p,
@@ -76,6 +169,10 @@ blockquote {
   padding: 0;
 }
 
+p {
+  text-wrap: pretty;
+}
+
 ul,
 ol {
   list-style: none;
@@ -84,15 +181,39 @@ ol {
 a {
   color: var(--color-link);
   text-decoration: none;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition:
+    color var(--duration) ease,
+    text-decoration-color var(--duration) ease;
+}
+
+/* Links inside running text are underlined (set on .prose and .entry-content). */
+.prose a:not(.button),
+.entry-content a:not(.button):not(.wp-block-button__link):not(.elementor-button):not(.wp-block-file__button) {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+}
+
+.prose a:not(.button):hover,
+.entry-content a:not(.button):not(.wp-block-button__link):not(.elementor-button):not(.wp-block-file__button):hover {
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 2px;
 }
 
 a:hover {
   color: var(--color-link-hover);
 }
 
+strong,
+b {
+  font-weight: 700;
+}
+
 :focus-visible {
-  outline: 2px solid var(--color-link);
+  outline: 3px solid var(--color-focus);
   outline-offset: 2px;
+  border-radius: 2px;
 }
 
 img {
@@ -106,12 +227,30 @@ table {
   border-spacing: 0;
 }
 
+::selection {
+  background-color: var(--blue-100);
+  color: var(--ink-900);
+}
+
+/* Dark bands: white text, yellow focus ring. */
+.on-dark {
+  color: var(--color-on-dark);
+}
+
+.on-dark :focus-visible {
+  outline-color: var(--color-focus-on-dark);
+}
+
 /* ---------- Helpers ---------- */
 
 .container {
-  max-width: var(--container);
+  max-width: calc(var(--container) + 2 * var(--gutter));
   margin-inline: auto;
   padding-inline: var(--gutter);
+}
+
+.container--narrow {
+  max-width: calc(880px + 2 * var(--gutter));
 }
 
 .visually-hidden {
@@ -128,8 +267,10 @@ table {
   top: -100px;
   left: 10px;
   z-index: 100;
-  padding: 8px 14px;
+  padding: 10px 16px;
+  border-radius: var(--radius);
   background: #fff;
+  box-shadow: var(--shadow-m);
   font-weight: 700;
 }
 
@@ -138,129 +279,295 @@ table {
 }
 
 .site-main {
-  background-color: #fff;
+  background-color: var(--color-surface);
 }
 
 /* Standard inner page spacing (single pages, posts, lists). */
 .content-main {
-  padding-block: 6%;
+  padding-block: var(--space-xl) var(--space-section);
 }
 
-/* ---------- Buttons ---------- */
+/* The lane stripe as a small mark (before headings, under titles). */
+.stripe-mark {
+  display: block;
+  width: 56px;
+  height: 7px;
+  background: var(--stripe);
+}
+
+/* ---------- Display headings ---------- */
+
+/* Condensed italic display type, used for page titles and big headings. */
+.display {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.005em;
+  line-height: 1.02;
+}
+
+/* ---------- Buttons ----------
+   .button               blue, the default
+   .button--primary      red, the main call to action
+   .button--ghost        white outline, on photos and dark bands */
 
 .button,
 .entry-content .wp-block-button__link,
 .entry-content input[type='submit'] {
-  display: inline-block;
-  padding: 5px 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: 44px;
+  padding: 0.5em 1.3em;
   border: 0;
   border-radius: var(--radius);
-  background-color: var(--color-button);
+  background-color: var(--color-primary);
   color: #fff;
-  font: inherit;
+  font-family: var(--font-display);
+  font-size: 1.8rem;
   font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
   text-align: center;
   text-decoration: none;
+  text-transform: uppercase;
   vertical-align: middle;
   cursor: pointer;
-  transition: background-color 0.2s ease-in-out;
+  transition:
+    background-color var(--duration) ease,
+    color var(--duration) ease,
+    box-shadow var(--duration) ease,
+    transform var(--duration) var(--ease);
 }
 
 .button:hover,
 .entry-content .wp-block-button__link:hover {
-  background-color: var(--color-button-hover);
+  background-color: var(--navy-800);
   color: #fff;
 }
 
-/* Buttons on coloured/photo backgrounds are square, as on the original site. */
-.on-dark .button {
-  border-radius: 0;
+.button:active {
+  transform: translateY(1px);
+}
+
+.button--primary {
+  background-color: var(--color-accent);
+}
+
+.button--primary:hover {
+  background-color: var(--red-700);
+}
+
+.button--ghost {
+  background-color: rgba(10, 37, 64, 0.25);
+  box-shadow: inset 0 0 0 2px #fff;
+}
+
+.button--ghost:hover {
+  background-color: #fff;
+  color: var(--navy-900);
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+/* An arrow that nudges forward on hover (decorative, add aria-hidden). */
+.arrow {
+  display: inline-block;
+  transition: transform var(--duration) var(--ease);
+}
+
+a:hover > .arrow {
+  transform: translateX(3px);
 }
 
 /* ---------- Page / post titles ---------- */
 
+/* Title band at the top of inner pages (posts, pages, news, section pages). */
+.page-header {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(3.2rem, 2rem + 3vw, 5.6rem) clamp(2.8rem, 2rem + 2vw, 4.4rem);
+  background-color: var(--color-surface-ice);
+  isolation: isolate;
+}
+
+/* The Oval: a faint short-track outline in the corner of the title band. */
+.page-header::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  right: -120px;
+  width: 560px;
+  height: 260px;
+  border: 2px solid rgba(0, 158, 236, 0.28);
+  border-radius: 999px;
+  box-shadow:
+    0 0 0 22px rgba(255, 255, 255, 0.35),
+    0 0 0 24px rgba(232, 37, 44, 0.16);
+  transform: translateY(-50%) rotate(-8deg);
+  pointer-events: none;
+}
+
+.page-header .stripe-mark {
+  margin-bottom: var(--space-s);
+}
+
 .page-title {
-  margin-bottom: 30px;
-  color: var(--color-title);
-  font-size: 4rem;
-  line-height: 1.25;
-  word-wrap: break-word;
+  max-width: 22em;
+  margin-bottom: var(--space-m);
+  color: var(--color-heading);
+  font-family: var(--font-display);
+  font-size: var(--step-4);
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: 0.005em;
+  overflow-wrap: break-word;
+}
+
+.page-header .page-title {
+  margin-bottom: 0;
+}
+
+.page-header-meta {
+  margin-bottom: var(--space-xs);
+}
+
+.page-header-meta .meta {
+  color: var(--ink-600);
 }
 
 .page-title a {
-  color: var(--color-heading);
+  color: inherit;
 }
 
 .page-title a:hover {
-  color: #000;
+  color: var(--color-link);
 }
 
 /* ---------- Post meta (date, categories) ---------- */
 
 .meta {
-  color: var(--color-text-muted);
-  font-size: 1.2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  color: var(--color-text-subtle);
+  font-size: var(--step--1);
+  line-height: 1.4;
 }
 
 .meta-item {
-  display: block;
-  margin-top: 2px;
+  display: inline-block;
 }
 
 .meta-item .icon {
-  width: 12px;
-  height: 12px;
-  margin-right: 4px;
-  vertical-align: -1px;
+  width: 14px;
+  height: 14px;
+  margin-right: 6px;
+  vertical-align: -2px;
+  color: var(--blue-500);
 }
 
-.meta--inline .meta-item {
-  display: inline-block;
-  margin-right: 15px;
+.meta a {
+  color: var(--color-link);
+  font-weight: 600;
+}
+
+.meta a:hover {
+  text-decoration: underline;
 }
 
 /* ---------- Pagination ---------- */
 
 .pagination {
-  display: inline-flex;
+  display: flex;
   flex-wrap: wrap;
-  margin: 0 20px 20px 0;
-  font-size: 1.3rem;
+  gap: 6px;
+  margin: var(--space-l) 0 0;
   font-weight: 700;
-}
-
-.pagination li + li {
-  border-left: 1px solid #eee;
 }
 
 .pagination a,
 .pagination span {
-  display: inline-block;
-  min-width: 38px;
-  padding: 4px 10px;
-  background-color: var(--color-surface);
-  color: #454545;
-  text-align: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background-color: #fff;
+  color: var(--color-heading);
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+  transition:
+    background-color var(--duration) ease,
+    border-color var(--duration) ease,
+    color var(--duration) ease;
 }
 
-.pagination a:hover,
+.pagination a:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
 .pagination .current {
-  background-color: #454545;
+  border-color: var(--color-primary);
+  background-color: var(--color-primary);
   color: #fff;
+}
+
+.pagination span:not(.current) {
+  border-color: transparent;
+  background: none;
+}
+
+/* On dark bands (homepage news). */
+.on-dark .pagination a,
+.on-dark .pagination span {
+  border-color: rgba(255, 255, 255, 0.25);
+  background-color: transparent;
+  color: #fff;
+}
+
+.on-dark .pagination a:hover {
+  border-color: #fff;
+  background-color: #fff;
+  color: var(--navy-900);
+}
+
+.on-dark .pagination .current {
+  border-color: var(--red-600);
+  background-color: var(--red-600);
+}
+
+.on-dark .pagination span:not(.current) {
+  border-color: transparent;
 }
 
 /* ---------- Notices ---------- */
 
 .notice,
 .rr-form-placeholder {
-  margin: 0 0 20px;
-  padding: 16px 20px;
-  border: 1px solid var(--color-border);
-  border-left: 4px solid var(--color-brand-blue);
+  max-width: var(--measure);
+  margin: 0 0 var(--space-m);
+  padding: var(--space-s) var(--space-m) var(--space-s) calc(var(--space-m) + 28px);
+  border: 1px solid var(--blue-100);
   border-radius: var(--radius);
-  background-color: var(--color-surface);
-  color: var(--color-text-muted);
-  font-size: 1.5rem;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230077c8' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='M12 11v6M12 7.5v.01'/%3E%3C/svg%3E")
+      var(--space-s) 1.05em / 22px no-repeat,
+    var(--color-surface-ice);
+  color: var(--ink-800);
+  font-size: var(--step--1);
+  line-height: 1.55;
 }
 
 /* Form placeholders arrive empty from the import; give them a message. */
@@ -268,12 +575,29 @@ table {
   content: 'This form is not available on the new site yet. Please contact the club for help.';
 }
 
-@media (max-width: 768px) {
-  .content-main {
-    padding-block: 40px;
+/* ---------- Motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 
-  .page-title {
-    font-size: 3rem;
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+@media (max-width: 640px) {
+  /* On phones the oval moves up into the corner, clear of the text. */
+  .page-header::before {
+    top: 0;
+    right: -170px;
+    width: 340px;
+    height: 150px;
+    transform: translateY(-45%) rotate(-8deg);
   }
 }

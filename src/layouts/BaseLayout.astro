@@ -1,7 +1,13 @@
 ---
 /** Page shell used by every page: <head>, header, main content slot, footer. */
+import '@fontsource/barlow-condensed/latin-700.css';
+import '@fontsource/barlow-condensed/latin-700-italic.css';
+import '../styles/fonts.css';
 import '../styles/global.css';
 import '../styles/content.css';
+// Font files preloaded below so the first paint already uses them.
+import bodyFont from '@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url';
+import displayFont from '@fontsource/barlow-condensed/files/barlow-condensed-latin-700-italic.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../data/site';
@@ -29,6 +35,9 @@ const imageUrl = Astro.site ? new URL(image, Astro.site).href : image;
     <meta name="description" content={description} />
     {canonical && <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#0a2540" />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={title ?? site.name} />
     <meta property="og:description" content={description} />

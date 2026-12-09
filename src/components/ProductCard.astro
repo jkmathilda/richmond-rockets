@@ -21,27 +21,59 @@ const image = product.images[0];
 
 <style>
   .product-card {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-l);
+    background-color: #fff;
+    box-shadow: var(--shadow-s);
     text-align: center;
+    transition:
+      box-shadow var(--duration) ease,
+      transform var(--duration) var(--ease);
+  }
+
+  .product-card:hover {
+    box-shadow: var(--shadow-m);
+    transform: translateY(-2px);
+  }
+
+  .product-card a {
+    color: var(--navy-900);
+  }
+
+  .product-card a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
   }
 
   .product-card img {
     display: block;
     width: 100%;
-    margin-bottom: 12px;
+    margin-bottom: var(--space-s);
+    background-color: var(--ink-50);
   }
 
   .product-card h2 {
-    font-size: 1.8rem;
+    padding-inline: var(--space-s);
+    font-size: var(--step-1);
     font-weight: 700;
   }
 
   .price {
     margin-top: 4px;
-    font-size: 1.6rem;
+    padding-bottom: var(--space-s);
+    color: var(--red-600);
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    font-weight: 700;
   }
 
   .stock {
-    color: var(--color-text-muted);
-    font-size: 1.3rem;
+    margin-top: calc(-1 * var(--space-xs));
+    padding-bottom: var(--space-s);
+    color: var(--color-text-subtle);
+    font-size: var(--step--1);
   }
 </style>

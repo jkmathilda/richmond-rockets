@@ -15,8 +15,8 @@ import { products } from '../utils/content';
 <style>
   .product-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 30px 20px;
-    margin-top: 30px;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+    gap: var(--space-m);
+    margin-top: var(--space-m);
   }
 </style>

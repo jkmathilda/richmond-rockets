@@ -1,0 +1,96 @@
+---
+/**
+ * Embeds an imported page or post (from src/data/pages.json / posts.json)
+ * inside a section page, without copying its HTML. It goes through
+ * EntryContent, so photo galleries, the lightbox, old tabbed sections, PDF
+ * embeds and form placeholders keep working.
+ *
+ *   <OutlineSection page="competitions" id="upcoming-meets">
+ *     <LegacyContent path="/competitions/" />
+ *   </OutlineSection>
+ *
+ * Props:
+ *   path     the imported item's path ('/practices/', '/2026/11/some-title/'); the build fails if it does not exist
+ *   title    show the item's own title as a heading above it (default false; the
+ *            OutlineSection heading usually says enough). Pass a string to use your own text.
+ *   feature  show the item's featured image above it, as its old page did (default false)
+ *   link     add a small "View this as a separate page" link to the item's own address
+ *            (default false; never shown for pages whose address is now a section page)
+ *
+ * The imported page keeps its own address as well (except /competitions/ and
+ * /contact-us/, which are now section pages): embedding it does not move it.
+ */
+import EntryContent from './EntryContent.astro';
+import { requireEntry } from '../utils/links';
+import { sectionPaths } from '../data/outline';
+
+interface Props {
+  path: string;
+  title?: boolean | string;
+  feature?: boolean;
+  link?: boolean;
+}
+
+const { path, title = false, feature = false, link = false } = Astro.props;
+const entry = requireEntry(path, 'LegacyContent');
+if (entry.kind !== 'page' && entry.kind !== 'post') {
+  throw new Error(`LegacyContent: "${path}" is a ${entry.kind}; only imported pages and posts can be embedded`);
+}
+const html = entry.post?.html ?? entry.page?.html ?? '';
+const unavailable = Boolean(entry.page?.excluded);
+const image = entry.post
+  ? (entry.post.featuredImageLarge ?? null)
+  : unavailable
+    ? null
+    : (entry.page?.featuredImage ?? null);
+const heading = typeof title === 'string' ? title : title ? entry.title : null;
+const showLink = link && !sectionPaths.has(entry.path);
+---
+
+<div class="legacy-content" data-legacy-path={entry.path}>
+  {heading && <h3 class="legacy-content-title">{heading}</h3>}
+  {
+    feature && image && (
+      <div class="legacy-content-feature">
+        <img src={image.src} width={image.width} height={image.height} alt={image.alt ?? ''} loading="lazy" decoding="async" />
+      </div>
+    )
+  }
+  <EntryContent html={html} unavailable={unavailable} />
+  {
+    showLink && (
+      <p class="legacy-content-link">
+        <a href={entry.path}>View “{entry.title}” as a separate page</a>
+      </p>
+    )
+  }
+</div>
+
+<style>
+  .legacy-content + :global(.legacy-content) {
+    margin-top: var(--space-l);
+  }
+
+  .legacy-content .legacy-content-title {
+    margin: 0 0 var(--space-xs);
+    font-size: var(--step-2);
+  }
+
+  .legacy-content-feature {
+    margin-bottom: var(--space-m);
+  }
+
+  .legacy-content-feature img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius-l);
+  }
+
+  .legacy-content-link {
+    clear: both;
+    margin-top: var(--space-xs);
+    font-size: var(--step--1);
+    font-weight: 600;
+  }
+</style>

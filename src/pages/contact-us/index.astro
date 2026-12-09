@@ -1,0 +1,206 @@
+---
+/**
+ * /contact-us/ : the "Contact Us" section page.
+ *
+ * The old /contact-us/ page lived at this address; all of its content (intake
+ * form link, mailing address, email, Instagram, Facebook, rink location and
+ * map) has been placed in the sections below. Other sources: home.ts (welcome
+ * text), /mailing-list/, /newsletter/, /2025-intent/ (registrar address),
+ * /withdrawal-policy/ (treasurer address), the Program Registration and
+ * Participation Policy PDF (board address), /2026/01/coaches-wanted/.
+ */
+import SectionLayout from '../../layouts/SectionLayout.astro';
+import OutlineSection from '../../components/OutlineSection.astro';
+import LegacyContent from '../../components/LegacyContent.astro';
+import LegacyLink from '../../components/LegacyLink.astro';
+import { outlineHref } from '../../data/outline';
+import { headerSocial } from '../../data/site';
+import { assetHref } from '../../utils/links';
+
+const instagram = headerSocial.find((s) => s.icon === 'instagram')!;
+const facebook = headerSocial.find((s) => s.icon === 'facebook')!;
+const registrationPolicy = assetHref('/wp/wp-content/uploads/2026/03/RRSSC_SPR26_Registration_Policy_20260321.pdf');
+
+// The Google Maps embed and link used by the old /contact-us/ page.
+const mapQuery =
+  'f=q&source=s_q&hl=en&geocode=&q=Richmond+Olympic+Oval,+River+Road,+Richmond,+BC&aq=0&oq=Richmond+Ol&sll=54.112352,-126.555646&sspn=23.706919,67.631836&ie=UTF8&hq=Richmond+Olympic+Oval,+River+Road,+Richmond,+BC&t=m&ll=49.174759,-123.151402&spn=0.006295,0.006295';
+const mapEmbed = `https://maps.google.ca/maps?${mapQuery}&output=embed`;
+const mapLink = `https://maps.google.ca/maps?${mapQuery.replace('source=s_q', 'source=embed')}`;
+---
+
+<SectionLayout
+  page="contact-us"
+  description="Contact the Richmond Rockets Speed Skating Club: email, mailing address, social media and directions to the Richmond Olympic Oval."
+>
+  <p slot="intro">
+    <strong>Interested in trying speed skating?</strong> Fill in our{' '}
+    <a href={outlineHref('try-speed-skating', 'how-to-register')}>Skater Intake Form</a> to be placed on our waitlist for the
+    next trial.
+  </p>
+
+  <OutlineSection page="contact-us" id="contact-information">
+    <div class="contact-grid">
+      <div class="contact-card">
+        <h3>Email</h3>
+        <p><a href="mailto:info@richmondrockets.org">info@richmondrockets.org</a></p>
+      </div>
+      <div class="contact-card">
+        <h3>Mailing address</h3>
+        <address>
+          Richmond Rockets Speed Skating Club<br />
+          P.O. Box 43090 Richmond Centre<br />
+          Richmond, BC V6Y 3Y3
+        </address>
+      </div>
+      <div class="contact-card">
+        <h3>Social media</h3>
+        <p>Instagram: <a href={instagram.href} rel="noopener">@richmondrockets.<wbr />speedskating</a></p>
+        <p><a href={facebook.href} rel="noopener">Facebook</a></p>
+      </div>
+    </div>
+  </OutlineSection>
+
+  <OutlineSection page="contact-us" id="location-map">
+    <div class="entry-content">
+      <p>
+        Our practice sessions are held on the two Olympic-size hockey rinks at the{' '}
+        <a href="http://richmondoval.ca/" rel="noopener">Richmond Olympic Oval</a>:
+      </p>
+      <address class="venue">
+        <strong>Richmond Olympic Oval</strong><br />
+        6111 River Road, Richmond, BC
+      </address>
+      <p><a href={mapLink} rel="noopener">View larger map</a></p>
+    </div>
+    <div class="map">
+      <iframe
+        src={mapEmbed}
+        title="Map: Richmond Olympic Oval, 6111 River Road, Richmond, BC"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+    <p class="note">
+      More about the Oval as our training venue: <a href={outlineHref('about-us', 'home-ice')}>Our Home Ice</a>. Practice
+      times: <a href={outlineHref('programs', 'fees-schedule')}>Fees &amp; Practice Schedule</a>.
+    </p>
+  </OutlineSection>
+
+  <OutlineSection page="contact-us" id="general-inquiries">
+    <div class="entry-content">
+      <p>
+        For registration, more information on the sport of short track speed skating, about our club, our practice times,
+        or our membership and skate rental fees, email us at{' '}
+        <a href="mailto:info@richmondrockets.org">info@richmondrockets.org</a>.
+      </p>
+
+      <h3>Who to contact</h3>
+      <ul class="who">
+        <li>
+          <strong>Trying speed skating:</strong> fill in the{' '}
+          <a href={outlineHref('try-speed-skating', 'how-to-register')}>Skater Intake Form</a> to join the waitlist; the
+          Registrar then contacts you with a link to register for a 2-day Try Speed Skating session. While the online form
+          is unavailable, email <a href="mailto:info@richmondrockets.org">info@richmondrockets.org</a> to ask about the
+          waitlist.
+        </li>
+        <li>
+          <strong>Registration and training group placement:</strong> the Registrar, by email. The 2025 sign-up pages give{' '}
+          <a href="mailto:registrar@richmondrockets.org">registrar@richmondrockets.org</a>{' '}
+          (<a href={registrationPolicy}>Registration and Participation Policy</a>).
+        </li>
+        <li>
+          <strong>Refund requests:</strong> send the Skater Withdrawal Form to{' '}
+          <a href="mailto:treasurer@richmondrockets.org">treasurer@richmondrockets.org</a>{' '}
+          (<LegacyLink path="/withdrawal-policy/">Withdrawal Policy</LegacyLink>).
+        </li>
+        <li>
+          <strong>Board of Directors:</strong> <a href="mailto:board@richmondrockets.org">board@richmondrockets.org</a>{' '}
+          (named in the Registration and Participation Policy).
+        </li>
+        <li>
+          <strong>Sponsorship:</strong> <a href="mailto:info@richmondrockets.org">contact us</a> about sponsorship
+          opportunities; see <a href={outlineHref('about-us', 'sponsors')}>Club Partners &amp; Sponsors</a>.
+        </li>
+        <li>
+          <strong>Coaching:</strong> the club posted that it is looking for coaches in January 2026
+          (<LegacyLink path="/2026/01/coaches-wanted/">Coaches Wanted!</LegacyLink>).
+        </li>
+      </ul>
+
+      <h3>Stay informed</h3>
+    </div>
+    <div class="embedded">
+      <LegacyContent path="/mailing-list/" title="Mailing List" />
+    </div>
+    <p class="note">
+      The old site also had a separate <LegacyLink path="/newsletter/">Newsletter</LegacyLink> sign-up form (not yet available
+      on the new site). Club news is posted on the <a href="/news/">News</a> page, on{' '}
+      <a href={instagram.href} rel="noopener">Instagram</a> and on <a href={facebook.href} rel="noopener">Facebook</a>.
+    </p>
+  </OutlineSection>
+</SectionLayout>
+
+<style>
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+    gap: var(--space-s);
+  }
+
+  .contact-card {
+    position: relative;
+    padding: var(--space-m);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-l);
+    background-color: #fff;
+    box-shadow: var(--shadow-s);
+    overflow-wrap: break-word;
+  }
+
+  .contact-card::before {
+    content: '';
+    display: block;
+    width: 36px;
+    height: 5px;
+    margin-bottom: var(--space-xs);
+    background: var(--stripe);
+  }
+
+  .contact-card h3 {
+    margin: 0 0 var(--space-2xs);
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-style: italic;
+  }
+
+  .contact-card p {
+    margin: 0;
+  }
+
+  .contact-card p + p {
+    margin-top: 4px;
+  }
+
+  .contact-card address,
+  .venue {
+    font-style: normal;
+  }
+
+  .map {
+    margin-bottom: var(--space-s);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-l);
+    background-color: var(--color-surface-alt);
+  }
+
+  .map iframe {
+    display: block;
+    width: 100%;
+    height: 380px;
+    border: 0;
+  }
+
+  .entry-content .who li {
+    margin-bottom: 10px;
+  }
+</style>

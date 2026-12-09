@@ -15,7 +15,7 @@ const image = post.featuredImageLarge ?? (typeof full === 'string' ? { src: full
 ---
 
 <article class="post-summary">
-  <h2 class="page-title"><a href={post.path} set:html={post.title} /></h2>
+  <h2 class="post-summary-title"><a href={post.path} set:html={post.title} /></h2>
   {
     image && (
       <a class="post-summary-image" href={post.path} tabindex="-1" aria-hidden="true">
@@ -25,32 +25,113 @@ const image = post.featuredImageLarge ?? (typeof full === 'string' ? { src: full
   }
   <div class="post-summary-excerpt" set:html={post.excerptHtml} />
   <PostMeta post={post} />
-  <a class="button" href={post.path}>Read More<span class="visually-hidden">: <Fragment set:html={post.title} /></span></a>
+  <a class="button post-summary-more" href={post.path}>Read More<span class="visually-hidden">: <Fragment set:html={post.title} /></span></a>
 </article>
 
 <style>
+  /* Picture on the left, text on the right; stacked on phones. */
   .post-summary {
-    margin-bottom: 6%;
+    display: grid;
+    grid-template-areas: 'image' 'title' 'meta' 'excerpt' 'more';
+    align-content: start;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-l);
+    background-color: #fff;
+    box-shadow: var(--shadow-s);
+  }
+
+  .post-summary > :global(:not(.post-summary-image)) {
+    margin-inline: var(--space-m);
   }
 
   .post-summary-image {
+    grid-area: image;
     display: block;
-    margin-bottom: 2%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background-color: var(--ink-100);
   }
 
   .post-summary-image img {
     display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 500ms var(--ease);
   }
 
-  .post-summary-excerpt {
-    margin-bottom: 16px;
+  .post-summary:hover .post-summary-image img {
+    transform: scale(1.03);
   }
 
-  .post-summary-excerpt :global(p) {
-    margin-bottom: 16px;
+  .post-summary-title {
+    grid-area: title;
+    margin-top: var(--space-m);
+    font-size: var(--step-2);
+    line-height: 1.2;
+  }
+
+  .post-summary-title a {
+    color: var(--navy-900);
+  }
+
+  .post-summary-title a:hover {
+    color: var(--blue-700);
   }
 
   .post-summary :global(.meta) {
-    margin-bottom: 2%;
+    grid-area: meta;
+    margin-top: var(--space-2xs);
+  }
+
+  .post-summary-excerpt {
+    grid-area: excerpt;
+    max-width: var(--measure);
+    margin-top: var(--space-s);
+    color: var(--color-text-muted);
+  }
+
+  .post-summary-excerpt :global(p) {
+    margin-bottom: 0.8em;
+  }
+
+  .post-summary-excerpt :global(p:last-child) {
+    margin-bottom: 0;
+  }
+
+  .post-summary-more {
+    grid-area: more;
+    justify-self: start;
+    margin-block: var(--space-s) var(--space-m);
+  }
+
+  @media (min-width: 720px) {
+    .post-summary {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      grid-template-areas: 'image title' 'image meta' 'image excerpt' 'image more';
+      grid-template-rows: auto auto auto 1fr;
+    }
+
+    .post-summary-image {
+      position: relative;
+      aspect-ratio: auto;
+      min-height: 240px;
+    }
+
+    .post-summary-image img {
+      position: absolute;
+      inset: 0;
+    }
+
+    .post-summary-more {
+      align-self: end;
+    }
+
+    /* Posts without a picture use the full width. */
+    .post-summary:not(:has(.post-summary-image)) {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: 'title' 'meta' 'excerpt' 'more';
+    }
   }
 </style>

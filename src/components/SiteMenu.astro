@@ -1,0 +1,358 @@
+---
+/**
+ * The full site menu, opened by the Menu button in the header (Header.astro)
+ * on every screen size. It is a modal <dialog>: while it is open the rest of
+ * the page cannot be reached with Tab, Esc or the Close button closes it, and
+ * focus goes back to the Menu button. Choosing a link closes it too, so links
+ * to an #anchor on the current page work.
+ *
+ * Contents: the seven sections and their sub-items (anchor links) from
+ * src/data/outline.ts, then Home, the extra links (menuExtraLinks) and the
+ * social icons.
+ */
+import { outline, menuExtraLinks } from '../data/outline';
+import { site, headerSocial } from '../data/site';
+import { checkedHref } from '../utils/links';
+import Icon from './Icon.astro';
+
+const current = Astro.url.pathname;
+const extras = menuExtraLinks.map((l) => ({ ...l, href: checkedHref(l.href) }));
+---
+
+<dialog id="site-menu" class="site-menu" aria-labelledby="site-menu-title">
+  <div class="container site-menu-top">
+    <a class="site-menu-logo" href="/">
+      <img src={site.logo.src} width={site.logo.width} height={site.logo.height} alt="" />
+      <span class="visually-hidden">{site.name} home</span>
+    </a>
+    <h2 id="site-menu-title" class="visually-hidden">Menu</h2>
+    <button class="site-menu-close" type="button">
+      <Icon name="close" /><span>Close</span>
+    </button>
+  </div>
+
+  <nav class="container site-menu-body" aria-label="Site sections">
+    <ul class="site-menu-sections">
+      {
+        outline.map((s) => (
+          <li class="site-menu-section">
+            <a class="site-menu-section-link" href={s.href} aria-current={current === s.href ? 'page' : undefined}>
+              {s.title}
+            </a>
+            <ul>
+              {s.items.map((item) => (
+                <li>
+                  <a href={`${s.href}#${item.id}`}>{item.title}</a>
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+      <li class="site-menu-section site-menu-extra">
+        <span class="site-menu-section-link" aria-hidden="true">More</span>
+        <ul>
+          <li><a href="/" aria-current={current === '/' ? 'page' : undefined}>Home</a></li>
+          {
+            extras.map((l) => (
+              <li>
+                <a href={l.href} aria-current={current === l.href ? 'page' : undefined}>
+                  {l.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <ul class="site-menu-social">
+          {
+            headerSocial.map((s) => (
+              <li>
+                <a href={s.href} aria-label={s.label} target="_blank" rel="noopener">
+                  <Icon name={s.icon} />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </li>
+    </ul>
+  </nav>
+</dialog>
+
+<script is:inline>
+  (function () {
+    var dialog = document.getElementById('site-menu');
+    var button = document.querySelector('button.menu-button');
+    var fallback = document.querySelector('.menu-button--nojs');
+    if (!dialog || !button || typeof dialog.showModal !== 'function') return;
+    var closeButton = dialog.querySelector('.site-menu-close');
+    var followingLink = false;
+
+    // JavaScript works: swap the fallback link (to the homepage section list) for the button.
+    if (fallback) fallback.hidden = true;
+    button.hidden = false;
+
+    button.addEventListener('click', function () {
+      dialog.showModal();
+      button.setAttribute('aria-expanded', 'true');
+      closeButton.focus();
+    });
+    closeButton.addEventListener('click', function () {
+      dialog.close();
+    });
+    // Esc fires 'cancel' then 'close' natively.
+    dialog.addEventListener('close', function () {
+      button.setAttribute('aria-expanded', 'false');
+      if (!followingLink) button.focus({ preventScroll: true });
+      followingLink = false;
+    });
+    dialog.addEventListener('click', function (event) {
+      if (event.target === dialog) {
+        dialog.close();
+        return;
+      }
+      var link = event.target.closest && event.target.closest('a[href]');
+      if (link && !link.target) {
+        followingLink = true;
+        dialog.close();
+      }
+    });
+  })();
+</script>
+
+<style>
+  .site-menu {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 0 0 56px;
+    border: 0;
+    background-color: var(--navy-900);
+    /* Two faint short-track ovals behind the links. */
+    background-image:
+      radial-gradient(ellipse 46% 32% at 88% 8%, transparent 96%, rgba(0, 158, 236, 0.22) 96.4%, transparent 97.2%),
+      radial-gradient(ellipse 40% 28% at 88% 8%, transparent 96%, rgba(232, 37, 44, 0.2) 96.6%, transparent 97.6%),
+      linear-gradient(180deg, var(--navy-900), var(--navy-800));
+    background-attachment: local;
+    color: var(--color-on-dark-muted);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .site-menu[open] {
+    animation: menu-in 220ms var(--ease);
+  }
+
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+  }
+
+  .site-menu::backdrop {
+    background: rgba(10, 37, 64, 0.6);
+  }
+
+  :global(html:has(.site-menu[open])) {
+    overflow: hidden;
+  }
+
+  .site-menu :focus-visible {
+    outline-color: var(--color-focus-on-dark);
+  }
+
+  .site-menu-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 10px 14px;
+  }
+
+  /* The logo has black lettering, so it sits on a white badge here. */
+  .site-menu-logo {
+    display: block;
+    border-radius: var(--radius);
+  }
+
+  .site-menu-logo img {
+    display: block;
+    width: auto;
+    height: 60px;
+    padding: 4px 8px;
+    border-radius: var(--radius);
+    background: #fff;
+  }
+
+  .site-menu-close {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 0 18px 0 14px;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: var(--radius);
+    background: none;
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: 1.9rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    line-height: 1;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition:
+      background-color var(--duration) ease,
+      border-color var(--duration) ease;
+  }
+
+  .site-menu-close:hover {
+    border-color: #fff;
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .site-menu-close :global(.icon) {
+    width: 22px;
+    height: 22px;
+  }
+
+  .site-menu-body {
+    padding-top: var(--space-m);
+  }
+
+  .site-menu-sections {
+    display: grid;
+    gap: var(--space-l) var(--space-l);
+  }
+
+  .site-menu-section-link {
+    position: relative;
+    display: block;
+    margin-bottom: var(--space-2xs);
+    padding-bottom: var(--space-2xs);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    font-style: italic;
+    font-weight: 700;
+    line-height: 1.05;
+  }
+
+  /* Lane stripe under the section title, growing on hover / for the current page. */
+  .site-menu-section-link::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 40px;
+    height: 4px;
+    background: var(--stripe);
+    transition: width 240ms var(--ease);
+  }
+
+  a.site-menu-section-link:hover,
+  .site-menu-section-link[aria-current='page'] {
+    color: #fff;
+  }
+
+  a.site-menu-section-link:hover::after,
+  .site-menu-section-link[aria-current='page']::after {
+    width: 96px;
+  }
+
+  .site-menu-section li a {
+    display: block;
+    padding: 5px 0;
+    color: var(--color-on-dark-muted);
+    font-size: 1.6rem;
+    line-height: 1.35;
+  }
+
+  .site-menu-section li a:hover,
+  .site-menu-section li a[aria-current='page'] {
+    color: #fff;
+    text-decoration: underline;
+    text-decoration-color: var(--blue-500);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.25em;
+  }
+
+  .site-menu-extra .site-menu-section-link {
+    color: var(--blue-300);
+  }
+
+  .site-menu-extra .site-menu-section-link::after {
+    background: rgba(255, 255, 255, 0.3);
+  }
+
+  .site-menu-extra li a {
+    color: #fff;
+    font-weight: 700;
+  }
+
+  .site-menu-social {
+    display: flex;
+    gap: 8px;
+    margin-top: var(--space-s);
+  }
+
+  .site-menu-social a {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: var(--radius-pill);
+    color: #fff;
+    transition:
+      background-color var(--duration) ease,
+      border-color var(--duration) ease;
+  }
+
+  .site-menu-social a:hover {
+    border-color: #fff;
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .site-menu-social :global(.icon) {
+    width: 20px;
+    height: 20px;
+  }
+
+  @media (min-width: 560px) {
+    .site-menu-sections {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 769px) {
+    .site-menu-top {
+      padding-block: 14px 18px;
+    }
+
+    .site-menu-logo img {
+      height: 80px;
+    }
+
+    .site-menu-body {
+      padding-top: var(--space-xl);
+    }
+  }
+
+  @media (min-width: 960px) {
+    .site-menu-sections {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-xl) var(--space-l);
+    }
+
+    .site-menu-section-link {
+      font-size: 2.8rem;
+    }
+  }
+</style>

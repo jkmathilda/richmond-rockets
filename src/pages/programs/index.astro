@@ -1,0 +1,303 @@
+---
+/**
+ * /programs/ : the "Programs" section page.
+ *
+ * Summaries are written only from facts in the imported pages, posts and PDFs
+ * they link to; dated material carries its season. Where sources collide, the
+ * 2026-27 one wins (README.md, "When sources disagree"): groups, names and times
+ * come from the 2026-2027 /practices/ schedule. Sources:
+ *   /practices/ and /membership-fees/ (embedded in full under "Fees & Practice Schedule"),
+ *   /documents/ (Fall 2026-27 registration process), the Program Registration and
+ *   Participation Policy PDF (March 2026), /2025-intent/ and /2025-fall-intent/
+ *   (2025-26 sign-ups: linked as past only), /spring-intent-to-participate-2025/,
+ *   /2025-summer-dryland-survey/, /refund-request-may-2025/, /rrssc-equipment-rental-terms-of-use/,
+ *   home.ts (welcome text), and the posts listed below.
+ */
+import SectionLayout from '../../layouts/SectionLayout.astro';
+import OutlineSection from '../../components/OutlineSection.astro';
+import LegacyContent from '../../components/LegacyContent.astro';
+import LegacyLink from '../../components/LegacyLink.astro';
+import RelatedList from '../../components/RelatedList.astro';
+import ComingSoon from '../../components/ComingSoon.astro';
+import { outlineHref } from '../../data/outline';
+import { assetHref, legacyHref } from '../../utils/links';
+
+const registrationPolicy = assetHref('/wp/wp-content/uploads/2026/03/RRSSC_SPR26_Registration_Policy_20260321.pdf');
+---
+
+<SectionLayout
+  page="programs"
+  description="Richmond Rockets training groups, the practice schedule at the Richmond Olympic Oval, fees and how to register or renew."
+>
+  <p slot="intro">
+    The Rockets train short track speed skating on the two Olympic-size hockey rinks at the Richmond Olympic Oval. Skaters
+    train in groups; the club places each skater after the coaches' assessment.
+  </p>
+
+  <OutlineSection page="programs" id="intro-to-speed-skating">
+    <div class="entry-content">
+      <p>
+        Everyone new to the club starts with a two-session trial: see{' '}
+        <a href={outlineHref('try-speed-skating')}>Try Speed Skating</a>. Group 1 (Beginner/Development) skaters must have minimal
+        fundamental skating skills, assessed during those sessions.
+      </p>
+      <p class="note">
+        Source: the 2026–2027 <LegacyLink path="/practices/">Practice Schedule</LegacyLink>.
+      </p>
+    </div>
+
+    <ComingSoon what="a description of the Intro to Speed Skating program for the 2026–27 season">
+      The 2026–27 <a href="#fees-schedule">practice schedule</a> lists Group 1 (Beginner/Development) and Group 2 (Advanced).
+    </ComingSoon>
+
+    <RelatedList
+      heading="Earlier beginner programs (past seasons, for reference)"
+      layout="list"
+      links={[
+        { href: legacyHref('/2025-fall-intent/'), title: '2025–26 program descriptions (past season; replaced by the 2026–27 groups)' },
+      ]}
+      paths={['/2020/12/winter-learn-to-speed-skate/', '/2019/09/events-calendar-sept-dec-2019/', '/2018/01/richmond-rockets-news/']}
+    />
+  </OutlineSection>
+
+  <OutlineSection page="programs" id="club-training">
+    <div class="entry-content">
+      <h3>Training groups for 2026–27</h3>
+      <p>
+        The Fall/Winter 2026–2027 schedule has two groups, <strong>Group 1 (Beginner/Development)</strong> and{' '}
+        <strong>Group 2 (Advanced)</strong>, each with on-ice practice on Tuesdays, Thursdays and Sundays plus dryland
+        training (Group 1 has no dryland on Sundays; times under <a href="#fees-schedule">Fees &amp; Practice Schedule</a>).
+      </p>
+      <ul>
+        <li>Group 1 skaters must have minimal fundamental skating skills, assessed during Try Speed Skating sessions.</li>
+        <li>
+          The club decides final placement in Group 1 or Group 2 after the coaches' assessment of every skater. Skaters
+          may not self-select or register for a group the coaches have not recommended, and placement may be adjusted
+          during the season.
+        </li>
+      </ul>
+
+      <h3>How groups are decided</h3>
+      <p>
+        The club's <a href={registrationPolicy}>Program Registration and Participation Policy</a> (PDF, March 2026) says:
+      </p>
+      <ul>
+        <li>
+          Training group design is approved by the Board of Directors; final placement is at the club's discretion, taking
+          into account coaching recommendations, safety and overall program balance.
+        </li>
+        <li>
+          As a reference guideline for the coming season, Group 2 generally includes skaters with an “Ice Age” of 10 or
+          older, a 400&nbsp;m personal best of 46 seconds or faster and a 500&nbsp;m personal best of 56 seconds or faster.
+          Meeting these benchmarks does not guarantee placement.
+        </li>
+        <li>
+          Exceptions may be requested by skaters aged 18 and above with a 500&nbsp;m personal best under 58 seconds, and by
+          skaters aged 10–13 who are close to the benchmark; up to 5 exception spots may be granted per season.
+        </li>
+        <li>
+          Questions or requests about group placement go to the Registrar by email. Placement is confirmed only through
+          official communication from the Registrar.
+        </li>
+      </ul>
+
+      <p class="note">
+        The groups of past seasons (for 2025–26: Groups 1A, 1B, 2A and 2B) are kept for reference on the archived{' '}
+        <LegacyLink path="/2025-fall-intent/">2025–26 Intent to Skate</LegacyLink> page; they do not apply to 2026–27.
+      </p>
+
+      <h3>Coaching</h3>
+      <p>
+        In August 2022 the club president wrote that the coaches plan individual training programs for each skater in
+        the skating groups, and that all the club's coaches have competitive speed skating backgrounds
+        (<LegacyLink path="/2022/08/welcome-back/">Welcome Back</LegacyLink>). Meet the coaches under{' '}
+        <a href={outlineHref('about-us', 'coaches')}>About Us</a>.
+      </p>
+
+      <h3>Off-season and summer training</h3>
+      <p>
+        After the 2025–26 season the Board said that, in preparing for 2026–2027, it was exploring summer dryland training options
+        (<LegacyLink path="/2026/06/end-of-year-wrap-up/">End-of-Year Wrap-Up</LegacyLink>, June 2026). Earlier summer
+        programs:
+      </p>
+    </div>
+    <RelatedList
+      layout="list"
+      links={[
+        { href: legacyHref('/2025-summer-dryland-survey/'), title: '2025 Summer Dryland Survey (form; to be submitted by July 4, 2025)' },
+      ]}
+      paths={['/2023/07/ssbc-summer-training-events/', '/2021/05/ovalhp-camps/']}
+    />
+
+    <RelatedList
+      heading="Training news"
+      layout="list"
+      paths={[
+        '/2026/06/end-of-year-wrap-up/',
+        '/2026/01/coaches-wanted/',
+        '/2022/08/welcome-back/',
+        '/2019/08/new-ice-times/',
+        '/2017/08/welcome-back-rockets/',
+      ]}
+    />
+  </OutlineSection>
+
+  <OutlineSection page="programs" id="fees-schedule">
+    <div class="entry-content">
+      <h3>Practice schedule, Fall/Winter 2026–2027</h3>
+      <ul>
+        <li>Season: September 3 to March 10, on Tuesdays, Thursdays and Sundays, with on-ice and dryland sessions for Groups 1 and 2.</li>
+        <li>No-run dates: October 25 and November 8, 2026, and March 28, 2027.</li>
+      </ul>
+      <div class="table-wrap">
+        <table class="times">
+          <caption>Practice times, Fall/Winter 2026–2027</caption>
+          <thead>
+            <tr><th scope="col">Group</th><th scope="col">Tuesday</th><th scope="col">Thursday</th><th scope="col">Sunday</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Group 1 (Beginner/Development)</th>
+              <td>4:45–5:45 on-ice<br />Dryland 7:00–8:00 pm</td>
+              <td>4:30–5:30 on-ice<br />Dryland 6:45–7:45 pm</td>
+              <td>4:00–5:00 on-ice<br />No dryland</td>
+            </tr>
+            <tr>
+              <th scope="row">Group 2 (Advanced)</th>
+              <td>5:45–6:45 on-ice<br />Dryland 7:00–8:00 pm</td>
+              <td>5:30–6:30 on-ice<br />Dryland 6:45–7:45 pm</td>
+              <td>Dryland 1:15–2:15<br />2:30–4:00 on-ice</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li>Spring Break (March 15–30): same times; Group 1 has a self warm-up and no dryland on Sundays.</li>
+        <li>Spring Season Program 2027: to be confirmed.</li>
+      </ul>
+
+      <h3>Fees at a glance</h3>
+      <ul>
+        <li><strong>Lesson fees:</strong> not published on the website; the Fees page says to contact the club.</li>
+        <li><strong>Speed skate rental:</strong> $210 for September–March, $90 for April–June.</li>
+        <li>
+          <strong>Skate damage deposit:</strong> $600 by post-dated cheque at skate fitting, returned or destroyed when the
+          skates are handed back (<LegacyLink path="/rrssc-equipment-rental-terms-of-use/">Equipment Rental Terms of Use</LegacyLink>).
+        </li>
+        <li>
+          <strong>Speed Skating BC / Speed Skating Canada membership:</strong> required, added at registration. The Fees
+          page still shows the 2023–2024 amounts (Club $90, Provincial $147, National $188).
+        </li>
+        <li>
+          <strong>Volunteer Activity Deposit:</strong> $200 post-dated cheque for each registered skater, returned at the
+          AGM once the family's minimum of 20 volunteer hours (Fall/Winter season) is reached; see{' '}
+          <a href={outlineHref('volunteering', 'family-commitment')}>Family Volunteer Commitment</a>.
+        </li>
+        <li>
+          <strong>Financial assistance:</strong> KidSport Richmond, Jumpstart, Athletics 4 Kids, and the Summer Games Legacy
+          Trust Fund travel grant for Richmond residents competing at provincial level or higher.
+        </li>
+        <li>
+          <strong>Drop-ins:</strong> by pre-approval only, for Group 2 level skaters (10 Drop-In Passes or Single Drop-In Sessions),
+          registered and paid through IceReg in advance; not available for Group 1 / beginners.
+        </li>
+      </ul>
+      <p class="note">
+        Sources: the 2026–2027 <LegacyLink path="/practices/">Practice Schedule</LegacyLink>, the{' '}
+        <LegacyLink path="/membership-fees/">Fees</LegacyLink> page and the RRSSC Volunteer Agreement (October 2026).
+      </p>
+    </div>
+
+    <h3>Practice Schedule (full page)</h3>
+    <div class="embedded">
+      <LegacyContent path="/practices/" />
+    </div>
+
+    <h3>Fees (full page)</h3>
+    <div class="embedded">
+      <LegacyContent path="/membership-fees/" />
+    </div>
+
+    <RelatedList
+      heading="Past schedules and fees (for reference)"
+      layout="list"
+      links={[
+        { href: legacyHref('/2025-fall-intent/'), title: '2025–26 regular season schedule (September 2025 – March 2026)' },
+        { href: legacyHref('/spring-intent-to-participate-2025/'), title: 'Spring 2025 session: dates, schedule and $90 skate rental' },
+      ]}
+      paths={['/2021/02/spring-skating/', '/2020/12/winter-learn-to-speed-skate/', '/2020/09/registration-is-open/']}
+    />
+  </OutlineSection>
+
+  <OutlineSection page="programs" id="registration">
+    <div class="entry-content">
+      <h3>Fall 2026–2027 regular season (September to March)</h3>
+      <ol class="steps">
+        <li><strong>Returning RRSSC skaters</strong> receive an invitation and a link to register with a passphrase.</li>
+        <li>
+          <strong>New skaters</strong> join the waitlist with the{' '}
+          <a href={outlineHref('try-speed-skating', 'how-to-register')}>Skater Intake Form</a>; the Registrar then sends a
+          link to register for a 2-day Try Speed Skating session.
+        </li>
+        <li>
+          <strong>All skaters</strong> must hold a valid Speed Skating BC and Speed Skating Canada membership for 2026/2027.
+          You add these memberships during registration and their fees are added to your registration.
+        </li>
+      </ol>
+      <p>
+        Interested in joining? <a href={outlineHref('contact-us')}>Contact the club</a> about availability and eligibility
+        before you register. The Fees and Equipment Rental pages refer to the club's IceReg registration system and store.
+      </p>
+
+      <h3>Registration rules</h3>
+      <p>The <a href={registrationPolicy}>Program Registration and Participation Policy</a> (PDF, March 2026) requires skaters to:</p>
+      <ul>
+        <li>hold a valid Speed Skating BC / Speed Skating Canada membership;</li>
+        <li>register through the club's official registration system;</li>
+        <li>be members in good standing with RRSSC;</li>
+        <li>follow the RRSSC Code of Conduct and Safe Sport policies.</li>
+      </ul>
+      <p>
+        When a program is full, skaters may be placed on a waitlist; placement is not guaranteed. Refunds are subject to
+        program timelines and Board approval: see the{' '}
+        <a href={outlineHref('member-resources', 'withdrawal-policy')}>Withdrawal Policy</a>.
+      </p>
+
+      <h3>Forms and documents</h3>
+      <p>
+        Waivers, the Volunteer Agreement, the Equipment Rental Terms of Use and the Withdrawal Form are under{' '}
+        <a href={outlineHref('member-resources', 'documents-forms')}>Documents &amp; Forms</a>{' '}
+        (<LegacyLink path="/documents/">Registration &amp; Documents</LegacyLink> on the old site).
+      </p>
+      <p>
+        Questions about registration: the 2025 sign-up pages give the Registrar's address,{' '}
+        <a href="mailto:registrar@richmondrockets.org">registrar@richmondrockets.org</a>; general questions go to{' '}
+        <a href="mailto:info@richmondrockets.org">info@richmondrockets.org</a>.
+      </p>
+    </div>
+
+    <RelatedList
+      heading="Past sign-up and request forms (closed)"
+      layout="list"
+      links={[
+        { href: legacyHref('/2025-intent/'), title: 'Fall/Winter 2025–26 Intent to Register sign-up (deadline July 8, 2025)' },
+        { href: legacyHref('/2025-fall-intent/'), title: '2025/2026 Intent to Skate: form, schedule and program descriptions (deadline July 8, 2025)' },
+        { href: legacyHref('/spring-intent-to-participate-2025/'), title: 'Spring Intent to Participate 2025' },
+        { href: legacyHref('/refund-request-may-2025/'), title: 'Refund Request – May 2025 (form)' },
+      ]}
+    />
+
+    <RelatedList
+      heading="Past registration announcements"
+      layout="list"
+      paths={[
+        '/2021/08/registration-2021-2022/',
+        '/2020/09/registration-is-open/',
+        '/2020/09/return-to-sport/',
+        '/2019/09/registration-day-and-skate-fitting/',
+        '/2018/08/2018-2019-registration/',
+        '/2017/08/2017-2018-registration/',
+      ]}
+    />
+  </OutlineSection>
+</SectionLayout>

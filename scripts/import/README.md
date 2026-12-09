@@ -46,6 +46,16 @@ If more than 100 posts exist, add `posts-2.json` and extend the loader.
 - `PATH_ALIASES` / `EXTRA_ID_PATHS`: links that redirect, or point at a dead `?page_id`, on the live site.
 - `DEAD_LINK_PREFIXES`: internal links that were already 404 on the live site; the link is removed, the text kept.
 - `DEAD_EXTERNAL_IMAGES`: hot-linked images that no longer exist on the other site; the `<img>` is removed.
+- `CONTENT_PATCHES`: corrections to pages that present themselves as current but contradict a 2026-27 source
+  (rule: "if anything collides, follow 2026-27 information"; see the main README). Each entry is
+  `{path, old, new, reason, source}`: `old` is the exact cleaned HTML (write non-breaking spaces as ` `),
+  replaced by `new` after cleaning. If a page is missing or `old` is not found exactly once, the import stops with an
+  error naming the patch, so a refreshed snapshot is never patched blindly: re-check the page and update or drop
+  the patch. Applied patches are listed in `last-run.json` (`contentPatches`); the original wording stays in
+  `snapshot/api/pages.json`. Dated posts and past-season pages are never patched.
+  Current patches (all on `/membership-fees/`): Group 1 name, Sunday times and footnote of the lesson table (from the
+  2026-27 `/practices/` schedule), the volunteer minimum (20 hours, from the October 2026 Volunteer Agreement) and
+  how to get a Try Speed Skating trial (the waitlist, from the Fall 2026-27 process on `/documents/`).
 
 ## What the cleaner changes in the HTML
 

@@ -1,0 +1,278 @@
+---
+/**
+ * /try-speed-skating/ : the "Try Speed Skating" section page (for first-timers).
+ *
+ * Summaries are written only from facts in the imported pages and posts they
+ * link to; dated material carries its season. Where sources collide, the 2026-27
+ * one wins (README.md, "When sources disagree"). Sources:
+ *   /membership-fees/ ("Try Speed Skating" part), /practices/ (2026-27 footnotes),
+ *   /documents/ (Fall 2026-27 registration process), /contact-us/ (intake form),
+ *   /skater-intake-form/, /equipment-and-clothing/, /rrssc-equipment-rental-terms-of-use/,
+ *   /withdrawal-policy/, home.ts (welcome text, old "Try Speed Skating sessions" slide),
+ *   and the posts listed below. Past seasons' group descriptions (/2025-intent/,
+ *   /2025-fall-intent/) are linked as archive only.
+ */
+import SectionLayout from '../../layouts/SectionLayout.astro';
+import OutlineSection from '../../components/OutlineSection.astro';
+import LegacyContent from '../../components/LegacyContent.astro';
+import LegacyLink from '../../components/LegacyLink.astro';
+import RelatedList from '../../components/RelatedList.astro';
+import ComingSoon from '../../components/ComingSoon.astro';
+import { outlineHref } from '../../data/outline';
+---
+
+<SectionLayout
+  page="try-speed-skating"
+  description="New to short track speed skating? How a two-session Try Speed Skating trial with the Richmond Rockets works, what to bring and how to join the waitlist."
+>
+  <p slot="intro">
+    New to the sport? New skaters start with a two-session <strong>Try Speed Skating</strong> trial on speed skates at the
+    Richmond Olympic Oval. To be placed on the waitlist for the next trial, fill in our{' '}
+    <a href="#how-to-register">Skater Intake Form</a>.
+  </p>
+
+  <OutlineSection page="try-speed-skating" id="who-can-join">
+    <div class="entry-content">
+      <p>
+        The Richmond Rockets is a short track speed skating club at the Richmond Olympic Oval. The club was founded in 2006
+        to allow speed skaters <em>of all ages and abilities</em> to develop, compete and enjoy the sport.
+      </p>
+      <ul>
+        <li>
+          <strong>Come and watch first.</strong> Subject to availability, anyone is welcome to visit one of our practice
+          sessions and talk to our coaches, executives, skaters or their parents.
+        </li>
+        <li>
+          <strong>Try it on speed skates.</strong> If you or your child would like to try speed skating before becoming a
+          member, the club offers a two-session Try Speed Skating trial with speed skates. After the trial, if you are
+          interested, you can join the club.
+        </li>
+        <li>
+          <strong>You need some skating skills already.</strong> Group 1 (Beginner/Development) skaters must have minimal fundamental
+          skating skills, which are assessed during the Try Speed Skating sessions. The club places each skater in a training
+          group after the coaches' assessment (skaters cannot choose their own group). See <a href={outlineHref('programs', 'club-training')}>Club Training &amp; Training Groups</a>.
+        </li>
+        <li>
+          <strong>Parents stay at the rink.</strong> The City of Richmond requires a parent, guardian or designated adult of
+          any participant under 16 to be present while the child is taking part.
+        </li>
+        <li>
+          <strong>Ages.</strong> The club is for speed skaters of all ages and abilities, and its current pages give no
+          age range; the Withdrawal Policy gives beginning skaters &ldquo;of any age&rdquo; up to 4&ndash;5 lessons to
+          decide whether to continue.
+        </li>
+      </ul>
+      <p class="note">
+        Sources: the club's <LegacyLink path="/membership-fees/">Fees</LegacyLink> page (Try Speed Skating), the notes on
+        the 2026–2027 <LegacyLink path="/practices/">Practice Schedule</LegacyLink> and the{' '}
+        <LegacyLink path="/withdrawal-policy/">Withdrawal Policy</LegacyLink>. Descriptions from past seasons are kept on
+        the archived <LegacyLink path="/2025-fall-intent/">2025–26 Intent to Skate</LegacyLink> page.
+      </p>
+    </div>
+  </OutlineSection>
+
+  <OutlineSection page="try-speed-skating" id="session-times-fees">
+    <div class="entry-content">
+      <ul>
+        <li>A Try Speed Skating trial is <strong>two sessions</strong>, on speed skates, and is <strong>subject to availability</strong>.</li>
+        <li>
+          New skaters join the waitlist with the <a href="#how-to-register">Skater Intake Form</a>, and the Registrar
+          sends a link to register for a 2-day Try Speed Skating session.
+        </li>
+        <li>Speed skates for a trial are a short-term rental and are returned at the end of each session.</li>
+        <li>
+          For the club's regular practice times at the Richmond Olympic Oval, see the{' '}
+          <a href={outlineHref('programs', 'fees-schedule')}>practice schedule</a>.
+        </li>
+      </ul>
+      <p class="note">
+        Sources: <LegacyLink path="/membership-fees/">Fees</LegacyLink>,{' '}
+        <LegacyLink path="/documents/">Registration &amp; Documents</LegacyLink>,{' '}
+        <LegacyLink path="/rrssc-equipment-rental-terms-of-use/" />.
+      </p>
+    </div>
+
+    <ComingSoon what="dates and the fee for the next Try Speed Skating sessions">
+      The last dates announced (on the old homepage) were March 20 &amp; 23, 2026. To hear about the next trial,{' '}
+      <a href="#how-to-register">join the waitlist</a>.
+    </ComingSoon>
+
+    <RelatedList
+      heading="Past Try Speed Skating announcements"
+      layout="list"
+      paths={[
+        '/2021/08/registration-2021-2022/',
+        '/2021/02/spring-skating/',
+        '/2019/10/try-it-session-oct-20-2019/',
+        '/2019/09/registration-day-and-skate-fitting/',
+      ]}
+    />
+  </OutlineSection>
+
+  <OutlineSection page="try-speed-skating" id="equipment-safety">
+    <div class="entry-content">
+      <p>
+        Speed skates have long blades and no ankle support; they can be rented from the club, so you do not need your own to
+        start. <strong>No skater is allowed on the ice without the mandatory safety equipment</strong>:
+      </p>
+      <ul class="checklist">
+        <li>hard shell helmet (no bike helmets)</li>
+        <li>protective eyewear (shatter-resistant glasses held by a strap, or a visor)</li>
+        <li>neck guard</li>
+        <li>cut-resistant gloves</li>
+        <li>cut-resistant ankle protection</li>
+        <li>knee pads (cloth pads of high-density foam; no hard plastic)</li>
+        <li>shin guards</li>
+      </ul>
+      <p>
+        Dress so that no skin is exposed from the chin down to the toes. Choose clothing that lets you move freely and keeps
+        you warm; several thin layers are better than one bulky garment, and sweat pants are better than jeans. Bring thin
+        socks, skate guards and a water bottle (no metal bottles: they melt the ice). The corner boards at practices and
+        competitions are covered with dense foam mats to protect skaters who fall.
+      </p>
+      <p>
+        Helmet standards, where to buy each item and what the club sells:{' '}
+        <a href={outlineHref('member-resources', 'equipment-clothing')}>Equipment &amp; Clothing</a>{' '}
+        (<LegacyLink path="/equipment-and-clothing/">original page</LegacyLink>). Some items are sold in the club{' '}
+        <LegacyLink path="/store/">Store</LegacyLink>. Club safety policies:{' '}
+        <a href={outlineHref('member-resources', 'safe-sport')}>Safe Sport &amp; Safety Policies</a>.
+      </p>
+    </div>
+
+    <RelatedList
+      heading="More for new skaters"
+      layout="list"
+      paths={[
+        '/rrssc-equipment-rental-terms-of-use/',
+        '/2021/09/skate-care/',
+        '/2020/11/skin-suit-orders/',
+      ]}
+    />
+  </OutlineSection>
+
+  <OutlineSection page="try-speed-skating" id="how-to-register">
+    <div class="entry-content">
+      <ol class="steps">
+        <li>
+          <strong>Join the waitlist.</strong> Fill in the Skater Intake Form below, one form for each skater.
+        </li>
+        <li>
+          <strong>Try Speed Skating.</strong> The Registrar contacts you and sends a link to register for a 2-day Try Speed
+          Skating session.
+        </li>
+        <li>
+          <strong>Register with the club.</strong> If you would like to continue, register for the season; see{' '}
+          <a href={outlineHref('programs', 'registration')}>Registration &amp; Renewal</a>. All skaters need a valid Speed
+          Skating BC and Speed Skating Canada membership, which is added during registration.
+        </li>
+      </ol>
+      <p class="note">
+        Source: the Fall 2026–2027 registration process on <LegacyLink path="/documents/">Registration &amp; Documents</LegacyLink>.
+      </p>
+    </div>
+
+    <div class="embedded">
+      <LegacyContent path="/skater-intake-form/" title="Skater Intake Form" />
+    </div>
+    <p class="note">
+      While the online form is unavailable, email{' '}
+      <a href="mailto:info@richmondrockets.org">info@richmondrockets.org</a> to ask about the waitlist.
+    </p>
+  </OutlineSection>
+
+  <OutlineSection page="try-speed-skating" id="faq">
+    <p class="note">Answers come from the club's own pages; follow the link after each answer for the full text.</p>
+    <div class="faq entry-content">
+      <h3>Can I watch a practice before signing up?</h3>
+      <p>
+        Yes, subject to availability: you are welcome to come to a practice and talk to coaches, executives, skaters and
+        parents. (<LegacyLink path="/membership-fees/">Fees</LegacyLink>)
+      </p>
+
+      <h3>Do I need my own speed skates?</h3>
+      <p>
+        No. Try Speed Skating is offered with speed skates, and members can rent skates from the club for the season.
+        (<LegacyLink path="/membership-fees/">Fees</LegacyLink>,{' '}
+        <LegacyLink path="/rrssc-equipment-rental-terms-of-use/">Equipment Rental Terms of Use</LegacyLink>)
+      </p>
+
+      <h3>Do I need to know how to skate already?</h3>
+      <p>
+        Yes. Group 1 skaters must have minimal fundamental skating skills, which the coaches assess during the Try Speed
+        Skating sessions. (<LegacyLink path="/practices/">Practice Schedule</LegacyLink>, 2026–2027)
+      </p>
+
+      <h3>What safety equipment is required?</h3>
+      <p>
+        A hard shell helmet, protective eyewear, neck guard, cut-resistant gloves, cut-resistant ankle protection, knee pads
+        and shin guards, with no skin exposed from chin to toes. See <a href="#equipment-safety">Equipment &amp; Safety</a>.
+        (<LegacyLink path="/equipment-and-clothing/">Equipment and Clothing</LegacyLink>)
+      </p>
+
+      <h3>Do parents have to stay during practice?</h3>
+      <p>
+        Yes, for skaters under 16: the City of Richmond requires a parent, guardian or designated adult to be present.
+        (<LegacyLink path="/practices/">Practice Schedule</LegacyLink>)
+      </p>
+
+      <h3>Which group will my child skate in?</h3>
+      <p>
+        The club decides group placement after the coaches' assessment; skaters cannot choose or register for a group the
+        coaches have not recommended, and placement can change during the season.
+        (<LegacyLink path="/practices/">Practice Schedule</LegacyLink>; see also{' '}
+        <a href={outlineHref('programs', 'club-training')}>Club Training &amp; Training Groups</a>)
+      </p>
+
+      <h3>Do we need a Speed Skating BC / Speed Skating Canada membership?</h3>
+      <p>
+        Yes. All registered skaters must hold a valid SSBC and SSC membership; it is added during registration and its fee
+        is added to your registration. The membership includes accident and general liability insurance.
+        (<LegacyLink path="/documents/">Registration &amp; Documents</LegacyLink>,{' '}
+        <LegacyLink path="/membership-fees/">Fees</LegacyLink>)
+      </p>
+
+      <h3>What if my child decides speed skating is not for them?</h3>
+      <p>
+        Under the Withdrawal Policy, beginning skaters (first year in speed skating) of any age are given up to 4–5 lessons
+        to decide whether to continue. If they stop, a partial refund is given, minus the non-refundable costs and the
+        percentage of the season remaining. (<LegacyLink path="/withdrawal-policy/">Withdrawal Policy</LegacyLink>)
+      </p>
+
+      <h3>Is financial help available?</h3>
+      <p>
+        The club lists KidSport Richmond, Jumpstart and Athletics 4 Kids, organizations that give families financial
+        help with the cost of children's sport (such as registration or equipment). See <a href={outlineHref('programs', 'fees-schedule')}>Fees &amp; Practice Schedule</a>.
+        (<LegacyLink path="/membership-fees/">Fees</LegacyLink>)
+      </p>
+
+      <h3>I already speed skate. Can I drop in?</h3>
+      <p>
+        Only Group 2 level skaters with prior competitive experience, their own speed skates, the mandatory safety equipment
+        and a current SSBC/SSC membership, by pre-approval and after registering and paying through IceReg. Drop-ins are not
+        available for Group 1 / beginner skaters, and there are no walk-ins.
+        (<LegacyLink path="/membership-fees/">Fees</LegacyLink>)
+      </p>
+
+      <h3>How do I hear about the next trial?</h3>
+      <p>
+        Fill in the <a href="#how-to-register">Skater Intake Form</a> to be placed on the waitlist for the next trial.
+        (<a href={outlineHref('contact-us')}>Contact Us</a>)
+      </p>
+    </div>
+  </OutlineSection>
+</SectionLayout>
+
+<style>
+  .faq {
+    max-width: var(--measure);
+  }
+
+  .faq h3 {
+    margin: 0 0 6px;
+    font-size: var(--step-1);
+  }
+
+  .faq p {
+    margin-bottom: var(--space-m);
+  }
+</style>

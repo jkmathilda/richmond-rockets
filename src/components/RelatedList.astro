@@ -1,0 +1,310 @@
+---
+/**
+ * Cards (or a plain list) linking to related pages, posts and other links.
+ * All internal links are checked at build time.
+ *
+ *   ---
+ *   import { postsInCategory } from '../../utils/content';
+ *   ---
+ *   <RelatedList posts={postsInCategory('competitions').slice(0, 6)}
+ *                more={{ href: '/category/competitions/', label: 'All competition news' }} />
+ *
+ *   <RelatedList paths={['/rroc2026/', '/rroc2025/', '/rroc2024/']} layout="list" />
+ *
+ *   <RelatedList links={[{ href: '/docs/RRSSC%20-%20Privacy%20Policy.pdf', title: 'Privacy Policy (PDF)' }]} />
+ *
+ * Props (all optional; items appear in the order paths, posts, links):
+ *   paths    imported page/post/product/volunteer-opportunity paths; title, date, picture and
+ *            summary are filled in automatically (build fails if a path does not exist)
+ *   posts    Post objects (e.g. from postsInCategory() or posts in src/utils/content.ts)
+ *   links    any links: { href, title, description?, image? }. Internal hrefs are checked;
+ *            files in public/ (PDFs) may be given unencoded.
+ *   layout   'cards' (default: grid with pictures) or 'list' (compact list, no pictures)
+ *   heading  optional <h3> above the list
+ *   more     optional "see all" link under the list: { href, label }
+ *   excerpts show post summaries on cards (default true)
+ */
+import type { Post } from '../utils/content';
+import { formatDate, plainText } from '../utils/content';
+import { requireEntry, checkedHref } from '../utils/links';
+
+interface LinkItem {
+  href: string;
+  title: string;
+  description?: string;
+  image?: string;
+}
+
+interface Props {
+  paths?: string[];
+  posts?: Post[];
+  links?: LinkItem[];
+  layout?: 'cards' | 'list';
+  heading?: string;
+  more?: { href: string; label: string };
+  excerpts?: boolean;
+}
+
+const { paths = [], posts = [], links = [], layout = 'cards', heading, more, excerpts = true } = Astro.props;
+
+interface Item {
+  href: string;
+  title: string;
+  date?: string;
+  image?: string;
+  text?: string;
+  external?: boolean;
+}
+
+/** Post excerpt as plain text, at most about 160 characters, cut at a word. */
+const summary = (html: string) => {
+  const text = plainText(html).replace(/\s*\[(…|&hellip;|\.\.\.)\]\s*$/, '').trim();
+  return text.length > 160 ? text.slice(0, 160).replace(/[\s,;:.-]+\S*$/, '') + '…' : text;
+};
+
+const fromPost = (post: Post): Item => ({
+  href: post.path,
+  title: plainText(post.title),
+  date: formatDate(post.date),
+  image: post.featuredImage?.src,
+  text: excerpts ? summary(post.excerptHtml) : undefined,
+});
+
+const items: Item[] = [
+  ...paths.map((path) => {
+    const entry = requireEntry(path, 'RelatedList');
+    if (entry.post) return fromPost(entry.post);
+    const image = entry.page && !entry.page.excluded ? entry.page.featuredImage?.src : undefined;
+    return { href: entry.path, title: entry.title, image };
+  }),
+  ...posts.map(fromPost),
+  ...links.map((l) => ({
+    href: checkedHref(l.href),
+    title: l.title,
+    text: l.description,
+    image: l.image,
+    external: /^https?:/i.test(l.href),
+  })),
+];
+const moreHref = more ? checkedHref(more.href) : undefined;
+---
+
+<div class:list={['related', `related--${layout}`]}>
+  {heading && <h3 class="related-heading">{heading}</h3>}
+  <ul>
+    {
+      items.map((item) => (
+        <li class="related-item">
+          {layout === 'cards' && (
+            <div class:list={['related-image', { 'related-image--empty': !item.image }]} aria-hidden="true">
+              {item.image && <img src={item.image} alt="" loading="lazy" decoding="async" />}
+            </div>
+          )}
+          <div class="related-body">
+            <a class="related-link" href={item.href} rel={item.external ? 'noopener' : undefined}>
+              {item.title}
+            </a>
+            {item.date && <span class="related-date">{item.date}</span>}
+            {layout === 'cards' && item.text && <p class="related-text">{item.text}</p>}
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+  {
+    more && (
+      <p class="related-more">
+        <a href={moreHref}>{more.label} &rarr;</a>
+      </p>
+    )
+  }
+</div>
+
+<style>
+  .related {
+    margin: 0 0 var(--space-m);
+  }
+
+  .related .related-heading {
+    margin: var(--space-l) 0 var(--space-xs);
+    color: var(--color-heading);
+    font-size: var(--step-1);
+    line-height: 1.3;
+  }
+
+  /* ---------- cards ---------- */
+  .related--cards ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+    gap: var(--space-s);
+  }
+
+  .related--cards .related-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-l);
+    background-color: #fff;
+    box-shadow: var(--shadow-s);
+    transition:
+      box-shadow var(--duration) ease,
+      transform var(--duration) var(--ease),
+      border-color var(--duration) ease;
+  }
+
+  .related--cards .related-item:hover {
+    border-color: var(--blue-100);
+    box-shadow: var(--shadow-m);
+    transform: translateY(-2px);
+  }
+
+  .related-image {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background-color: var(--ink-100);
+  }
+
+  /* No picture: just the lane stripe across the top of the card. */
+  .related-image--empty {
+    aspect-ratio: auto;
+    height: 6px;
+    background: linear-gradient(110deg, var(--red-500) 0 30%, transparent 30% calc(30% + 8px), var(--blue-500) calc(30% + 8px));
+  }
+
+  .related-image img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 500ms var(--ease);
+  }
+
+  .related--cards .related-item:hover img {
+    transform: scale(1.04);
+  }
+
+  .related--cards .related-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: var(--space-s) var(--space-s) var(--space-m);
+  }
+
+  .related--cards .related-link {
+    color: var(--navy-900);
+    font-size: var(--step-0);
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  /* The whole card is clickable. */
+  .related--cards .related-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .related--cards .related-link:focus-visible {
+    outline: none;
+  }
+
+  .related--cards .related-item:has(.related-link:focus-visible) {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  .related--cards .related-item:hover .related-link {
+    color: var(--blue-700);
+  }
+
+  .related-date {
+    display: block;
+    margin-top: 6px;
+    color: var(--color-text-subtle);
+    font-size: var(--step--1);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .related-text {
+    margin-top: var(--space-2xs);
+    color: var(--color-text-muted);
+    font-size: var(--step--1);
+    line-height: 1.5;
+  }
+
+  /* ---------- list ---------- */
+  .related--list ul {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .related--list li {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .related--list .related-body {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2px 16px;
+    padding: 10px 4px 10px 22px;
+    transition: background-color var(--duration) ease;
+  }
+
+  /* A small blue chevron before each link. */
+  .related--list .related-body::before {
+    content: '';
+    position: absolute;
+    top: 1.15em;
+    left: 4px;
+    width: 7px;
+    height: 7px;
+    border-top: 2px solid var(--blue-500);
+    border-right: 2px solid var(--blue-500);
+    transform: rotate(45deg);
+  }
+
+  .related--list .related-body:hover {
+    background-color: var(--color-surface-ice);
+  }
+
+  .related--list .related-link {
+    flex: 1 1 18em;
+    color: var(--color-link);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .related--list .related-link:hover {
+    color: var(--navy-900);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .related--list .related-date {
+    margin: 0;
+  }
+
+  .related-more {
+    margin-top: var(--space-s);
+  }
+
+  .related .related-more a {
+    color: var(--red-600);
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .related .related-more a:hover {
+    color: var(--red-700);
+  }
+</style>

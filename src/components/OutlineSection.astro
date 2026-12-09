@@ -1,0 +1,33 @@
+---
+/**
+ * One sub-item of a section page: <section id="<id>"> with its heading.
+ * The title and the heading level come from src/data/outline.ts, so headings,
+ * menu, sub-nav and footer always agree. Sub-sub-items (an item's `children`)
+ * are nested inside their parent and get an <h3>.
+ *
+ *   <OutlineSection page="about-us" id="coaches">
+ *     <p>...</p>
+ *     <OutlineSection page="about-us" id="coach-photos">...</OutlineSection>
+ *   </OutlineSection>
+ *
+ * Throws (failing the build) if `id` is not in the outline for `page`.
+ */
+import { getItem } from '../data/outline';
+import type { SectionSlug } from '../data/outline';
+
+interface Props {
+  /** The section page's slug, e.g. 'programs'. */
+  page: SectionSlug;
+  /** The anchor id from outline.ts, e.g. 'registration'. */
+  id: string;
+}
+
+const { page, id } = Astro.props;
+const { item, depth } = getItem(page, id);
+const Heading = depth === 1 ? 'h2' : 'h3';
+---
+
+<section id={id} class:list={['outline-section', `outline-section--depth-${depth}`]} aria-labelledby={`${id}-heading`}>
+  <Heading id={`${id}-heading`} class="outline-heading">{item.title}</Heading>
+  <slot />
+</section>

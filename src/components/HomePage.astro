@@ -1,17 +1,20 @@
 ---
 /**
- * The homepage, assembled from the sections defined in src/data/home.ts plus
- * the latest news. `page` selects which page of the "Rocket News" grid to show
- * (the homepage itself is page 1; /page/2/ and onwards reuse this component).
+ * The homepage: banner, the seven section entry points (from
+ * src/data/outline.ts), the welcome / about text with the affiliation logos,
+ * the latest news and the sponsors (from src/data/home.ts).
+ * `page` selects which page of the "Rocket News" grid to show (the homepage
+ * itself is page 1; /page/2/ and onwards reuse this component).
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
-import HeroSlider from './HeroSlider.astro';
 import PostCard from './PostCard.astro';
 import Pagination from './Pagination.astro';
 import Sponsors from './Sponsors.astro';
-import { slides, intro, about, newsBackground, sponsorsIntro, sponsorTiers } from '../data/home';
+import { banner, intro, about, newsBackground, sponsorsIntro, sponsorTiers } from '../data/home';
+import { outline } from '../data/outline';
 import { site } from '../data/site';
 import { posts, chunk } from '../utils/content';
+import { checkedHref } from '../utils/links';
 
 interface Props {
   page?: number;
@@ -20,47 +23,102 @@ interface Props {
 const { page = 1 } = Astro.props;
 const newsPages = chunk(posts, site.homePostsPerPage);
 const news = newsPages[page - 1] ?? [];
+const buttons = banner.buttons.map((b) => ({ ...b, href: checkedHref(b.href) }));
+const [featured, ...sections] = outline;
 ---
 
 <BaseLayout title={page > 1 ? `Page ${page} of ${newsPages.length}` : undefined}>
-  <h1 class="visually-hidden">{site.name}</h1>
+  <section class="banner on-dark">
+    <img
+      class="banner-image"
+      src={banner.image.src}
+      width={banner.image.width}
+      height={banner.image.height}
+      alt={banner.image.alt}
+      fetchpriority="high"
+    />
+    <div class="container banner-copy">
+      <span class="stripe-mark" aria-hidden="true"></span>
+      <h1 class="display">{banner.title}</h1>
+      <p class="banner-buttons">
+        {buttons.map((b, i) => <a class:list={['button', i === 0 ? 'button--primary' : 'button--ghost']} href={b.href}>{b.label}</a>)}
+      </p>
+    </div>
+  </section>
 
-  <HeroSlider slides={slides} />
-
-  <section class="intro on-dark">
-    <div class="container intro-inner">
-      <img
-        class="intro-image"
-        src={intro.image.src}
-        width={intro.image.width}
-        height={intro.image.height}
-        alt={intro.image.alt}
-      />
-      <div class="intro-text">
-        <Fragment set:html={intro.html} />
-        <p class="intro-buttons">
-          {intro.buttons.map((b) => <a class="button" href={b.href}>{b.label}</a>)}
-        </p>
+  <section id="sections" class="entry-points" aria-labelledby="sections-heading">
+    <div class="container">
+      <h2 id="sections-heading" class="visually-hidden">Explore the club</h2>
+      <article class="entry entry--featured">
+        <h3 class="display"><a href={featured.href}>{featured.title}</a></h3>
+        <p class="entry-blurb">{featured.blurb}</p>
+        <ul class="entry-links">
+          {featured.items.map((item) => <li><a href={`${featured.href}#${item.id}`}>{item.title}</a></li>)}
+        </ul>
+      </article>
+      <div class="entry-grid">
+        {
+          sections.map((s) => (
+            <article class="entry">
+              <span class="stripe-mark" aria-hidden="true"></span>
+              <h3 class="display"><a href={s.href}>{s.title}</a></h3>
+              <p class="entry-blurb">{s.blurb}</p>
+              <ul class="entry-links">
+                {s.items.map((item) => (
+                  <li>
+                    <a href={`${s.href}#${item.id}`}>{item.title}</a>
+                  </li>
+                ))}
+              </ul>
+              <a class="entry-more" href={s.href} aria-hidden="true" tabindex="-1">
+                Go to {s.title} <span class="arrow">&rarr;</span>
+              </a>
+            </article>
+          ))
+        }
       </div>
     </div>
   </section>
 
-  <section class="about">
-    <div class="container about-inner">
-      <div class="about-text" set:html={about.html} />
-      {
-        about.logos.map((logo) => (
-          <a class="about-logo" href={logo.href}>
-            <img src={logo.src} width={logo.width} height={logo.height} alt={logo.name} />
-          </a>
-        ))
-      }
+  <section class="welcome" aria-labelledby="welcome-heading">
+    <div class="container">
+      <span class="stripe-mark" aria-hidden="true"></span>
+      <h2 id="welcome-heading" class="welcome-heading display">About the Richmond Rockets</h2>
+      <div class="welcome-inner">
+        <div class="welcome-text prose">
+          <Fragment set:html={intro.html} />
+          <Fragment set:html={about.html} />
+        </div>
+        <div class="welcome-media">
+          <img
+            class="welcome-image"
+            src={intro.image.src}
+            width={intro.image.width}
+            height={intro.image.height}
+            alt={intro.image.alt}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </div>
+      <ul class="welcome-logos">
+        {
+          about.logos.map((logo) => (
+            <li>
+              <a href={logo.href}>
+                <img src={logo.src} width={logo.width} height={logo.height} alt={logo.name} loading="lazy" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </section>
 
-  <section id="news" class="news on-dark" style={`background-image: url('${newsBackground}')`}>
+  <section id="news" class="news on-dark" style={`--news-photo: url('${newsBackground}')`}>
     <div class="container">
-      <h2 class="section-heading">Rocket News</h2>
+      <span class="stripe-mark" aria-hidden="true"></span>
+      <h2 class="section-heading display">Rocket News</h2>
       <div class="news-grid">
         {news.map((post) => <PostCard post={post} />)}
       </div>
@@ -70,7 +128,8 @@ const news = newsPages[page - 1] ?? [];
 
   <section class="sponsors-intro on-dark">
     <div class="container">
-      <h2 class="section-heading">{sponsorsIntro.title}</h2>
+      <span class="stripe-mark stripe-mark--light" aria-hidden="true"></span>
+      <h2 class="section-heading display">{sponsorsIntro.title}</h2>
       <p set:html={sponsorsIntro.html} />
     </div>
   </section>
@@ -80,75 +139,372 @@ const news = newsPages[page - 1] ?? [];
 
 <style>
   .section-heading {
-    margin-bottom: 30px;
+    margin-bottom: var(--space-l);
     color: #fff;
-    font-size: 30px;
+    font-size: var(--step-4);
+    text-transform: uppercase;
   }
 
-  /* ---------- Intro (blue) ---------- */
-  .intro {
+  .stripe-mark {
+    margin-bottom: var(--space-s);
+  }
+
+  /* White and blue version for the red band. */
+  .stripe-mark--light {
+    background: linear-gradient(110deg, #fff 0 44%, transparent 44% 56%, var(--navy-900) 56% 100%);
+  }
+
+  /* ---------- Banner ---------- */
+  .banner {
     position: relative;
-    padding: 50px 0 40px;
-    background-color: var(--color-brand-blue);
-    color: rgba(255, 255, 255, 0.9);
+    display: flex;
+    align-items: flex-end;
+    min-height: 500px;
+    height: 78vh;
+    max-height: 760px;
+    overflow: hidden;
+    background-color: var(--navy-900);
+    /* The bottom edge leans like a skater in the corner. */
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - clamp(24px, 5vw, 64px)), 0 100%);
   }
 
-  .intro-inner::after {
+  .banner-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 70%;
+  }
+
+  .banner::after {
     content: '';
-    display: table;
-    clear: both;
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to top, rgba(10, 37, 64, 0.88) 0%, rgba(10, 37, 64, 0.45) 45%, rgba(10, 37, 64, 0.05) 75%),
+      linear-gradient(to right, rgba(10, 37, 64, 0.55) 0%, rgba(10, 37, 64, 0) 60%);
   }
 
-  .intro-image {
-    display: block;
-    margin: 0 0 20px;
+  .banner-copy {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    padding-block: var(--space-xl) calc(var(--space-xl) + clamp(24px, 5vw, 64px));
   }
 
-  .intro-text :global(p + p) {
-    margin-top: 1.5rem;
+  .banner h1 {
+    max-width: 13em;
+    color: #fff;
+    font-size: var(--step-5);
+    line-height: 0.95;
+    text-transform: uppercase;
+    text-shadow: 0 2px 24px rgba(10, 37, 64, 0.45);
   }
 
-  .intro-text :global(a:not(.button)) {
+  .banner-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    margin-top: var(--space-l);
+  }
+
+  .banner-buttons .button {
+    min-height: 52px;
+    padding-inline: 1.5em;
+    font-size: 2rem;
+  }
+
+  /* ---------- Section entry points ---------- */
+  .entry-points {
+    margin-top: calc(-1 * clamp(24px, 5vw, 64px));
+    padding: calc(var(--space-xl) + clamp(24px, 5vw, 64px)) 0 var(--space-section);
+    background-color: var(--color-surface-alt);
+  }
+
+  .entry {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-m) var(--space-m) var(--space-m);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-l);
+    background-color: #fff;
+    box-shadow: var(--shadow-s);
+    transition:
+      box-shadow var(--duration) ease,
+      transform var(--duration) var(--ease),
+      border-color var(--duration) ease;
+  }
+
+  .entry:hover {
+    border-color: var(--blue-100);
+    box-shadow: var(--shadow-m);
+    transform: translateY(-2px);
+  }
+
+  .entry .stripe-mark {
+    width: 40px;
+    height: 6px;
+    margin-bottom: var(--space-xs);
+  }
+
+  .entry h3 {
+    font-size: var(--step-3);
+  }
+
+  .entry h3 a {
+    color: var(--navy-900);
+  }
+
+  .entry h3 a:hover {
+    color: var(--blue-700);
+  }
+
+  .entry-blurb {
+    margin-top: var(--space-2xs);
+    color: var(--color-text-muted);
+  }
+
+  .entry-links {
+    margin-top: var(--space-s);
+    padding-top: var(--space-xs);
+    border-top: 1px solid var(--ink-150);
+    font-size: 1.55rem;
+  }
+
+  .entry-links li {
+    padding: 3px 0;
+  }
+
+  .entry-links a {
+    display: inline-flex;
+    gap: 8px;
+    color: var(--color-text);
+    font-weight: 500;
+  }
+
+  .entry-links a::before {
+    content: '';
+    flex: none;
+    width: 7px;
+    height: 7px;
+    margin-top: 0.62em;
+    border-top: 2px solid var(--blue-500);
+    border-right: 2px solid var(--blue-500);
+    transform: rotate(45deg);
+  }
+
+  .entry-links a:hover {
+    color: var(--blue-700);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .entry-more {
+    margin-top: auto;
+    padding-top: var(--space-m);
+    color: var(--red-600);
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .entry-more:hover {
+    color: var(--red-700);
+  }
+
+  /* The first section (Try Speed Skating) is the big blue welcome card. */
+  .entry--featured {
+    margin-bottom: var(--space-m);
+    padding: clamp(2.4rem, 1.6rem + 2.4vw, 4.4rem);
+    overflow: hidden;
+    border: 0;
+    background: linear-gradient(120deg, var(--blue-600) 0%, var(--navy-800) 100%);
+    box-shadow: var(--shadow-m);
+    color: #fff;
+    isolation: isolate;
+  }
+
+  .entry--featured:hover {
+    transform: none;
+  }
+
+  /* A short-track oval drawn behind the text. */
+  .entry--featured::before,
+  .entry--featured::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: 50%;
+    right: -80px;
+    width: 520px;
+    height: 230px;
+    border: 2px solid rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+    transform: translateY(-50%) rotate(-8deg);
+    pointer-events: none;
+  }
+
+  .entry--featured::after {
+    right: -50px;
+    width: 460px;
+    height: 170px;
+    border-color: rgba(232, 37, 44, 0.55);
+  }
+
+  .entry--featured h3 {
+    font-size: var(--step-4);
+    text-transform: uppercase;
+  }
+
+  .entry--featured h3 a,
+  .entry--featured h3 a:hover {
     color: #fff;
   }
 
-  .intro-buttons {
-    padding-top: 4rem;
+  .entry--featured .entry-blurb {
+    max-width: 40em;
+    margin-top: var(--space-xs);
+    color: rgba(255, 255, 255, 0.92);
+    font-size: var(--step-1);
   }
 
-  .intro-buttons .button {
-    margin: 0 4px 10px 0;
+  .entry--featured .entry-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: var(--space-m);
+    padding-top: 0;
+    border-top: 0;
   }
 
-  /* ---------- About + affiliation logos ---------- */
-  .about {
-    padding: 6% 0 4%;
+  .entry--featured .entry-links li {
+    padding: 0;
   }
 
-  .about-inner {
+  .entry--featured .entry-links a {
+    align-items: center;
+    min-height: 40px;
+    padding: 6px 16px;
+    border-radius: var(--radius-pill);
+    background-color: rgba(255, 255, 255, 0.12);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+    color: #fff;
+    font-weight: 600;
+    transition: background-color var(--duration) ease;
+  }
+
+  .entry--featured .entry-links a::before {
+    margin-top: 0;
+    border-color: var(--red-100);
+  }
+
+  .entry--featured .entry-links a:hover {
+    background-color: #fff;
+    color: var(--navy-900);
+    text-decoration: none;
+  }
+
+  .entry--featured .entry-links a:hover::before {
+    border-color: var(--red-600);
+  }
+
+  .entry--featured :focus-visible {
+    outline-color: var(--color-focus-on-dark);
+  }
+
+  .entry-grid {
     display: grid;
-    gap: 30px 20px;
-    align-items: start;
-    justify-items: center;
+    gap: var(--space-m);
   }
 
-  .about-text {
-    justify-self: start;
-    color: var(--color-text);
+  /* ---------- Welcome / about ---------- */
+  .welcome {
+    padding: var(--space-section) 0;
   }
 
-  .about-text :global(p + p) {
-    margin-top: 1.5rem;
+  .welcome-heading {
+    max-width: 14em;
+    margin-bottom: var(--space-l);
+    color: var(--navy-900);
+    font-size: var(--step-4);
+    text-transform: uppercase;
   }
 
-  .about-logo img {
+  .welcome-inner {
+    display: grid;
+    gap: var(--space-xl);
+    align-items: center;
+  }
+
+  .welcome-text {
+    max-width: var(--measure);
+    font-size: var(--step-1);
+    line-height: 1.6;
+  }
+
+  .welcome-text :global(p + p) {
+    margin-top: 1em;
+  }
+
+  .welcome-text :global(strong) {
+    color: var(--color-heading);
+  }
+
+  /* Photo with a slanted red and blue block peeking out behind it. */
+  .welcome-media {
+    position: relative;
+    margin: 0 14px 14px 0;
+  }
+
+  .welcome-media::before {
+    content: '';
+    position: absolute;
+    z-index: 0;
+    inset: 14px -14px -14px 14px;
+    border-radius: var(--radius-l);
+    background: linear-gradient(110deg, var(--red-500) 0 48%, var(--blue-500) 48% 100%);
+  }
+
+  .welcome-image {
+    position: relative;
     display: block;
+    width: 100%;
+    border-radius: var(--radius-l);
+    box-shadow: var(--shadow-l);
+  }
+
+  .welcome-logos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-m) var(--space-xl);
+    margin-top: var(--space-xl);
+    padding-top: var(--space-l);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .welcome-logos a {
+    display: block;
+    border-radius: var(--radius);
+  }
+
+  .welcome-logos img {
+    display: block;
+    width: auto;
+    height: 84px;
   }
 
   /* ---------- Rocket News ---------- */
   .news {
-    padding: 6% 0 4%;
-    background-color: var(--color-brand-blue);
+    padding: var(--space-section) 0;
+    background-color: var(--navy-900);
+    background-image:
+      linear-gradient(180deg, rgba(10, 37, 64, 0.94) 0%, rgba(10, 37, 64, 0.86) 50%, rgba(10, 37, 64, 0.96) 100%),
+      var(--news-photo, none);
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
@@ -156,54 +512,91 @@ const news = newsPages[page - 1] ?? [];
 
   .news-grid {
     display: grid;
-    gap: 20px;
-    align-items: start;
-    margin-bottom: 20px;
+    gap: var(--space-m);
+    align-items: stretch;
   }
 
   .news :global(.pagination) {
-    margin-bottom: 0;
+    margin-top: var(--space-xl);
   }
 
-  /* ---------- Sponsors heading (red) ---------- */
+  /* ---------- Sponsors heading (red band) ---------- */
   .sponsors-intro {
-    padding: 6% 0 4%;
-    background-color: var(--color-brand-red);
+    padding: var(--space-section) 0 calc(var(--space-xl) + clamp(24px, 5vw, 64px));
+    background-color: var(--red-600);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - clamp(24px, 5vw, 64px)), 0 100%);
   }
 
   .sponsors-intro .section-heading {
-    margin-bottom: 10px;
+    margin-bottom: var(--space-s);
   }
 
   .sponsors-intro p {
-    max-width: 745px;
-    margin-bottom: 30px;
-    color: rgba(255, 255, 255, 0.8);
-    font-size: 20px;
+    max-width: 40em;
+    color: #fff;
+    font-size: var(--step-2);
+    font-weight: 500;
+    line-height: 1.4;
   }
 
   .sponsors-intro p :global(a) {
     color: #fff;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
   }
 
-  @media (min-width: 641px) {
-    .intro-image {
-      float: right;
-      max-width: 49%;
-      margin: 0 0 0 20px;
-    }
-  }
-
-  @media (min-width: 481px) {
+  @media (min-width: 560px) {
     .news-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
-  @media (min-width: 769px) {
-    .about-inner,
+  @media (min-width: 641px) {
+    .entry-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 880px) {
+    .welcome-inner {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: var(--space-2xl);
+    }
+  }
+
+  @media (min-width: 900px) {
     .news-grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 960px) {
+    .entry-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .banner {
+      min-height: 520px;
+      height: 76vh;
+    }
+
+    .banner-image {
+      object-position: 62% 70%;
+    }
+
+    .banner-buttons .button {
+      flex: 1 1 auto;
+    }
+
+    .entry--featured::before {
+      right: -260px;
+    }
+
+    .entry--featured::after {
+      right: -230px;
     }
   }
 </style>

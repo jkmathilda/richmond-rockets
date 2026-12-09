@@ -11,6 +11,8 @@ Rewritten by the importer (see `scripts/import/README.md`):
   (medium-size thumbnail linking to the large size); links to WordPress attachment pages point at the image file.
 - "PDF Embedder" blocks become `<div class="rr-pdf"><iframe src="x.pdf">...</iframe><p class="rr-pdf-link"><a>...</a></p></div>`.
 - Links that were dead on the live site (`DEAD_LINK_PREFIXES`) are unlinked, keeping their text.
+- Text on current pages that contradicts a 2026-27 source is corrected by `CONTENT_PATCHES` (exact old/new text,
+  with reason and source; currently only `/membership-fees/`). Dated posts and past-season pages are left as they were.
 
 - `pages.json`: `[{id, slug, path, title, date, modified, html, excluded?}]`. `path` has leading and trailing slash;
   the front page (id 315) is `/`. `excluded` (string reason) means `html` was blanked for privacy: render a short notice or skip the route.

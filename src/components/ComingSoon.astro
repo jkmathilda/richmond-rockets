@@ -1,0 +1,65 @@
+---
+/**
+ * A quiet notice for an outline item the old site has no content for yet.
+ *
+ *   <ComingSoon what="session times and fees for Try Speed Skating" />
+ *   <ComingSoon what="coach bios">
+ *     In the meantime, <a href="/contact-us/">contact us</a>.     (optional extra text)
+ *   </ComingSoon>
+ *
+ * Renders: "Coming soon: <what>." (plus the slot). Every notice carries
+ * data-coming-soon, so remaining gaps can be found in dist/ with
+ *   grep -rl data-coming-soon dist
+ */
+interface Props {
+  /** What is missing, as a lowercase phrase that fits "Coming soon: ___." */
+  what: string;
+}
+
+const { what } = Astro.props;
+const text = what.trim().replace(/[.\s]+$/, '');
+---
+
+<div class="coming-soon" data-coming-soon={text}>
+  <p><strong>Coming soon:</strong> {text}.</p>
+  {Astro.slots.has('default') && <p><slot /></p>}
+</div>
+
+<style>
+  .coming-soon {
+    position: relative;
+    max-width: var(--measure);
+    margin: 0 0 var(--space-m);
+    padding: var(--space-s) var(--space-m) var(--space-s) calc(var(--space-m) + 26px);
+    border: 1px dashed var(--ink-300);
+    border-radius: var(--radius);
+    background-color: var(--color-surface-alt);
+    color: var(--color-text-muted);
+    font-size: var(--step--1);
+    line-height: 1.55;
+  }
+
+  /* A small clock. */
+  .coming-soon::before {
+    content: '';
+    position: absolute;
+    top: calc(var(--space-s) + 0.15em);
+    left: var(--space-s);
+    width: 20px;
+    height: 20px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235b6878' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='M12 7v5l3.5 2'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+
+  .coming-soon p {
+    max-width: none;
+    margin: 0;
+  }
+
+  .coming-soon p + p {
+    margin-top: 6px;
+  }
+
+  .coming-soon strong {
+    color: var(--color-heading);
+  }
+</style>

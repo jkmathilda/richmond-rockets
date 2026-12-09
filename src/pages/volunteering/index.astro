@@ -1,0 +1,221 @@
+---
+/**
+ * /volunteering/ : the "Volunteering" section page.
+ * Sub-items come from src/data/outline.ts; see README.md, "Section pages".
+ *
+ * Sources placed here: /volunteer-opportunities/, /volunteer-agreement/, /volunteer-club/,
+ * /volunteer-reporting-form/, the opportunity in volunteer-opps.json, the "Volunteer Deposit"
+ * part of /membership-fees/, the volunteer tabs of the meet pages, and the news posts that
+ * call for volunteers, officials or coaches.
+ *
+ * Where sources collide, the 2026-27 one wins (README.md, "When sources disagree"): the
+ * minimum hours come from the RRSSC Volunteer Agreement (October 2026). The Fees page's
+ * older "16 hours" text is corrected in the importer (CONTENT_PATCHES).
+ */
+import SectionLayout from '../../layouts/SectionLayout.astro';
+import OutlineSection from '../../components/OutlineSection.astro';
+import LegacyContent from '../../components/LegacyContent.astro';
+import LegacyLink from '../../components/LegacyLink.astro';
+import RelatedList from '../../components/RelatedList.astro';
+import ComingSoon from '../../components/ComingSoon.astro';
+import { outlineHref } from '../../data/outline';
+import { legacyHref } from '../../utils/links';
+
+const contactHref = outlineHref('contact-us', 'contact-information');
+
+const meetVolunteerLinks = [
+  {
+    href: legacyHref('/rroc2025/'),
+    title: 'Richmond Rockets Oval Challenge 2025 (past): "Volunteer" tab',
+    description: 'Parent volunteer opportunities and instructions: IceReg registration, volunteer membership, sign-up sheet.',
+  },
+  {
+    href: legacyHref('/rroc2024/'),
+    title: 'Richmond Rockets Oval Challenge 2024 (past): "Volunteers" tab',
+    description: 'Parent volunteer opportunities and instructions for the 2024 meet.',
+  },
+  {
+    href: legacyHref('/rroc2023/'),
+    title: 'Richmond Rockets Oval Challenge 2023 (past): "Registration" tab',
+    description: 'Parent volunteer opportunities and volunteer, official and coach registration for the 2023 meet.',
+  },
+  {
+    href: legacyHref('/bc-cup-2022/'),
+    title: 'BC Cup Short Track 2022 (past): volunteer instructions',
+    description: 'Arrival times for registration desk, hospitality and other volunteers, site map and volunteer list.',
+  },
+  {
+    href: legacyHref('/2021/09/bc-speed-skating-level-1-clinics/'),
+    title: 'BC Speed Skating Level 1 Officials Clinics (fall 2021, past)',
+    description: 'Introduction to speed skating and officiating for new volunteers.',
+  },
+  {
+    href: legacyHref('/2018/01/v-rrooom-challenge-iv/'),
+    title: 'V-Rrooom Challenge IV (January 2018, past): call for timers and place judges',
+    description: 'A call for parent volunteers to help as timers and place judges, guided by a chief timer and place judge.',
+  },
+];
+---
+
+<SectionLayout
+  page="volunteering"
+  description="How volunteering works at the Richmond Rockets Speed Skating Club: the family volunteer commitment and deposit, volunteer roles, and logging your hours."
+>
+  <p slot="intro">
+    The Richmond Rockets is a volunteer-run club. Skater families help at practices, at the meets we host and in
+    running the club.
+  </p>
+
+  <OutlineSection page="volunteering" id="how-it-works">
+    <div class="entry-content">
+    <p>
+      Volunteering is a way to get involved in speed skating and to contribute to the sport. The club's coaches and
+      management committee are described on the old site as volunteers who rely on support from the parents and
+      friends of skaters.
+    </p>
+    <ul>
+      <li>
+        <strong>Every registered skater's family volunteers.</strong> Each skater family completes a minimum of 20
+        volunteer hours in the regular (Fall/Winter) season and provides a volunteer deposit; see{' '}
+        <a href="#family-commitment">Family Volunteer Commitment</a>.
+      </li>
+      <li>
+        <strong>At practices</strong>, volunteers take attendance, help with supervision and help get skaters ready on
+        the ice.
+      </li>
+      <li>
+        <strong>At meets</strong>, all of the officials are volunteers. Clinics and workshops train parents as time
+        keepers, place judges, clerks of course, lap recorders, runners and more.
+      </li>
+      <li>
+        <strong>Running the club</strong>: the Board of Directors and other club roles are held by volunteers; see{' '}
+        <a href="#roles-sign-up">Volunteer Roles &amp; Sign-Up</a>.
+      </li>
+      <li>
+        <strong>The volunteer coordinator</strong> collects deposits, assigns tasks and keeps the record of volunteer
+        hours at practices and meets, and contacts families about the tasks and hours needed.
+      </li>
+      <li>
+        <strong>Insurance</strong>: all volunteers need a BCSSA (Speed Skating BC) volunteer membership to be insured,
+        whether they are on the ice or not. Parents and guardians add a volunteer membership for themselves when they
+        register.
+      </li>
+    </ul>
+    <p>
+      The terms are set out in the <a href="#family-commitment">RRSSC Volunteer Agreement</a>, which is also listed
+      with the club's <a href={outlineHref('member-resources', 'documents-forms')}>Documents &amp; Forms</a>.
+    </p>
+    </div>
+  </OutlineSection>
+
+  <OutlineSection page="volunteering" id="family-commitment">
+    <div class="entry-content">
+    <p>The RRSSC Volunteer Agreement (October 2026, shown in full below) says:</p>
+    <ul>
+      <li>
+        <strong>Regular season (Fall/Winter): a minimum of 20 hours per skater family</strong> is required to fulfil
+        your obligation to the club.
+      </li>
+      <li>
+        <strong>Volunteer Activity Deposit: $200 for each registered skater</strong>, as a post-dated cheque dated
+        March 31, payable to Richmond Rockets Speed Skating Club. It is returned at the AGM once the minimum hours are
+        reached; if fewer hours are completed, part of the deposit is kept and put towards the expenses of the club's
+        events.
+      </li>
+      <li>
+        <strong>Spring/Summer</strong>: volunteers are still needed, and families are asked to help with club tasks as
+        necessary.
+      </li>
+      <li>
+        Hours can be earned in many ways, for example bringing in a corporate sponsor (1.5 hours per sponsor), jobs at
+        the Richmond Rockets Oval Challenge and at provincial or national competitions the club hosts at the Oval, and
+        operational duties during the regular season.
+      </li>
+    </ul>
+    </div>
+
+    <LegacyContent path="/volunteer-agreement/" title link />
+  </OutlineSection>
+
+  <OutlineSection page="volunteering" id="roles-sign-up">
+    <h3>Current opportunities</h3>
+    <div class="entry-content">
+    <p>
+      The club posts volunteer opportunities on its <LegacyLink path="/volunteer-club/">Club Volunteer Signup</LegacyLink>{' '}
+      page. The most recent one was <strong>Junior Coach Snack Support &ndash; October 2026</strong>: providing a snack
+      for the junior coaches who volunteer on the ice, on October practice days at the Richmond Oval North Rink, with
+      four parent spots and 1 hour of volunteer credit per spot. October 2026 has now passed.
+    </p>
+    </div>
+    <ComingSoon what="new volunteer opportunities and online sign-up">
+      To volunteer in the meantime, please <a href={contactHref}>contact the club</a>.
+    </ComingSoon>
+    <RelatedList
+      layout="list"
+      paths={['/volunteer-opportunity/junior-coach-snack-support-oct-2026/', '/volunteer-club/']}
+    />
+
+    <h3>Volunteer roles</h3>
+    <div class="entry-content">
+    <p>
+      The roles below come from the club's Volunteer Opportunities page: helping at practices, officiating at meets,
+      the elected Board positions, and the non-voting roles that keep the club running through the season. The
+      current board is listed under <a href={outlineHref('about-us', 'board')}>Board of Directors</a>.
+    </p>
+    </div>
+    <LegacyContent path="/volunteer-opportunities/" title link />
+
+    <h3>Volunteering and officiating at meets</h3>
+    <div class="entry-content">
+    <p>
+      The club needs many volunteers for the meets it hosts (see{' '}
+      <a href={outlineHref('competitions', 'hosted-meets')}>Rockets-Hosted Meets</a>). For recent Oval Challenges,
+      volunteers registered for the meet in IceReg so that they were insured, which needs a current SSC/SSBC
+      (volunteer) membership; in 2025 the minimum age for volunteer positions was 16. Lunch was provided for
+      registered full-day volunteers, officials and coaches.
+    </p>
+    <p>
+      The Volunteer Agreement adds that assistant timers and place judges must attend a Level 1 course and be trained
+      by a certified official, and that track stewards must attend a Level 1 course and have advanced speed skating
+      skills. Past meet pages and calls for volunteers:
+    </p>
+    </div>
+    <RelatedList links={meetVolunteerLinks} layout="list" />
+
+    <h3>Coaches</h3>
+    <div class="entry-content">
+    <p>
+      Besides volunteers, the club has coaches who train the skaters and on-ice helpers who assist them at practices.
+      In January 2026 the club posted that it was looking for coaches. Meet the current team under{' '}
+      <a href={outlineHref('about-us', 'coaches')}>Meet Our Coaches</a>.
+    </p>
+    </div>
+    <RelatedList layout="list" paths={['/2026/01/coaches-wanted/']} />
+
+    <RelatedList
+      heading="Earlier notices about volunteering (archive)"
+      layout="list"
+      paths={[
+        '/2021/09/presidents-message/',
+        '/2020/09/registration-is-open/',
+        '/2020/09/return-to-sport/',
+        '/2018/08/2018-2019-registration/',
+      ]}
+    />
+  </OutlineSection>
+
+  <OutlineSection page="volunteering" id="log-hours">
+    <div class="entry-content">
+    <p>
+      The volunteer coordinator keeps the record of volunteer hours at practices and meets. On the old site, families
+      reported their hours with the online <LegacyLink path="/volunteer-reporting-form/">Volunteer Reporting Form</LegacyLink>{' '}
+      (&ldquo;Report Volunteer Hours&rdquo;). Some tasks state the credit they earn, for example 1 hour per spot for
+      the Junior Coach Snack Support, or 1.5 hours per corporate sponsor brought to the club.
+    </p>
+    </div>
+    <ComingSoon what="an online form and step-by-step instructions for logging your volunteer hours">
+      The old reporting form does not work on the new site. Until it is replaced, please{' '}
+      <a href={contactHref}>contact the club</a> to report your hours.
+    </ComingSoon>
+  </OutlineSection>
+</SectionLayout>

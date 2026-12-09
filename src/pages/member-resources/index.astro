@@ -1,0 +1,289 @@
+---
+/**
+ * /member-resources/ : the "Member Resources" section page.
+ * One <OutlineSection> per item of the "member-resources" section in
+ * src/data/outline.ts (ids are linked from the menu, sub-nav and footer).
+ * See README.md, "Section pages".
+ *
+ * Content comes from the imported pages, posts, products and PDFs (embedded with
+ * LegacyContent, linked with LegacyLink / RelatedList / the doc lists below).
+ * Facts written here are taken from those sources; dated material is labelled.
+ */
+import SectionLayout from '../../layouts/SectionLayout.astro';
+import OutlineSection from '../../components/OutlineSection.astro';
+import LegacyContent from '../../components/LegacyContent.astro';
+import LegacyLink from '../../components/LegacyLink.astro';
+import RelatedList from '../../components/RelatedList.astro';
+import { outlineHref } from '../../data/outline';
+import { legacyHref, assetHref, checkedHref } from '../../utils/links';
+
+interface Doc {
+  title: string;
+  href: string;
+  /** Short note shown after the link: format, date, status. */
+  note?: string;
+}
+
+const registrationDocs: Doc[] = [
+  {
+    title: 'RRSSC Program Registration and Participation Policy',
+    href: assetHref('/wp/wp-content/uploads/2026/03/RRSSC_SPR26_Registration_Policy_20260321.pdf'),
+    note: 'PDF, March 2026',
+  },
+  {
+    title: 'RRSSC Waiver and Assumption of Risk (Adult)',
+    href: assetHref('/wp/wp-content/uploads/2022/08/Waiver-Adult-Agreement-2022-2023-RRSSC.pdf'),
+    note: 'PDF, 2022-2023 season',
+  },
+  {
+    title: 'RRSSC Waiver and Assumption of Risk (Minor)',
+    href: assetHref('/wp/wp-content/uploads/2022/08/Waiver-Minor-Agreement-2022-2023-RRSSC.pdf'),
+    note: 'PDF, 2022-2023 season',
+  },
+  {
+    title: 'Release and Waiver – Events',
+    href: legacyHref('/events-release/'),
+    note: 'waiver for event participants, including out-of-town skaters; February 2023',
+  },
+  { title: 'RRSSC Volunteer Agreement', href: legacyHref('/volunteer-agreement/'), note: 'October 2026' },
+  {
+    title: 'RRSSC Equipment Rental Terms of Use',
+    href: legacyHref('/rrssc-equipment-rental-terms-of-use/'),
+    note: 'October 2026; see Equipment & Clothing',
+  },
+  {
+    title: 'RRSSC Withdrawal Form',
+    href: assetHref('/wp/wp-content/uploads/2025/11/2024-2025-Withdrawal-Form.pdf'),
+    note: 'PDF, 2024-2025; see Withdrawal Policy',
+  },
+  {
+    title: 'RRSSC Evaluation Protocol',
+    href: assetHref('/wp/wp-content/uploads/2020/09/2020-2021-RRSSC-Evaluation-Protocol.pdf'),
+    note: 'PDF, 2020-2021',
+  },
+];
+
+const guideDocs: Doc[] = [
+  {
+    title: "A Parent's Guide to Speed Skating (Speed Skating Canada)",
+    href: assetHref('/docs/ParentGuide_EN_Fall2007(web)2.pdf'),
+    note: 'PDF, Fall 2007',
+  },
+  {
+    title: 'Long-Term Athlete Development (LTAD) plan (Speed Skating Canada)',
+    href: assetHref('/docs/LTAD_ENG_final_clickable_lores.pdf'),
+    note: 'PDF',
+  },
+  {
+    title: 'Links & Resources',
+    href: legacyHref('/links/'),
+    note: 'speed skating introductions, governing bodies, technique videos, equipment vendors (last updated 2020; some links are old)',
+  },
+];
+
+const safetyDocs: Doc[] = [
+  {
+    title: 'SSBC Sports Injury Management guidelines',
+    href: checkedHref('https://speedskatingbc.ca/wp-content/uploads/2025/12/SSBC-Guidelines_-Sport-Injury-Management-2023.pdf'),
+    note: 'PDF on the Speed Skating BC site, 2023',
+  },
+  {
+    title: 'BCSSA Concussion Protocol',
+    href: assetHref('/wp/wp-content/uploads/2013/03/BCSSA-Concussion-Policy.pdf'),
+    note: 'PDF',
+  },
+];
+
+const conductDocs: Doc[] = [
+  {
+    title: 'RRSSC Athlete Code of Conduct (to download and sign)',
+    href: assetHref('/wp/wp-content/uploads/2020/08/2020-2021-Athlete-Code-of-Conduct.pdf'),
+    note: 'PDF, 2020-2021',
+  },
+  {
+    title: 'SSBC Athlete Code of Conduct',
+    href: assetHref('/wp/wp-content/uploads/2026/03/SSBC-Code-of-Conduct-for-Athletes-2022.pdf'),
+    note: 'PDF, 2022',
+  },
+  {
+    title: 'SSBC Parent and Guardian Code of Conduct',
+    href: assetHref('/wp/wp-content/uploads/2026/03/SSBC-Code-of-Conduct-for-Parents-and-Guardians-2022.pdf'),
+    note: 'PDF, 2022',
+  },
+];
+
+const covidDocs: Doc[] = [
+  {
+    title: 'Communicable Disease Response Plan',
+    href: legacyHref('/safety-plan/'),
+    note: 'COVID-19 rules, updated August 8, 2021',
+  },
+  {
+    title: 'Communicable Disease Response Plan (full document)',
+    href: assetHref('/wp/wp-content/uploads/2021/08/RRSSC-Communicable-Disease-Response-Plan-20210808.pdf'),
+    note: 'PDF, August 8, 2021',
+  },
+  {
+    title: 'COVID-19 Health Declaration',
+    href: legacyHref('/covid-19-health-declaration/'),
+    note: '2020 daily form; not available on the new site',
+  },
+];
+---
+
+<SectionLayout
+  page="member-resources"
+  description="Richmond Rockets member resources: equipment and clothing, skate rentals and sharpening, documents and forms, and club policies."
+>
+  <p slot="intro">Equipment, forms and club policies for Rockets skaters and families.</p>
+
+  <!-- ============ Equipment & Clothing ============ -->
+  <OutlineSection page="member-resources" id="equipment-clothing">
+    <p>
+      All skaters must wear a hard shell helmet, protective sport glasses, a neck guard, cut-resistant gloves, knee pads
+      and shin guards, with no skin exposed from the chin down to the toes. No skater is allowed on the ice without this
+      mandatory safety equipment. Speed skates can be rented from the club for the season. The full checklist follows.
+    </p>
+    <details class="disclosure">
+      <summary>Equipment and clothing checklist: what to put in your skate bag</summary>
+      <LegacyContent path="/equipment-and-clothing/" />
+    </details>
+
+    <h3>Skate rentals</h3>
+    <p>
+      Under the <LegacyLink path="/rrssc-equipment-rental-terms-of-use/">RRSSC Equipment Rental Terms of Use</LegacyLink>{' '}
+      (October 2026), rented club skates need a $600 skate damage deposit by post-dated cheque and a signed agreement.
+      Renters must attend at least one skate sharpening lesson, keep the skates maintained and sharpened, and use them only
+      at club practices and SSBC/SSC sanctioned competitions.
+    </p>
+    <RelatedList
+      layout="list"
+      paths={['/rrssc-equipment-rental-terms-of-use/', '/2021/09/skate-care/', '/skate-pickup/']}
+    />
+    <p class="note">The Skate Pickup page describes the September 2020 pickup day and is kept for reference.</p>
+
+    <h3>Skate sharpening</h3>
+    <p>
+      Speed skates are sharpened by hand on a sharpening jig with a sharpening stone and a deburring tool, not at a
+      sports store. The club schedules skate sharpening lessons.
+    </p>
+    <ul class="doc-list">
+      <li><LegacyLink path="/speed-skate-sharpening-tutorial/">Speed Skate Sharpening Tutorial</LegacyLink> <span>(step-by-step with photos)</span></li>
+      <li><a href={assetHref('/docs/RRSSC - Skate Sharpening Technique.pdf')}>RRSSC Skate Sharpening Technique</a> <span>(PDF)</span></li>
+    </ul>
+
+    <h3>Club store and clothing</h3>
+    <p>
+      The club sells equipment to members, such as ankle guards (tube socks), skate guards, gloves, and safety glasses
+      and straps. Skate rentals and safety equipment are bought through the club's online store on IceReg.
+    </p>
+    <p>
+      <a class="button" href={checkedHref('https://icereg.ca/#!/events/rrssc-fw-2627/store')}>Richmond Rockets 2026-2027 Online Store</a>
+    </p>
+    <ul class="doc-list">
+      <li><a href={checkedHref('/store/')}>Store</a> <span>(store information and club merchandise)</span></li>
+      <li><a href={checkedHref('/shop/')}>Shop</a> <span>(club merchandise, for information only)</span></li>
+      <li><LegacyLink path="/product/bcst-2026-cross-body-bag/" /> <span>(BC Short Track Championships 2026 merchandise; out of stock)</span></li>
+      <li><LegacyLink path="/2020/11/skin-suit-orders/" /> <span>(club skinsuit order, November 2020)</span></li>
+    </ul>
+  </OutlineSection>
+
+  <!-- ============ Documents & Forms ============ -->
+  <OutlineSection page="member-resources" id="documents-forms">
+    <p>
+      Forms and documents for registered members. How to register is explained under{' '}
+      <a href={outlineHref('programs', 'registration')}>Registration &amp; Renewal</a>; the old{' '}
+      <LegacyLink path="/documents/">Registration &amp; Documents</LegacyLink> page lists the same documents.
+    </p>
+
+    <h3>Registration, waivers and agreements</h3>
+    <ul class="doc-list">
+      {registrationDocs.map((d) => <li><a href={d.href}>{d.title}</a> {d.note && <span>({d.note})</span>}</li>)}
+    </ul>
+
+    <h3>Guides and resources</h3>
+    <ul class="doc-list">
+      {guideDocs.map((d) => <li><a href={d.href}>{d.title}</a> {d.note && <span>({d.note})</span>}</li>)}
+    </ul>
+
+    <p>
+      Safety and conduct documents are under <a href={outlineHref('member-resources', 'policies')}>Policies &amp; Governance</a>;
+      club newsletters are under <a href={outlineHref('about-us', 'club-updates')}>Club Updates &amp; Events</a>.
+    </p>
+  </OutlineSection>
+
+  <!-- ============ Policies & Governance ============ -->
+  <OutlineSection page="member-resources" id="policies">
+    <p>
+      The club's policies on safety, conduct, withdrawals and privacy, and its constitution and by-laws.
+      Read the <a href={assetHref('/docs/RRSSC - Privacy Policy.pdf')}>RRSSC Privacy Policy</a> (PDF) for how the club
+      handles members' personal information.
+    </p>
+
+    <OutlineSection page="member-resources" id="safe-sport">
+      <LegacyContent path="/safe-sport/" />
+      <h4>Injuries and concussions</h4>
+      <ul class="doc-list">
+        {safetyDocs.map((d) => <li><a href={d.href}>{d.title}</a> {d.note && <span>({d.note})</span>}</li>)}
+      </ul>
+      <h4>COVID-19 measures (2020-2022, historical)</h4>
+      <p>
+        During the COVID-19 pandemic the club followed a Communicable Disease Response Plan with daily health
+        declarations and masks off the ice. These pages are kept for reference.
+      </p>
+      <ul class="doc-list">
+        {covidDocs.map((d) => <li><a href={d.href}>{d.title}</a> {d.note && <span>({d.note})</span>}</li>)}
+      </ul>
+      <RelatedList
+        layout="list"
+        paths={[
+          '/2021/04/covid-19-safety-protocols/',
+          '/2020/12/restrictions-update-dec-3/',
+          '/2020/11/extension-of-regional-restrictions/',
+          '/2020/11/face-coverings-and-exercise/',
+          '/2020/11/cbc-marketplace-tested-20-different-masks/',
+          '/2020/10/covid-19-health-declarations/',
+          '/2020/09/return-to-sport/',
+        ]}
+        more={{ href: '/category/covid-19/', label: 'All COVID-19 posts' }}
+      />
+    </OutlineSection>
+
+    <OutlineSection page="member-resources" id="code-of-conduct">
+      <LegacyContent path="/athlete-code-of-conduct/" />
+      <ul class="doc-list">
+        {conductDocs.map((d) => <li><a href={d.href}>{d.title}</a> {d.note && <span>({d.note})</span>}</li>)}
+      </ul>
+    </OutlineSection>
+
+    <OutlineSection page="member-resources" id="withdrawal-policy">
+      <LegacyContent path="/withdrawal-policy/" />
+      <ul class="doc-list">
+        <li>
+          <a href={assetHref('/wp/wp-content/uploads/2025/11/2024-2025-Withdrawal-Form.pdf')}>RRSSC Withdrawal Form</a>{' '}
+          <span>(PDF, 2024-2025)</span>
+        </li>
+        <li>
+          <LegacyLink path="/refund-request-may-2025/" />{' '}
+          <span>(May 2025 online form; not available on the new site)</span>
+        </li>
+      </ul>
+    </OutlineSection>
+
+    <OutlineSection page="member-resources" id="bylaws">
+      <p>
+        The club is governed by its Constitution and Governing By-Laws, last amended June 4, 2024.
+      </p>
+      <ul class="doc-list">
+        <li>
+          <a href={assetHref('/wp/wp-content/uploads/2025/05/RRSSC-2024-Constitution.pdf')}>RRSSC Constitution and Governing By-Laws</a>{' '}
+          <span>(PDF, amended June 4, 2024)</span>
+        </li>
+      </ul>
+      <p>
+        The board elected under the by-laws is listed under{' '}
+        <a href={outlineHref('about-us', 'board')}>Board of Directors</a>.
+      </p>
+    </OutlineSection>
+  </OutlineSection>
+</SectionLayout>

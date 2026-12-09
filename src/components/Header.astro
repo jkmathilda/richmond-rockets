@@ -1,262 +1,175 @@
 ---
 /**
- * Site header: red top bar (social icons + Store), logo in the middle with a
- * menu on each side, and a toggle menu on small screens.
- * Menu entries come from src/data/site.ts.
+ * Site header: logo on the left; Instagram, Facebook and the Menu button on the
+ * right. The Menu button opens the full site menu (SiteMenu.astro) on every
+ * screen size. Social links come from src/data/site.ts; the menu from
+ * src/data/outline.ts.
  */
-import { site, navLeft, navRight, topBarLinks, topBarSocial } from '../data/site';
+import { site, headerSocial } from '../data/site';
 import Icon from './Icon.astro';
-import NavMenu from './NavMenu.astro';
-
-const mobileItems = [...navLeft, ...navRight, ...topBarLinks];
+import SiteMenu from './SiteMenu.astro';
 ---
-
-<div class="topbar">
-  <div class="container topbar-inner">
-    <ul class="topbar-links">
-      {
-        topBarSocial.map((s) => (
-          <li>
-            <a href={s.href} aria-label={s.label}>
-              <Icon name={s.icon} />
-            </a>
-          </li>
-        ))
-      }
-      {
-        topBarLinks.map((l) => (
-          <li>
-            <a href={l.href}>{l.label}</a>
-          </li>
-        ))
-      }
-    </ul>
-  </div>
-</div>
 
 <header class="site-header">
   <div class="container header-inner">
-    <nav class="primary-nav primary-nav--left" aria-label="Main menu">
-      <NavMenu items={navLeft} />
-    </nav>
-
     <a class="site-logo" href="/" rel="home">
       <img src={site.logo.src} width={site.logo.width} height={site.logo.height} alt="" />
-      <span class="visually-hidden">{site.name}</span>
+      <span class="visually-hidden">{site.name} home</span>
     </a>
 
-    <nav class="primary-nav primary-nav--right" aria-label="Secondary menu">
-      <NavMenu items={navRight} alignRight />
-    </nav>
-
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">
-      <span class="menu-toggle-open"><Icon name="menu" /></span>
-      <span class="menu-toggle-close"><Icon name="close" /></span>
-      <span class="visually-hidden">Menu</span>
-    </button>
+    <div class="header-actions">
+      <ul class="header-social">
+        {
+          headerSocial.map((s) => (
+            <li>
+              <a href={s.href} aria-label={s.label} target="_blank" rel="noopener">
+                <Icon name={s.icon} />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      {/* The button needs JavaScript; without it the link leads to the section list on the homepage. */}
+      <a class="menu-button menu-button--nojs" href="/#sections">
+        <Icon name="menu" /><span>Menu</span>
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu" aria-haspopup="dialog" hidden>
+        <Icon name="menu" /><span>Menu</span>
+      </button>
+    </div>
   </div>
-
-  <nav id="mobile-menu" class="mobile-menu" aria-label="Mobile menu" hidden>
-    <ul>
-      {
-        mobileItems.map((item) => (
-          <li>
-            <a href={item.href}>{item.label}</a>
-            {item.children?.length && (
-              <ul>
-                {item.children.map((child) => (
-                  <li>
-                    <a href={child.href}>{child.label}</a>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </li>
-        ))
-      }
-    </ul>
-  </nav>
 </header>
 
-<script is:inline>
-  (function () {
-    var toggle = document.querySelector('.menu-toggle');
-    var menu = document.getElementById('mobile-menu');
-    if (!toggle || !menu) return;
-    function setOpen(open) {
-      toggle.setAttribute('aria-expanded', String(open));
-      menu.hidden = !open;
-    }
-    toggle.addEventListener('click', function () {
-      setOpen(toggle.getAttribute('aria-expanded') !== 'true');
-    });
-    document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape' && !menu.hidden) {
-        setOpen(false);
-        toggle.focus();
-      }
-    });
-  })();
-</script>
+<SiteMenu />
 
 <style>
-  /* ---------- Top bar ---------- */
-  .topbar {
-    display: none;
-    padding: 10px 0;
-    background: var(--color-topbar);
-    font-size: 1.2rem;
-    line-height: 1.5;
-  }
-
-  .topbar-inner {
-    display: flex;
-    justify-content: flex-end;
-    padding-inline: 10px;
-  }
-
-  .topbar-links {
-    display: flex;
-    align-items: center;
-  }
-
-  .topbar-links li {
-    margin: 0 10px;
-  }
-
-  .topbar-links a {
-    display: block;
-    color: rgba(255, 255, 255, 0.9);
-    font-weight: 700;
-  }
-
-  .topbar-links a:hover {
-    color: #fff;
-  }
-
-  .topbar-links :global(.icon) {
-    display: block;
-    width: 12px;
-    height: 12px;
-    margin-block: 3px;
-  }
-
-  /* ---------- Main header ---------- */
   .site-header {
     position: relative;
     z-index: 5;
     background-color: #fff;
+    box-shadow: 0 1px 0 var(--color-border);
+  }
+
+  /* The lane stripe along the bottom edge of the header. */
+  .site-header::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: -1px;
+    left: 0;
+    height: 4px;
+    background: linear-gradient(110deg, var(--red-500) 0 18%, transparent 18% calc(18% + 10px), var(--blue-500) calc(18% + 10px));
   }
 
   .header-inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 20px;
+    gap: 16px;
+    padding-block: 10px 14px;
   }
 
   .site-logo {
     display: block;
-    font-size: 0;
+    flex: none;
+    border-radius: var(--radius);
   }
 
   .site-logo img {
     display: block;
     width: auto;
-    max-height: 200px;
+    height: 60px;
   }
 
-  .primary-nav {
-    display: none;
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
   }
 
-  .menu-toggle {
+  .header-social {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .header-social a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-pill);
+    color: var(--navy-900);
+    transition:
+      background-color var(--duration) ease,
+      color var(--duration) ease;
+  }
+
+  .header-social a:hover {
+    background-color: var(--color-surface-ice);
+    color: var(--blue-700);
+  }
+
+  .header-social :global(.icon) {
+    width: 20px;
+    height: 20px;
+  }
+
+  .menu-button {
     display: inline-flex;
     align-items: center;
-    margin: 0 20px;
-    padding: 4px;
+    gap: 8px;
+    min-height: 46px;
+    margin-left: 8px;
+    padding: 0 18px 0 14px;
     border: 0;
-    background: none;
-    color: #454545;
+    border-radius: var(--radius);
+    background-color: var(--navy-900);
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: 1.9rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    line-height: 1;
+    text-transform: uppercase;
     cursor: pointer;
+    transition: background-color var(--duration) ease;
   }
 
-  .menu-toggle :global(.icon) {
-    display: block;
-    width: 28px;
-    height: 28px;
-  }
-
-  .menu-toggle-close,
-  .menu-toggle[aria-expanded='true'] .menu-toggle-open {
+  .menu-button[hidden] {
     display: none;
   }
 
-  .menu-toggle[aria-expanded='true'] .menu-toggle-close {
-    display: block;
-  }
-
-  /* ---------- Mobile menu ---------- */
-  .mobile-menu {
-    padding: 10px 20px 20px;
-    background: var(--color-page-edge);
-    font-size: 1.4rem;
-  }
-
-  .mobile-menu a {
-    display: block;
-    padding: 8px 0;
-    color: rgba(255, 255, 255, 0.85);
-    font-weight: 700;
-  }
-
-  .mobile-menu a:hover {
+  .menu-button:hover {
+    background-color: var(--red-600);
     color: #fff;
   }
 
-  .mobile-menu ul ul {
-    margin-left: 15px;
-    font-size: 1.3rem;
-  }
-
-  .mobile-menu ul ul a {
-    padding: 5px 0;
-    font-weight: 400;
-  }
-
-  @media (min-width: 481px) {
-    .topbar {
-      display: block;
-    }
+  .menu-button :global(.icon) {
+    width: 22px;
+    height: 22px;
   }
 
   @media (min-width: 769px) {
     .header-inner {
-      justify-content: center;
-      padding: 20px 10px;
+      padding-block: 14px 18px;
     }
 
-    .primary-nav {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      width: 40%;
+    .site-logo img {
+      height: 80px;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .header-actions,
+    .header-social {
+      gap: 0;
     }
 
-    .primary-nav--left {
-      justify-content: flex-end;
-    }
-
-    .site-logo {
-      display: flex;
-      justify-content: center;
-      width: 20%;
-      margin: 0 20px;
-    }
-
-    .menu-toggle,
-    .mobile-menu {
-      display: none;
+    .menu-button {
+      margin-left: 4px;
+      padding: 0 14px 0 12px;
     }
   }
 </style>

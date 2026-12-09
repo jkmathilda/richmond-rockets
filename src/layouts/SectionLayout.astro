@@ -1,0 +1,364 @@
+---
+/**
+ * Layout for the seven section pages (src/pages/<slug>/index.astro).
+ *
+ *   <SectionLayout page="programs">
+ *     <p slot="intro">Optional short introduction under the page title.</p>
+ *     <OutlineSection page="programs" id="intro-to-speed-skating">...</OutlineSection>
+ *     <OutlineSection page="programs" id="club-training">...</OutlineSection>
+ *     ...
+ *   </SectionLayout>
+ *
+ * Gives every section page the same title, intro area and in-page sub-nav
+ * (built from src/data/outline.ts: a sticky sidebar on wide screens, a sticky
+ * scrolling bar on narrow ones).
+ *
+ * Build check: every anchor id listed for this section in outline.ts must
+ * appear on the page exactly once (as id="..."). A missing or duplicated
+ * anchor fails the build, so menu, footer and sub-nav links cannot break.
+ */
+import BaseLayout from './BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import '../styles/sections.css';
+import { getSection, flatItems } from '../data/outline';
+import type { SectionSlug } from '../data/outline';
+
+interface Props {
+  /** The section's slug in outline.ts. */
+  page: SectionSlug;
+  /** Page title; defaults to the section title from outline.ts. */
+  title?: string;
+  /** Meta description for search engines and link previews. */
+  description?: string;
+  /** Social sharing image (site path). */
+  image?: string;
+}
+
+const { page, title, description, image } = Astro.props;
+const section = getSection(page);
+const pageTitle = title ?? section.title;
+
+const body = await Astro.slots.render('default');
+const problems: string[] = [];
+for (const { item } of flatItems(page)) {
+  const count = body.match(new RegExp(`\\sid="${item.id}"`, 'g'))?.length ?? 0;
+  if (count !== 1) problems.push(`"${item.id}" (${item.title}) found ${count} times`);
+}
+if (problems.length) {
+  throw new Error(
+    `SectionLayout /${page}/: every outline anchor must appear exactly once ` +
+      `(use <OutlineSection page="${page}" id="...">): ${problems.join('; ')}`,
+  );
+}
+---
+
+<BaseLayout title={pageTitle} description={description} image={image}>
+  <PageHeader title={pageTitle}>
+    {
+      Astro.slots.has('intro') && (
+        <div class="section-intro">
+          <slot name="intro" />
+        </div>
+      )
+    }
+  </PageHeader>
+
+  <div class="container section-page">
+    <div class="section-columns">
+      <nav class="section-nav" aria-label={`${section.title}: on this page`}>
+        <p class="section-nav-title" aria-hidden="true">On this page</p>
+        <ul>
+          {
+            section.items.map((item) => (
+              <li>
+                <a href={`#${item.id}`}>{item.title}</a>
+                {item.children?.length && (
+                  <ul class="section-nav-sub">
+                    {item.children.map((child) => (
+                      <li>
+                        <a href={`#${child.id}`}>{child.title}</a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <div class="section-body">
+        <Fragment set:html={body} />
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  // Highlight the sub-nav link of the section being read.
+  const nav = document.querySelector<HTMLElement>('.section-nav');
+  if (nav && 'IntersectionObserver' in window) {
+    const links = new Map<string, HTMLAnchorElement>();
+    nav.querySelectorAll<HTMLAnchorElement>(':scope > ul > li > a').forEach((a) => {
+      links.set(decodeURIComponent(a.hash.slice(1)), a);
+    });
+    const sections = [...links.keys()]
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+    const visible = new Set<string>();
+
+    const update = () => {
+      const current = sections.find((s) => visible.has(s.id));
+      links.forEach((a, id) => {
+        if (current && id === current.id) {
+          a.setAttribute('aria-current', 'location');
+          // Keep the active link in view in the horizontal bar on phones.
+          const bar = a.closest('ul');
+          if (bar && bar.scrollWidth > bar.clientWidth) {
+            bar.scrollTo({ left: a.offsetLeft - 16, behavior: 'smooth' });
+          }
+        } else {
+          a.removeAttribute('aria-current');
+        }
+      });
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) visible.add(e.target.id);
+          else visible.delete(e.target.id);
+        }
+        update();
+      },
+      { rootMargin: '-80px 0px -55% 0px' },
+    );
+    sections.forEach((s) => observer.observe(s));
+  }
+</script>
+
+<style>
+  .section-page {
+    padding-block: var(--space-l) var(--space-section);
+  }
+
+  .section-intro {
+    max-width: 44em;
+    margin-top: var(--space-s);
+    color: var(--ink-800);
+    font-size: var(--step-1);
+    line-height: 1.55;
+  }
+
+  .section-intro :global(p + p) {
+    margin-top: 0.8em;
+  }
+
+  .section-intro :global(a) {
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  }
+
+  /* ---------- Sub-nav: sticky scrolling bar (narrow screens) ---------- */
+  .section-nav {
+    position: sticky;
+    top: 0;
+    z-index: 4;
+    margin: calc(-1 * var(--space-l)) calc(-1 * var(--gutter)) var(--space-l);
+    border-bottom: 1px solid var(--color-border);
+    background-color: rgba(255, 255, 255, 0.94);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+
+  .section-nav-title,
+  .section-nav-sub {
+    display: none;
+  }
+
+  .section-nav > ul {
+    display: flex;
+    gap: 8px;
+    padding: 10px var(--gutter);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .section-nav > ul::-webkit-scrollbar {
+    display: none;
+  }
+
+  .section-nav > ul > li {
+    flex: none;
+  }
+
+  .section-nav > ul > li > a {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 16px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background-color: #fff;
+    color: var(--navy-900);
+    font-size: 1.45rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition:
+      background-color var(--duration) ease,
+      border-color var(--duration) ease,
+      color var(--duration) ease;
+  }
+
+  .section-nav > ul > li > a:hover {
+    border-color: var(--blue-500);
+  }
+
+  .section-nav > ul > li > a[aria-current] {
+    border-color: var(--navy-900);
+    background-color: var(--navy-900);
+    color: #fff;
+  }
+
+  /* ---------- Section headings (OutlineSection) ---------- */
+  .section-body {
+    min-width: 0;
+  }
+
+  .section-body :global(.outline-section) {
+    scroll-margin-top: 76px;
+  }
+
+  /* Sections are separated by a hairline and plenty of air. */
+  .section-body > :global(* + *) {
+    margin-top: var(--space-xl);
+    padding-top: var(--space-xl);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .section-body :global(.outline-section--depth-2) {
+    margin-top: var(--space-xl);
+  }
+
+  .section-body :global(.outline-heading) {
+    color: var(--navy-900);
+  }
+
+  /* h2: condensed italic with the lane stripe above it. */
+  .section-body :global(h2.outline-heading) {
+    max-width: 24em;
+    margin-bottom: var(--space-m);
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    font-style: italic;
+    line-height: 1.05;
+    letter-spacing: 0.005em;
+  }
+
+  .section-body :global(h2.outline-heading)::before {
+    content: '';
+    display: block;
+    width: 44px;
+    height: 6px;
+    margin-bottom: var(--space-xs);
+    background: var(--stripe);
+  }
+
+  /* h3 (nested items): smaller, with a blue bar on the left. */
+  .section-body :global(h3.outline-heading) {
+    margin-bottom: var(--space-s);
+    padding-left: 14px;
+    border-left: 4px solid var(--blue-500);
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-style: italic;
+    line-height: 1.1;
+  }
+
+  /* ---------- Wide screens: sidebar sub-nav ---------- */
+  @media (min-width: 960px) {
+    .section-page {
+      padding-top: var(--space-xl);
+    }
+
+    .section-columns {
+      display: grid;
+      grid-template-columns: 232px minmax(0, 1fr);
+      gap: var(--space-2xl);
+      align-items: start;
+    }
+
+    .section-nav {
+      top: var(--space-m);
+      margin: 0;
+      border: 0;
+      background: none;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+
+    .section-nav-title {
+      display: block;
+      margin-bottom: var(--space-xs);
+      color: var(--color-text-subtle);
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .section-nav > ul {
+      display: block;
+      padding: 0;
+      border-left: 2px solid var(--color-border);
+      overflow: visible;
+    }
+
+    .section-nav-sub {
+      display: block;
+    }
+
+    .section-nav a,
+    .section-nav > ul > li > a {
+      display: block;
+      min-height: 0;
+      margin-left: -2px;
+      padding: 7px 0 7px 16px;
+      border: 0;
+      border-left: 2px solid transparent;
+      border-radius: 0;
+      background: none;
+      color: var(--ink-600);
+      font-size: 1.5rem;
+      font-weight: 500;
+      line-height: 1.35;
+      white-space: normal;
+    }
+
+    .section-nav-sub a {
+      padding: 4px 0 4px 30px;
+      font-size: 1.4rem;
+    }
+
+    .section-nav a:hover,
+    .section-nav > ul > li > a:hover {
+      border-left-color: var(--blue-500);
+      color: var(--navy-900);
+    }
+
+    .section-nav a[aria-current],
+    .section-nav > ul > li > a[aria-current] {
+      border-left: 4px solid var(--red-600);
+      margin-left: -3px;
+      padding-left: 15px;
+      background: none;
+      color: var(--navy-900);
+      font-weight: 700;
+    }
+
+    .section-body :global(.outline-section) {
+      scroll-margin-top: var(--space-m);
+    }
+  }
+</style>

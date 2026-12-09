@@ -1,0 +1,27 @@
+---
+/**
+ * A link to an imported page, post, product or volunteer opportunity, checked
+ * at build time: the build fails if `path` does not exist.
+ *
+ *   <LegacyLink path="/practices/" />                       -> text is the item's title
+ *   <LegacyLink path="/practices/">the practice schedule</LegacyLink>
+ *   <LegacyLink path="/rroc2026/" hash="results" class="button" />
+ *
+ * For links in TypeScript (lists, data) use legacyHref() / checkedHref() /
+ * assetHref() from src/utils/links.ts instead.
+ */
+import { requireEntry } from '../utils/links';
+
+interface Props {
+  path: string;
+  /** Optional #anchor on the target page (without '#'). Not checked here; scripts/check-links.py checks it. */
+  hash?: string;
+  class?: string;
+}
+
+const { path, hash, class: className } = Astro.props;
+const entry = requireEntry(path, 'LegacyLink');
+const href = hash ? `${entry.path}#${hash}` : entry.path;
+---
+
+<a href={href} class={className}>{Astro.slots.has('default') ? <slot /> : entry.title}</a>

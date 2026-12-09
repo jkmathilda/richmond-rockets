@@ -1,0 +1,293 @@
+---
+/**
+ * /competitions/ : the "Competitions" section page.
+ * Sub-items come from src/data/outline.ts; see README.md, "Section pages".
+ *
+ * Sources placed here: the old /competitions/ page (embedded under Upcoming Meets),
+ * the meet pages /rroc2023/ ... /rroc2026/, /bcst2026/, /bc-cup-2022/, the event waiver
+ * /events-release/, /lt-poll/, /club-records/, /pbs/, and every news post that reports a
+ * meet, results or athlete highlights (RESULT_POSTS below).
+ */
+import SectionLayout from '../../layouts/SectionLayout.astro';
+import OutlineSection from '../../components/OutlineSection.astro';
+import LegacyContent from '../../components/LegacyContent.astro';
+import LegacyLink from '../../components/LegacyLink.astro';
+import RelatedList from '../../components/RelatedList.astro';
+import ComingSoon from '../../components/ComingSoon.astro';
+import { outlineHref } from '../../data/outline';
+import { requireEntry } from '../../utils/links';
+import type { Post } from '../../utils/content';
+
+/**
+ * News posts that report a meet, results, podiums, championships or athlete
+ * highlights. Listed under "Results & Highlights", newest first, grouped by year.
+ * Every path is checked at build time.
+ */
+const RESULT_POSTS = [
+  // 2026
+  '/2026/11/rockets-shine-at-bc-cup-2026/',
+  '/2026/06/end-of-year-wrap-up/',
+  '/2026/04/rockets-in-winnipeg/',
+  '/2026/03/richmond-rockets-bcst-2026/',
+  '/2026/02/2026-xcanada-youth-long-track-championships/',
+  '/2026/01/richmond-rockets-shine-at-bc-long-track-event-in-fort-st-john/',
+  // 2025
+  '/2025/12/rockets-celebrate-outstanding-results-at-2025-bc-cup-short-track/',
+  '/2025/06/2025-ssbc-awards-and-agm/',
+  '/2025/04/richmond-rockets-bring-home-medals-at-the-canadian-youth-short-track-championships/',
+  '/2025/03/richmond-rockets-bring-home-medals-from-short-track-championships/',
+  '/2025/01/richmond-speed-skaters-all-medal-at-b-c-long-track-championships/',
+  '/2025/01/bc-long-track-championships-2025/',
+  // 2024
+  '/2024/12/medal-haul-for-richmond-rockets-on-home-ice/',
+  '/2024/09/bc-cup-2024/',
+  '/2024/07/mini-meet/',
+  '/2024/03/rockets-skaters-bcst/',
+  '/2024/02/richmond-speed-skating-athletes-medals-at-bc-winter-games/',
+  '/2024/02/recap-2024-richmond-rockets-oval-challenge/',
+  '/2024/01/bcwg/',
+  '/2024/01/congratulations-bclt-skaters/',
+  // 2023
+  '/2023/11/bc-cup-2023/',
+  '/2023/04/congrats-skaters-at-canadian-youth-short-track/',
+  '/2023/03/richmond-rockets-take-overall-gold-and-silver-at-bc-short-track-speed-skating-championships/',
+  '/2023/02/thank-you-for-joining-us-at-the-2023-richmond-rockets-oval-challenge/',
+  '/2023/01/rockets-skaters-take-gold-and-silver-at-fort-st-john/',
+  // 2022
+  '/2022/07/rockets-selected-club-excellence-award-finalist/',
+  '/2022/03/congratulations-rockets-at-manitoba/',
+  '/2022/03/richmond-speed-skater-lights-up-calgary-event/',
+  '/2022/03/2022-bc-short-track-championships/',
+  // 2019
+  '/2019/12/bc-cups-1-and-2/',
+  '/2019/04/richmond-sports-awards/',
+  '/2019/04/2019-canwest-results/',
+  '/2019/04/rockets-news-spring-2019/',
+  '/2019/03/bc-short-track-2019/',
+  // 2018
+  '/2018/05/master-athlete-winner-congratulations-nam/',
+  '/2018/03/bc-short-track-championship-photos/',
+  '/2018/02/bc-winter-games/',
+  '/2018/01/richmond-rockets-news/',
+  '/2018/01/v-rrooom-photos/',
+  // 2017
+  '/2017/07/richmond-news-canada-150/',
+  '/2017/04/april-2017-newsletter/',
+  '/2017/03/bcst-championship-results/',
+  '/2017/03/v-rrooom-challenge-iii-photos/',
+  '/2017/03/v-rrooom-challenge-iii/',
+  '/2017/01/rockets-speed-skaters-thrive-on-long-track-too/',
+  '/2017/01/burnaby-interclub-jan-7-2017/',
+];
+
+const resultPosts: Post[] = RESULT_POSTS.map((path) => {
+  const entry = requireEntry(path, 'competitions results');
+  if (!entry.post) throw new Error(`competitions results: "${path}" is not a news post`);
+  return entry.post;
+}).sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+
+const byYear = new Map<string, Post[]>();
+for (const post of resultPosts) {
+  const year = post.date.slice(0, 4);
+  if (!byYear.has(year)) byYear.set(year, []);
+  byYear.get(year)!.push(post);
+}
+const years = [...byYear.entries()];
+---
+
+<SectionLayout
+  page="competitions"
+  description="Speed skating meets and the competition calendar, the meets the Richmond Rockets host at the Richmond Olympic Oval, and our skaters' results and highlights."
+>
+  <p slot="intro">
+    The meet calendar, the meets our club hosts at the Richmond Olympic Oval, and news of our skaters' results.
+  </p>
+
+  <OutlineSection page="competitions" id="upcoming-meets">
+    <div class="entry-content">
+      <p>
+        Meets are hosted by different clubs throughout the season, mostly in the Lower Mainland, the Fraser Valley and
+        the Interior. The club's Competitions page below explains how meets work and what they typically cost, and
+        has the <strong>2026&ndash;27 calendar</strong> of BC and national meets, the skater categories and a glossary.
+        Speed Skating BC publishes the full list of BC and national events at <a href="https://speedskatingbc.ca/events/">speedskatingbc.ca/events</a>.
+      </p>
+    </div>
+
+    <LegacyContent path="/competitions/" />
+
+    <h3>Long track</h3>
+    <div class="entry-content">
+      <p>
+        BC Long Track meets have no age or speed requirements, but the only long track rink in BC is in Fort St. John,
+        so some travel is needed. In November 2025 the club polled members about buying long track blades that Group 2
+        skaters could rent for these meets (the poll closed on November 28, 2025):{' '}
+        <LegacyLink path="/lt-poll/" />.
+      </p>
+    </div>
+
+    <RelatedList
+      heading="Earlier season calendars (archive)"
+      layout="list"
+      paths={['/2019/09/events-calendar-sept-dec-2019/', '/2017/10/2017-2018-competitions/']}
+    />
+  </OutlineSection>
+
+  <OutlineSection page="competitions" id="hosted-meets">
+    <h3>Richmond Rockets Oval Challenge (RROC)</h3>
+    <div class="entry-content">
+    <p>
+      The club hosts the <strong>Richmond Rockets Oval Challenge</strong> (formerly the <strong>V-Rrooom
+      Challenge</strong>), an interclub meet held in February each year at the Richmond Olympic Oval, 6111 River Road,
+      Richmond. In recent years it has been an SSBC-sanctioned ability meet raced on 100&nbsp;m and 111.2&nbsp;m tracks,
+      described as the last meet to improve on or acquire qualifying times for the BC Short Track Championships in
+      March. Questions about the meet went to{' '}
+      <a href="mailto:competitions@richmondrockets.org">competitions@richmondrockets.org</a>.
+    </p>
+    </div>
+
+    <ComingSoon what="the date and details of the 2027 Richmond Rockets Oval Challenge">
+      The pages below are for past meets.
+    </ComingSoon>
+
+    <h4>Past Oval Challenges</h4>
+    <ul class="meet-history">
+      <li>
+        <span class="meet-when">Saturday, February 14, 2026 <span class="meet-past">Past</span></span>
+        <span class="meet-links"><LegacyLink path="/rroc2026/">RROC 2026 event page</LegacyLink> (thank-you letter, meet information, photos)</span>
+      </li>
+      <li>
+        <span class="meet-when">Saturday, February 15, 2025 <span class="meet-past">Past</span></span>
+        <span class="meet-links"><LegacyLink path="/rroc2025/">RROC 2025 event page</LegacyLink> (thank-you letter, format, registration, safety, schedule, volunteers, photos)</span>
+      </li>
+      <li>
+        <span class="meet-when">Saturday, February 17, 2024 <span class="meet-past">Past</span></span>
+        <span class="meet-links">
+          <LegacyLink path="/rroc2024/">RROC 2024 event page</LegacyLink> (format, registration, volunteers, seeding,
+          photos, results) &middot; <LegacyLink path="/2024/02/recap-2024-richmond-rockets-oval-challenge/">recap</LegacyLink>
+        </span>
+      </li>
+      <li>
+        <span class="meet-when">Saturday, February 18, 2023 <span class="meet-past">Past</span></span>
+        <span class="meet-links">
+          <LegacyLink path="/rroc2023/">RROC 2023 event page</LegacyLink> (results, photos, overview, skater lists,
+          schedule, registration) &middot;{' '}
+          <LegacyLink path="/2023/01/richmond-rockets-oval-challenge-2023/">announcement</LegacyLink> &middot;{' '}
+          <LegacyLink path="/2023/02/thank-you-for-joining-us-at-the-2023-richmond-rockets-oval-challenge/">thank-you</LegacyLink>
+        </span>
+      </li>
+      <li>
+        <span class="meet-when">February 12, 2022 <span class="meet-past">Cancelled</span></span>
+        <span class="meet-links"><LegacyLink path="/2022/01/cancellation-of-richmond-interclub/">Cancellation of the 2022 Oval Challenge</LegacyLink></span>
+      </li>
+      <li>
+        <span class="meet-when">V-Rrooom Challenge IV, Saturday, January 20, 2018 <span class="meet-past">Past</span></span>
+        <span class="meet-links">
+          <LegacyLink path="/2018/01/v-rrooom-challenge-iv/">announcement</LegacyLink> &middot;{' '}
+          <LegacyLink path="/2018/01/v-rrooom-photos/">photos</LegacyLink>
+        </span>
+      </li>
+      <li>
+        <span class="meet-when">V-Rrooom Challenge III, February 25, 2017 <span class="meet-past">Past</span></span>
+        <span class="meet-links">
+          <LegacyLink path="/2017/03/v-rrooom-challenge-iii/">results</LegacyLink> &middot;{' '}
+          <LegacyLink path="/2017/03/v-rrooom-challenge-iii-photos/">photos</LegacyLink>
+        </span>
+      </li>
+    </ul>
+    <p>
+      Event waiver for the Oval Challenge:{' '}
+      <LegacyLink path="/events-release/">Release and Waiver of Liability and Assumption of Risk Agreement (Events)</LegacyLink>.
+    </p>
+
+    <h3>Provincial meets at the Richmond Olympic Oval</h3>
+    <div class="entry-content">
+    <p>
+      Provincial competitions held at our home rink also have pages on this site. Families can help as volunteers:
+      see <a href={outlineHref('volunteering', 'roles-sign-up')}>Volunteer Roles &amp; Sign-Up</a>.
+    </p>
+    </div>
+    <ul class="meet-history">
+      <li>
+        <span class="meet-when">BC Short Track Championships, March 13&ndash;15, 2026 <span class="meet-past">Past</span></span>
+        <span class="meet-links">
+          <LegacyLink path="/bcst2026/">event page</LegacyLink> (information, schedules, store) &middot;{' '}
+          <LegacyLink path="/2026/03/richmond-rockets-bcst-2026/">Rockets results</LegacyLink>
+        </span>
+      </li>
+      <li>
+        <span class="meet-when">BC Cup Short Track, November 22&ndash;24, 2024 <span class="meet-past">Past</span></span>
+        <span class="meet-links">
+          <LegacyLink path="/2024/09/bc-cup-2024/">event post and photos</LegacyLink> &middot;{' '}
+          <LegacyLink path="/2024/12/medal-haul-for-richmond-rockets-on-home-ice/">Medal haul for Richmond Rockets on home ice</LegacyLink>
+        </span>
+      </li>
+      <li>
+        <span class="meet-when">BC Cup Short Track 2022 &amp; Team BC Short Track and Canada Winter Games Trials, December 17&ndash;19, 2022 <span class="meet-past">Past</span></span>
+        <span class="meet-links"><LegacyLink path="/bc-cup-2022/">event page</LegacyLink> (volunteer instructions, schedule)</span>
+      </li>
+    </ul>
+  </OutlineSection>
+
+  <OutlineSection page="competitions" id="results">
+    <div class="entry-content">
+      <p>
+        News of our skaters' races, podiums, championships and awards, newest first. Each item links to the full
+        story.
+      </p>
+    </div>
+
+    <RelatedList heading="Latest" posts={resultPosts.slice(0, 3)} />
+
+    <h3>All results &amp; highlights by year</h3>
+    {years.map(([year, list]) => <RelatedList heading={year} posts={list} layout="list" />)}
+    <p>
+      See also the <a href="/category/competitions/">Competitions</a> news category and all <a href="/news/">news</a>.
+    </p>
+
+    <h3>Club records &amp; personal bests</h3>
+    <ComingSoon what="club records and skaters' personal best times">
+      The old <LegacyLink path="/club-records/">Club Records</LegacyLink> page was never filled in (it holds only
+      placeholder rows), and the old <LegacyLink path="/pbs/">Rockets Personal Bests</LegacyLink> page is empty.
+      Skaters' personal best times from sanctioned meets can be looked up on the{' '}
+      <a href="https://dashboard.speedskatingbc.ca/timeDetails.php">Speed Skating BC dashboard</a>.
+    </ComingSoon>
+  </OutlineSection>
+</SectionLayout>
+
+<style>
+  /* Past meets: date line, then the links. */
+  .meet-history {
+    max-width: var(--measure);
+    margin: 0 0 var(--space-m);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .meet-history li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .meet-when {
+    flex: 0 0 100%;
+    color: var(--color-heading);
+    font-weight: 700;
+  }
+
+  .meet-past {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 2px 10px;
+    border-radius: var(--radius-pill);
+    background-color: var(--ink-100);
+    color: var(--ink-600);
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    vertical-align: 2px;
+  }
+</style>

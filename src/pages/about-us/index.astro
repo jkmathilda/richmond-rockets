@@ -1,0 +1,332 @@
+---
+/**
+ * /about-us/ : the "About Us" section page.
+ * One <OutlineSection> per item of the "about-us" section in src/data/outline.ts
+ * (ids are linked from the menu, sub-nav and footer). See README.md, "Section pages".
+ *
+ * Content comes from the imported pages and posts (embedded with LegacyContent,
+ * linked with LegacyLink / RelatedList) and from src/data/home.ts. Facts written
+ * here are taken from those sources; dated material is labelled with its date.
+ */
+import SectionLayout from '../../layouts/SectionLayout.astro';
+import OutlineSection from '../../components/OutlineSection.astro';
+import LegacyContent from '../../components/LegacyContent.astro';
+import LegacyLink from '../../components/LegacyLink.astro';
+import RelatedList from '../../components/RelatedList.astro';
+import ComingSoon from '../../components/ComingSoon.astro';
+import EntryContent from '../../components/EntryContent.astro';
+import Sponsors from '../../components/Sponsors.astro';
+import { about, sponsorsIntro, sponsorTiers } from '../../data/home';
+import { outlineHref } from '../../data/outline';
+import { posts } from '../../utils/content';
+import { requireEntry, legacyHref, assetHref } from '../../utils/links';
+
+/**
+ * Photos for "Photos of Rockets Skaters at the Oval": picked from galleries of
+ * imported posts/pages whose text says they were taken at the Richmond Olympic
+ * Oval. The figures are read from the imported HTML at build time (not copied);
+ * the build fails if a photo is no longer there.
+ */
+function galleryFigures(path: string, picks: number[], label: string): string[] {
+  const entry = requireEntry(path, 'about-us gallery');
+  const html = entry.post?.html ?? entry.page?.html ?? '';
+  const figures = html.match(/<figure class="rr-gallery-item"[\s\S]*?<\/figure>/g) ?? [];
+  return picks.map((i) => {
+    const figure = figures[i];
+    if (!figure) throw new Error(`about-us gallery: "${path}" has no gallery photo #${i + 1}`);
+    return figure.replace(/aria-label="[^"]*"/, `aria-label="Photo: ${label}"`);
+  });
+}
+
+const ovalGallery = `<div class="rr-gallery">${[
+  ...galleryFigures('/2026/03/richmond-rockets-bcst-2026/', [0, 1, 2, 3, 4, 5, 7, 9, 10], 'BC Short Track Championships, March 2026, Richmond Olympic Oval'),
+  ...galleryFigures('/rroc2026/', [0, 1, 2], 'Richmond Rockets Oval Challenge, February 2026, Richmond Olympic Oval'),
+].join('')}</div>`;
+
+/** Latest club news that is not a competition report (those are listed under Competitions). */
+const latestClubNews = posts
+  .filter((p) => !p.categories.some((c) => c.slug === 'competitions' || c.slug === 'press'))
+  .slice(0, 6);
+
+const newsletters = [
+  { href: assetHref('/docs/club_updates/April 2016 Newsletter.pdf'), title: 'April 2016 Newsletter (PDF)' },
+  { href: assetHref('/wp/wp-content/uploads/2017/02/October-2016.pdf'), title: 'October 2016 Newsletter (PDF)' },
+  { href: assetHref('/wp/wp-content/uploads/2017/02/December-2016.pdf'), title: 'December 2016 Newsletter (PDF)' },
+  { href: assetHref('/wp/wp-content/uploads/2017/04/April-2017-Newsletter2c.pdf'), title: 'April 2017 Newsletter (PDF)' },
+];
+---
+
+<SectionLayout
+  page="about-us"
+  description="About the Richmond Rockets Speed Skating Club: our club, our home ice at the Richmond Olympic Oval, our coaches and board, club news and our sponsors."
+>
+  <p slot="intro">
+    The Richmond Rockets Speed Skating Club is a short track speed skating club in Richmond, BC, founded in 2006,
+    practising at the Richmond Olympic Oval.
+  </p>
+
+  <!-- ============ Our Club ============ -->
+  <OutlineSection page="about-us" id="our-club">
+    <div class="prose">
+      <Fragment set:html={about.html} />
+    </div>
+    <ul class="about-logos">
+      {
+        about.logos.map((logo) => (
+          <li>
+            <a href={logo.href}>
+              <img src={logo.src} width={logo.width} height={logo.height} alt={logo.name} loading="lazy" />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p>
+      As a volunteer-based club, the Rockets rely on coaches, board members and parents; see{' '}
+      <a href={outlineHref('volunteering')}>Volunteering</a> to get involved.
+    </p>
+    <RelatedList
+      heading="Messages from our Presidents"
+      layout="list"
+      paths={[
+        '/2022/08/welcome-back/',
+        '/2021/09/presidents-message/',
+        '/2018/12/merry-christmas-and-happy-holidays-rockets-and-rocket-supporters/',
+      ]}
+    />
+  </OutlineSection>
+
+  <!-- ============ Our Home Ice ============ -->
+  <OutlineSection page="about-us" id="home-ice">
+    <OutlineSection page="about-us" id="training-venue">
+      <p>
+        We run our practice sessions on the two Olympic-size hockey rinks at the{' '}
+        <a href="https://richmondoval.ca/">Richmond Olympic Oval</a>, 6111 River Road, Richmond, BC. As our club
+        president wrote in September 2021, the Richmond Oval is the official Regional Training Centre for the sport, and
+        “we are very fortunate to have this as our home”.
+      </p>
+      <p>
+        The Oval also hosts the meets we organise, such as the{' '}
+        <a href={outlineHref('competitions', 'hosted-meets')}>Richmond Rockets Oval Challenge</a>, and runs its own
+        high-performance short track program (some Rockets skaters and alumni train in it) and summer camps.
+      </p>
+      <ul class="bullets">
+        <li>Practice times: <a href={outlineHref('programs', 'fees-schedule')}>Fees &amp; Practice Schedule</a></li>
+        <li>Directions and map: <a href={outlineHref('contact-us', 'location-map')}>Richmond Olympic Oval Location &amp; Map</a></li>
+      </ul>
+      <RelatedList layout="list" paths={['/2021/09/presidents-message/', '/2021/05/ovalhp-camps/', '/2019/08/new-ice-times/']} />
+    </OutlineSection>
+
+    <OutlineSection page="about-us" id="oval-photos">
+      <p>
+        Rockets racing at the Richmond Olympic Oval during the BC Short Track Championships (March 2026) and the Richmond
+        Rockets Oval Challenge (February 2026). Select a photo to enlarge it.
+      </p>
+      <EntryContent html={ovalGallery} />
+      <RelatedList
+        heading="More photos taken at the Oval"
+        paths={[
+          '/2026/03/richmond-rockets-bcst-2026/',
+          '/rroc2026/',
+          '/2025/06/2025-ssbc-awards-and-agm/',
+          '/2024/12/medal-haul-for-richmond-rockets-on-home-ice/',
+        ]}
+        excerpts={false}
+        more={{ href: '/category/photos/', label: 'All photo posts' }}
+      />
+    </OutlineSection>
+  </OutlineSection>
+
+  <!-- ============ Coaches ============ -->
+  <OutlineSection page="about-us" id="coaches">
+    <p>
+      “At the Richmond Rockets, we have dedicated coaches who spend hours planning and creating individual training
+      programs for each skater in our skating groups. […] All our coaches have competitive speed skating backgrounds.”
+      (Club president, <LegacyLink path="/2022/08/welcome-back/">Welcome Back, August 2022</LegacyLink>)
+    </p>
+
+    <OutlineSection page="about-us" id="coach-photos">
+      <ComingSoon what="photos and names of our current coaching staff" />
+      <p>Coaches named in recent club news (this is not a confirmed current list):</p>
+      <ul class="bullets">
+        <li>
+          <strong>Christopher (Chris) Poljer-So</strong>: head coach, in{' '}
+          <LegacyLink path="/2025/03/richmond-rockets-bring-home-medals-from-short-track-championships/">March 2025</LegacyLink>
+        </li>
+        <li>
+          <strong>Daniel Lakusta</strong> and <strong>Quirin Teh</strong>: named as Rockets coaches with Christopher
+          Poljer-So in <LegacyLink path="/2024/12/medal-haul-for-richmond-rockets-on-home-ice/">December 2024</LegacyLink>
+        </li>
+        <li>
+          <strong>Sophie Beriault</strong>: named as a Rockets coach in{' '}
+          <LegacyLink path="/2024/02/richmond-speed-skating-athletes-medals-at-bc-winter-games/">February 2024</LegacyLink>
+        </li>
+        <li>
+          <strong>Coach Cormac</strong>: thanked for his guidance at{' '}
+          <LegacyLink path="/2026/11/rockets-shine-at-bc-cup-2026/">BC Cup 2026 (November 2026)</LegacyLink>
+        </li>
+      </ul>
+    </OutlineSection>
+
+    <OutlineSection page="about-us" id="coach-bios">
+      <ComingSoon what="short bios of our current coaches" />
+      <h4>From club news</h4>
+      <p>
+        <strong>Christopher Poljer-So</strong> is a former Richmond Rockets skater and a former high-performance short
+        track speed skater who trained in Calgary. The club hired him in{' '}
+        <LegacyLink path="/2019/08/new-ice-times/">August 2019</LegacyLink> to coach Group 1; he was then also an assistant
+        coach in the Oval's high-performance program. By March 2025 he was the club's head coach.
+      </p>
+      <h4>Coaches wanted</h4>
+      <p>
+        In <LegacyLink path="/2026/01/coaches-wanted/">January 2026</LegacyLink> the club posted that it is looking for
+        coaches. If you are interested, <a href={outlineHref('contact-us', 'general-inquiries')}>contact us</a>.
+      </p>
+      <RelatedList
+        heading="Past coaches and Coach's Corner"
+        layout="list"
+        paths={[
+          '/2020/08/thank-you-coach-nathalie/',
+          '/2019/09/events-calendar-sept-dec-2019/',
+          '/2018/01/richmond-rockets-news/',
+          '/2017/12/thank-you-yan-yan/',
+          '/2017/08/welcome-back-rockets/',
+        ]}
+        more={{ href: '/category/coachs-corner/', label: "All Coach's Corner posts" }}
+      />
+    </OutlineSection>
+  </OutlineSection>
+
+  <!-- ============ Board ============ -->
+  <OutlineSection page="about-us" id="board">
+    <LegacyContent path="/board-members/" />
+    <p>
+      The board is elected at the club's Annual General Meeting (AGM). The club's constitution and by-laws are under{' '}
+      <a href={outlineHref('member-resources', 'bylaws')}>Bylaws &amp; Constitution</a>.
+    </p>
+    <RelatedList
+      heading="AGMs and board announcements"
+      layout="list"
+      paths={['/2026/06/end-of-year-wrap-up/', '/2025/06/2025-ssbc-awards-and-agm/', '/2020/07/2020-agm/', '/2019/04/rockets-news-spring-2019/']}
+      links={[
+        { href: legacyHref('/rrssc-agm-registration/'), title: 'AGM 2025 Registration (2025; the form is not available on the new site)' },
+      ]}
+    />
+  </OutlineSection>
+
+  <!-- ============ Club Updates & Events ============ -->
+  <OutlineSection page="about-us" id="club-updates">
+    <p>
+      The latest club news is below. Competition results are under{' '}
+      <a href={outlineHref('competitions', 'results')}>Results &amp; Highlights</a>, and every post is in the{' '}
+      <a href="/news/">news archive</a>.
+    </p>
+    <RelatedList posts={latestClubNews} more={{ href: '/news/', label: 'All news' }} />
+
+    <RelatedList
+      heading="Awards and recognition"
+      layout="list"
+      paths={[
+        '/2025/06/2025-ssbc-awards-and-agm/',
+        '/2022/07/rockets-selected-club-excellence-award-finalist/',
+        '/2019/04/richmond-sports-awards/',
+        '/2018/05/master-athlete-winner-congratulations-nam/',
+        '/2017/07/richmond-news-canada-150/',
+      ]}
+    />
+
+    <RelatedList
+      heading="Tributes"
+      layout="list"
+      paths={['/2023/07/jims-memorial-service/', '/2023/03/our-friend-jim-minami/']}
+    />
+
+    <RelatedList
+      heading="Club events and season updates"
+      layout="list"
+      paths={[
+        '/2024/07/mini-meet/',
+        '/2023/07/ssbc-summer-training-events/',
+        '/2023/02/fundraiser-with-justmulch/',
+        '/2022/01/cancellation-of-richmond-interclub/',
+        '/2022/01/happy-new-year/',
+        '/2021/09/bc-speed-skating-level-1-clinics/',
+        '/2021/08/registration-2021-2022/',
+        '/2021/06/2021-06-race/',
+        '/2021/02/spring-skating/',
+        '/2020/12/winter-learn-to-speed-skate/',
+        '/2020/11/practices-resume/',
+        '/2020/11/practices-suspended/',
+        '/2020/09/registration-is-open/',
+        '/2019/10/try-it-session-oct-20-2019/',
+        '/2019/09/registration-day-and-skate-fitting/',
+        '/2018/08/2018-2019-registration/',
+        '/2017/08/2017-2018-registration/',
+        '/2017/07/canada-day-parade-2017/',
+      ]}
+      more={{ href: '/category/news/', label: 'All General News posts' }}
+    />
+
+    <h3>Newsletters</h3>
+    <p>Club newsletters from 2016 to 2019 (also listed on the old <LegacyLink path="/newsletters/">Newsletters</LegacyLink> page):</p>
+    <RelatedList layout="list" links={newsletters} />
+    <RelatedList
+      layout="list"
+      paths={['/2017/04/april-2017-newsletter/', '/2018/01/richmond-rockets-news/', '/2019/04/rockets-news-spring-2019/']}
+    />
+
+    <h3>Our club in the media</h3>
+    <LegacyContent path="/media/" />
+    <p>
+      More press coverage: <a href="/category/press/">In the Press</a>.
+    </p>
+
+    <h3>Photo archive</h3>
+    <p>
+      Photos and slideshow links from meets and practices, 2010 to 2016, are on the old{' '}
+      <LegacyLink path="/photos-2017/">Photos</LegacyLink> page (many of its external slideshow links are very old). Newer
+      photos are in the <a href="/category/photos/">photo posts</a>.
+    </p>
+  </OutlineSection>
+
+  <!-- ============ Sponsors ============ -->
+  <OutlineSection page="about-us" id="sponsors">
+    <p set:html={sponsorsIntro.html} />
+    <div class="about-sponsors">
+      <Sponsors tiers={sponsorTiers} />
+    </div>
+    <h3>Earlier support</h3>
+    <ul class="bullets">
+      <li>
+        <LegacyLink path="/sponsors/">2016–2017 Sponsors</LegacyLink> (historical list of sponsor logos from the 2016–2017 season)
+      </li>
+      <li>
+        <a href={assetHref('/docs/media_release/Congrats letter for gaming grants - from Teresa Wat, MLA.pdf')}>
+          Congratulation letter from Richmond Centre MLA Teresa Wat on the club receiving a gaming grant
+        </a> (PDF, September 4, 2013)
+      </li>
+    </ul>
+  </OutlineSection>
+</SectionLayout>
+
+<style>
+  .about-logos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-m) var(--space-xl);
+    align-items: center;
+    margin: var(--space-m) 0;
+  }
+
+  .about-logos img {
+    display: block;
+    width: auto;
+    max-height: 84px;
+  }
+
+  /* The shared Sponsors block is built for the full-width homepage; fit it to the column. */
+  .about-sponsors :global(.sponsors) {
+    gap: var(--space-l);
+    padding: var(--space-s) 0 var(--space-m);
+  }
+</style>
