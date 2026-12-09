@@ -1,0 +1,30 @@
+---
+/** /category/<slug>/ and /category/<slug>/page/N/ : posts in one category. */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PostList from '../../../components/PostList.astro';
+import { site } from '../../../data/site';
+import { categories, postsInCategory, chunk } from '../../../utils/content';
+
+export function getStaticPaths() {
+  return categories.flatMap((category) => {
+    const pages = chunk(postsInCategory(category.slug), site.postsPerPage);
+    return pages.map((items, i) => ({
+      params: { slug: category.slug, page: i === 0 ? undefined : `page/${i + 1}` },
+      props: { category, items, current: i + 1, total: pages.length },
+    }));
+  });
+}
+
+const { category, items, current, total } = Astro.props;
+const title = current > 1 ? `${category.name} - Page ${current} of ${total}` : category.name;
+---
+
+<BaseLayout title={title}>
+  <PostList
+    posts={items}
+    current={current}
+    total={total}
+    baseUrl={`/category/${category.slug}/`}
+    heading={category.name}
+  />
+</BaseLayout>

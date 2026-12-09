@@ -1,0 +1,38 @@
+---
+/**
+ * /store/ : the Store page text imported from WordPress (it links to the club's
+ * external online store), followed by the club merchandise in src/data/products.json.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EntryContent from '../components/EntryContent.astro';
+import ProductGrid from '../components/ProductGrid.astro';
+import { pages, products, plainText } from '../utils/content';
+
+const page = pages.find((p) => p.path === '/store/');
+const title = page ? plainText(page.title) : 'Store';
+---
+
+<BaseLayout title={title}>
+  <div class="container content-main">
+    <h1 class="page-title">{title}</h1>
+    {page && page.html.trim() !== '' && <EntryContent html={page.html} />}
+    {
+      products.length > 0 && (
+        <section>
+          <h2 class="store-heading">Club merchandise</h2>
+          <ProductGrid />
+        </section>
+      )
+    }
+  </div>
+</BaseLayout>
+
+<style>
+  .store-heading {
+    margin-top: 20px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--color-border);
+    font-size: 2.2rem;
+    font-weight: 700;
+  }
+</style>

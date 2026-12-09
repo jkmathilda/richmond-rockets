@@ -1,0 +1,55 @@
+---
+/** /volunteer-opportunity/<slug>/ : one volunteer opportunity from src/data/volunteer-opps.json. */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EntryContent from '../../components/EntryContent.astro';
+import { volunteerOpps, plainText } from '../../utils/content';
+
+export function getStaticPaths() {
+  return volunteerOpps.map((opp) => ({ params: { slug: opp.slug }, props: { opp } }));
+}
+
+const { opp } = Astro.props;
+const details = [
+  { label: 'When', value: opp.when },
+  { label: 'Where', value: opp.where },
+  { label: 'Open volunteer spots', value: opp.openSpots },
+].filter((d) => d.value);
+---
+
+<BaseLayout title={plainText(opp.title)}>
+  <article class="container content-main">
+    <h1 class="page-title" set:html={opp.title} />
+    {
+      details.length > 0 && (
+        <dl class="opp-details">
+          {details.map((d) => (
+            <>
+              <dt>{d.label}</dt>
+              <dd>{d.value}</dd>
+            </>
+          ))}
+        </dl>
+      )
+    }
+    <EntryContent html={opp.html} />
+    <p class="notice">
+      Online sign-up is not available on the new site yet. Please
+      <a href="/contact-us/">contact the club</a> to volunteer.
+    </p>
+    <p><a href="/volunteer-opportunities/">&larr; All volunteer opportunities</a></p>
+  </article>
+</BaseLayout>
+
+<style>
+  .opp-details {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 6px 20px;
+    margin-bottom: 26px;
+    font-size: 1.6rem;
+  }
+
+  .opp-details dt {
+    font-weight: 700;
+  }
+</style>

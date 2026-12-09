@@ -1,0 +1,56 @@
+---
+/** One entry in a news list (/news/, category pages): title, image, excerpt, meta, Read More. */
+import type { Post } from '../utils/content';
+import PostMeta from './PostMeta.astro';
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+// Lists show the uncropped image at about 1024px wide (featuredImageLarge), falling back to the
+// original upload; the square crop (featuredImage) is only used for homepage cards.
+const full = post.featuredImageFull;
+const image = post.featuredImageLarge ?? (typeof full === 'string' ? { src: full } : full) ?? post.featuredImage;
+---
+
+<article class="post-summary">
+  <h2 class="page-title"><a href={post.path} set:html={post.title} /></h2>
+  {
+    image && (
+      <a class="post-summary-image" href={post.path} tabindex="-1" aria-hidden="true">
+        <img src={image.src} width={image.width} height={image.height} alt="" loading="lazy" decoding="async" />
+      </a>
+    )
+  }
+  <div class="post-summary-excerpt" set:html={post.excerptHtml} />
+  <PostMeta post={post} />
+  <a class="button" href={post.path}>Read More<span class="visually-hidden">: <Fragment set:html={post.title} /></span></a>
+</article>
+
+<style>
+  .post-summary {
+    margin-bottom: 6%;
+  }
+
+  .post-summary-image {
+    display: block;
+    margin-bottom: 2%;
+  }
+
+  .post-summary-image img {
+    display: block;
+  }
+
+  .post-summary-excerpt {
+    margin-bottom: 16px;
+  }
+
+  .post-summary-excerpt :global(p) {
+    margin-bottom: 16px;
+  }
+
+  .post-summary :global(.meta) {
+    margin-bottom: 2%;
+  }
+</style>

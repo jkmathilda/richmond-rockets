@@ -1,0 +1,235 @@
+---
+/**
+ * Photo lightbox for imported content (no libraries).
+ *
+ * Any link inside .entry-content that wraps an <img> and points at an image
+ * file on this site (.jpg/.jpeg/.png/.gif/.webp) opens the image in an overlay
+ * instead of navigating. Photos in the same gallery (.rr-gallery or a block
+ * gallery) form one set; other linked images on the page form another.
+ *
+ * Keyboard: Esc closes, Left/Right arrows move through the set, Tab cycles the
+ * buttons. On touch screens, swipe left/right. Without JavaScript the links
+ * simply open the image file.
+ *
+ * Included once by EntryContent.astro; Astro adds the script and styles to a
+ * page only once even if EntryContent is used several times.
+ */
+---
+
+<script>
+  const IMAGE_FILE = /\.(jpe?g|png|gif|webp)$/i;
+  const GROUP = '.rr-gallery, .wp-block-gallery';
+
+  function isImageLink(a: HTMLAnchorElement) {
+    return a.origin === location.origin && IMAGE_FILE.test(a.pathname) && a.querySelector('img') !== null;
+  }
+
+  function groupOf(a: Element) {
+    return a.closest(GROUP) ?? a.closest('.entry-content');
+  }
+
+  function captionOf(a: HTMLAnchorElement) {
+    const box = a.closest('figure, .wp-caption');
+    const caption = box?.querySelector('figcaption, .wp-caption-text')?.textContent ?? '';
+    return caption.trim() || a.querySelector('img')?.alt.trim() || '';
+  }
+
+  let dialog: HTMLDialogElement;
+  let image: HTMLImageElement;
+  let caption: HTMLElement;
+  let counter: HTMLElement;
+  let slides: HTMLAnchorElement[] = [];
+  let index = 0;
+  let opener: HTMLElement | null = null;
+
+  function build() {
+    dialog = document.createElement('dialog');
+    dialog.className = 'rr-lightbox';
+    dialog.setAttribute('aria-label', 'Photo viewer');
+    dialog.innerHTML = `
+      <button type="button" class="rr-lightbox-close" aria-label="Close">&times;</button>
+      <figure>
+        <img alt="" />
+        <figcaption></figcaption>
+      </figure>
+      <p class="rr-lightbox-count" aria-live="polite"></p>
+      <button type="button" class="rr-lightbox-prev" aria-label="Previous photo">&lsaquo;</button>
+      <button type="button" class="rr-lightbox-next" aria-label="Next photo">&rsaquo;</button>`;
+    document.body.append(dialog);
+    image = dialog.querySelector('img')!;
+    caption = dialog.querySelector('figcaption')!;
+    counter = dialog.querySelector('.rr-lightbox-count')!;
+
+    dialog.querySelector('.rr-lightbox-close')!.addEventListener('click', () => dialog.close());
+    dialog.querySelector('.rr-lightbox-prev')!.addEventListener('click', () => show(index - 1));
+    dialog.querySelector('.rr-lightbox-next')!.addEventListener('click', () => show(index + 1));
+    // A click on the dark area around the photo closes the viewer.
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog || e.target === dialog.querySelector('figure')) dialog.close();
+    });
+    // Esc is handled by <dialog> itself.
+    dialog.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') show(index - 1);
+      else if (e.key === 'ArrowRight') show(index + 1);
+      else return;
+      e.preventDefault();
+    });
+    let touchX: number | null = null;
+    dialog.addEventListener('touchstart', (e) => (touchX = e.touches[0].clientX), { passive: true });
+    dialog.addEventListener('touchend', (e) => {
+      if (touchX === null) return;
+      const dx = e.changedTouches[0].clientX - touchX;
+      if (Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1));
+      touchX = null;
+    });
+    dialog.addEventListener('close', () => {
+      image.removeAttribute('src');
+      opener?.focus();
+    });
+  }
+
+  function show(i: number) {
+    index = (i + slides.length) % slides.length;
+    const link = slides[index];
+    image.src = link.href;
+    image.alt = captionOf(link);
+    caption.textContent = captionOf(link);
+    caption.hidden = caption.textContent === '';
+    counter.textContent = slides.length > 1 ? `${index + 1} / ${slides.length}` : '';
+    // Warm the cache for the neighbours so arrowing through is quick.
+    for (const n of [index - 1, index + 1]) {
+      if (slides.length > 1) new Image().src = slides[(n + slides.length) % slides.length].href;
+    }
+  }
+
+  document.addEventListener('click', (e) => {
+    const a = (e.target as Element).closest?.('.entry-content a[href]') as HTMLAnchorElement | null;
+    if (!a || !isImageLink(a)) return;
+    // Let Ctrl/Cmd/Shift-click and middle-click open the file as usual.
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    if (!dialog) build();
+    const group = groupOf(a);
+    slides = [...(group?.querySelectorAll<HTMLAnchorElement>('a[href]') ?? [])].filter(
+      (link) => isImageLink(link) && groupOf(link) === group,
+    );
+    dialog.classList.toggle('rr-lightbox--single', slides.length < 2);
+    opener = a;
+    show(slides.indexOf(a));
+    dialog.showModal();
+  });
+</script>
+
+<style is:global>
+  .rr-lightbox {
+    width: 100vw;
+    max-width: none;
+    height: 100vh;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: rgba(0, 0, 0, 0.92);
+    color: #fff;
+  }
+
+  .rr-lightbox::backdrop {
+    background: rgba(0, 0, 0, 0.6);
+  }
+
+  html:has(.rr-lightbox[open]) {
+    overflow: hidden;
+  }
+
+  .rr-lightbox figure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    margin: 0;
+    padding: 50px 60px;
+  }
+
+  .rr-lightbox img {
+    min-height: 0;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+
+  .rr-lightbox figcaption {
+    margin-top: 10px;
+    font-size: 1.5rem;
+    text-align: center;
+  }
+
+  .rr-lightbox-count {
+    position: absolute;
+    top: 14px;
+    left: 20px;
+    margin: 0;
+    font-size: 1.4rem;
+    opacity: 0.8;
+  }
+
+  .rr-lightbox button {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.4);
+    color: #fff;
+    font-size: 34px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .rr-lightbox button:hover,
+  .rr-lightbox button:focus-visible {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  .rr-lightbox button:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+
+  .rr-lightbox-close {
+    top: 6px;
+    right: 10px;
+  }
+
+  .rr-lightbox-prev,
+  .rr-lightbox-next {
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .rr-lightbox-prev { left: 8px; }
+  .rr-lightbox-next { right: 8px; }
+
+  .rr-lightbox--single .rr-lightbox-prev,
+  .rr-lightbox--single .rr-lightbox-next {
+    display: none;
+  }
+
+  @media (max-width: 600px) {
+    .rr-lightbox figure {
+      padding: 50px 8px;
+    }
+
+    .rr-lightbox-prev,
+    .rr-lightbox-next {
+      top: auto;
+      bottom: 8px;
+      transform: none;
+    }
+  }
+</style>

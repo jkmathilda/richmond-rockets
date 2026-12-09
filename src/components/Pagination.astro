@@ -1,0 +1,51 @@
+---
+/**
+ * Numbered page links: 1 2 3 4 … 10 →
+ * `baseUrl` is the address of page 1; later pages live at `${baseUrl}page/N/`.
+ */
+interface Props {
+  current: number;
+  total: number;
+  baseUrl: string;
+}
+
+const { current, total, baseUrl } = Astro.props;
+const url = (n: number) => (n === 1 ? baseUrl : `${baseUrl}page/${n}/`);
+
+// First and last page, plus three pages either side of the current one.
+const shown: (number | null)[] = [];
+for (let n = 1; n <= total; n++) {
+  if (n === 1 || n === total || Math.abs(n - current) <= 3) shown.push(n);
+  else if (shown[shown.length - 1] !== null) shown.push(null);
+}
+---
+
+{
+  total > 1 && (
+    <nav aria-label="Pages">
+      <ul class="pagination">
+        {current > 1 && (
+          <li>
+            <a href={url(current - 1)} aria-label="Previous page">&larr;</a>
+          </li>
+        )}
+        {shown.map((n) => (
+          <li>
+            {n === null ? (
+              <span>&hellip;</span>
+            ) : n === current ? (
+              <span class="current" aria-current="page" aria-label={`Page ${n}`}>{n}</span>
+            ) : (
+              <a href={url(n)} aria-label={`Page ${n}`}>{n}</a>
+            )}
+          </li>
+        ))}
+        {current < total && (
+          <li>
+            <a href={url(current + 1)} aria-label="Next page">&rarr;</a>
+          </li>
+        )}
+      </ul>
+    </nav>
+  )
+}

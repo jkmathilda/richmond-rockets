@@ -1,0 +1,48 @@
+[
+ {
+  "id": 3819,
+  "slug": "bcst-2026-cross-body-bag",
+  "path": "/product/bcst-2026-cross-body-bag/",
+  "name": "BCST 2026 Cross Body Bag",
+  "date": "2026-01-27T23:41:34",
+  "modified": "2026-02-18T00:22:11",
+  "price": 25.0,
+  "regularPrice": 25.0,
+  "currency": "CAD",
+  "priceText": "$25.00",
+  "shortDescriptionHtml": "<p>Cross Body Bag for BC Short Track Championships 2026.</p>",
+  "descriptionHtml": "",
+  "inStock": false,
+  "attributes": [
+   {
+    "name": "Colour",
+    "options": [
+     "Black",
+     "White",
+     "Khaki"
+    ]
+   }
+  ],
+  "images": [
+   {
+    "src": "/wp/wp-content/uploads/2026/01/ec9878e5-8a15-48bc-8b51-58afdef3bf68.jpeg",
+    "thumbnail": "/wp/wp-content/uploads/2026/01/ec9878e5-8a15-48bc-8b51-58afdef3bf68-300x300.jpeg",
+    "srcset": "/wp/wp-content/uploads/2026/01/ec9878e5-8a15-48bc-8b51-58afdef3bf68.jpeg 1024w, /wp/wp-content/uploads/2026/01/ec9878e5-8a15-48bc-8b51-58afdef3bf68-300x300.jpeg 300w, /wp/wp-content/uploads/2026/01/ec9878e5-8a15-48bc-8b51-58afdef3bf68-100x100.jpeg 100w, /wp/wp-content/uploads/2026/01/ec9878e5-8a15-48bc-8b51-58afdef3bf68-600x600.jpeg 600w, /wp/wp-content/uploads/2026/01/ec9878e5-8a15-48bc-8b51-58afdef3bf68-150x150.jpeg 150w, /wp/wp-content/uploads/2026/01/ec9878e5-8a15-48bc-8b51-58afdef3bf68-768x768.jpeg 768w, /wp/wp-content/uploads/2026/01/ec9878e5-8a15-48bc-8b51-58afdef3bf68-1000x1000.jpeg 1000w, /wp/wp-content/uploads/2026/01/ec9878e5-8a15-48bc-8b51-58afdef3bf68-480x480.jpeg 480w",
+    "alt": ""
+   },
+   {
+    "src": "/wp/wp-content/uploads/2026/01/93da179e-cbd3-4b12-b69f-c234df9fe9ab.jpeg",
+    "thumbnail": "/wp/wp-content/uploads/2026/01/93da179e-cbd3-4b12-b69f-c234df9fe9ab-300x300.jpeg",
+    "srcset": "/wp/wp-content/uploads/2026/01/93da179e-cbd3-4b12-b69f-c234df9fe9ab.jpeg 1024w, /wp/wp-content/uploads/2026/01/93da179e-cbd3-4b12-b69f-c234df9fe9ab-300x300.jpeg 300w, /wp/wp-content/uploads/2026/01/93da179e-cbd3-4b12-b69f-c234df9fe9ab-100x100.jpeg 100w, /wp/wp-content/uploads/2026/01/93da179e-cbd3-4b12-b69f-c234df9fe9ab-600x600.jpeg 600w, /wp/wp-content/uploads/2026/01/93da179e-cbd3-4b12-b69f-c234df9fe9ab-150x150.jpeg 150w, /wp/wp-content/uploads/2026/01/93da179e-cbd3-4b12-b69f-c234df9fe9ab-768x768.jpeg 768w, /wp/wp-content/uploads/2026/01/93da179e-cbd3-4b12-b69f-c234df9fe9ab-1000x1000.jpeg 1000w, /wp/wp-content/uploads/2026/01/93da179e-cbd3-4b12-b69f-c234df9fe9ab-480x480.jpeg 480w",
+    "alt": ""
+   },
+   {
+    "src": "/wp/wp-content/uploads/2026/01/5c09cd83-dafd-466f-84e7-9b39e8647119.jpeg",
+    "thumbnail": "/wp/wp-content/uploads/2026/01/5c09cd83-dafd-466f-84e7-9b39e8647119-300x300.jpeg",
+    "srcset": "/wp/wp-content/uploads/2026/01/5c09cd83-dafd-466f-84e7-9b39e8647119.jpeg 1024w, /wp/wp-content/uploads/2026/01/5c09cd83-dafd-466f-84e7-9b39e8647119-300x300.jpeg 300w, /wp/wp-content/uploads/2026/01/5c09cd83-dafd-466f-84e7-9b39e8647119-100x100.jpeg 100w, /wp/wp-content/uploads/2026/01/5c09cd83-dafd-466f-84e7-9b39e8647119-600x600.jpeg 600w, /wp/wp-content/uploads/2026/01/5c09cd83-dafd-466f-84e7-9b39e8647119-150x150.jpeg 150w, /wp/wp-content/uploads/2026/01/5c09cd83-dafd-466f-84e7-9b39e8647119-768x768.jpeg 768w, /wp/wp-content/uploads/2026/01/5c09cd83-dafd-466f-84e7-9b39e8647119-1000x1000.jpeg 1000w, /wp/wp-content/uploads/2026/01/5c09cd83-dafd-466f-84e7-9b39e8647119-480x480.jpeg 480w",
+    "alt": ""
+   }
+  ],
+  "purchaseNote": "Online checkout is not available on the static site."
+ }
+]

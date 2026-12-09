@@ -1,0 +1,47 @@
+---
+/** A product tile for the shop list. */
+import type { Product } from '../utils/content';
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+const image = product.images[0];
+---
+
+<article class="product-card">
+  <a href={product.path}>
+    {image && <img src={image.thumbnail ?? image.src} alt={image.alt ?? ''} width="300" height="300" loading="lazy" />}
+    <h2>{product.name}</h2>
+  </a>
+  <p class="price">{product.priceText}</p>
+  {!product.inStock && <p class="stock">Out of stock</p>}
+</article>
+
+<style>
+  .product-card {
+    text-align: center;
+  }
+
+  .product-card img {
+    display: block;
+    width: 100%;
+    margin-bottom: 12px;
+  }
+
+  .product-card h2 {
+    font-size: 1.8rem;
+    font-weight: 700;
+  }
+
+  .price {
+    margin-top: 4px;
+    font-size: 1.6rem;
+  }
+
+  .stock {
+    color: var(--color-text-muted);
+    font-size: 1.3rem;
+  }
+</style>

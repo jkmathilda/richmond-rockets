@@ -1,0 +1,219 @@
+---
+/**
+ * Full-height feature slides at the top of the homepage.
+ * The slides sit side by side in a scroll-snapping row, so they can be swiped
+ * or scrolled without any script; the small script below adds the dots,
+ * arrows and automatic rotation.
+ */
+import type { Slide } from '../data/home';
+
+interface Props {
+  slides: Slide[];
+}
+
+const { slides } = Astro.props;
+---
+
+<section class="hero on-dark" aria-roledescription="carousel" aria-label="Featured events">
+  <div class="hero-track" tabindex="0">
+    {
+      slides.map((slide, i) => (
+        <div
+          class="hero-slide"
+          style={`background-image: url('${slide.image}')`}
+          role="group"
+          aria-roledescription="slide"
+          aria-label={`${i + 1} of ${slides.length}`}
+        >
+          <div class="hero-overlay">
+            <div class="container hero-copy">
+              <h2>{slide.title}</h2>
+              <p>{slide.text}</p>
+              <a class="button" href={slide.button.href}>{slide.button.label}</a>
+            </div>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+
+  {
+    slides.length > 1 && (
+      <>
+        <button class="hero-arrow hero-arrow--prev" type="button" aria-label="Previous slide" hidden>
+          <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="1.500" /></svg>
+        </button>
+        <button class="hero-arrow hero-arrow--next" type="button" aria-label="Next slide" hidden>
+          <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.500" /></svg>
+        </button>
+        <div class="hero-dots" hidden>
+          {slides.map((_, i) => (
+            <button type="button" aria-label={`Show slide ${i + 1}`} aria-current={i === 0 ? 'true' : undefined} />
+          ))}
+        </div>
+      </>
+    )
+  }
+</section>
+
+<script is:inline>
+  (function () {
+    var hero = document.querySelector('.hero');
+    if (!hero) return;
+    var track = hero.querySelector('.hero-track');
+    var count = track.children.length;
+    var dots = hero.querySelectorAll('.hero-dots button');
+    var controls = hero.querySelectorAll('.hero-arrow, .hero-dots');
+    if (count < 2) return;
+    controls.forEach(function (el) { el.hidden = false; });
+
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var index = 0;
+    var timer = null;
+
+    function show(i) {
+      index = (i + count) % count;
+      track.scrollTo({ left: index * track.clientWidth, behavior: reduceMotion ? 'auto' : 'smooth' });
+    }
+    function mark() {
+      index = Math.round(track.scrollLeft / track.clientWidth);
+      dots.forEach(function (dot, i) {
+        if (i === index) dot.setAttribute('aria-current', 'true');
+        else dot.removeAttribute('aria-current');
+      });
+    }
+    function stop() { clearInterval(timer); timer = null; }
+    function start() {
+      if (reduceMotion || timer) return;
+      timer = setInterval(function () { show(index + 1); }, 6000);
+    }
+
+    track.addEventListener('scroll', mark, { passive: true });
+    hero.querySelector('.hero-arrow--prev').addEventListener('click', function () { stop(); show(index - 1); });
+    hero.querySelector('.hero-arrow--next').addEventListener('click', function () { stop(); show(index + 1); });
+    dots.forEach(function (dot, i) {
+      dot.addEventListener('click', function () { stop(); show(i); });
+    });
+    hero.addEventListener('pointerenter', stop);
+    hero.addEventListener('pointerleave', start);
+    hero.addEventListener('focusin', stop);
+    track.addEventListener('touchstart', stop, { passive: true });
+    start();
+  })();
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    background-color: var(--color-brand-blue);
+  }
+
+  .hero-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .hero-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hero-slide {
+    flex: 0 0 100%;
+    height: 100vh;
+    min-height: 420px;
+    background-position: center;
+    background-size: cover;
+    scroll-snap-align: start;
+  }
+
+  .hero-overlay {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.2);
+  }
+
+  .hero-copy {
+    width: 100%;
+    color: #fff;
+  }
+
+  .hero-copy h2 {
+    color: #fff;
+    font-size: 3rem;
+    line-height: 1.25;
+  }
+
+  .hero-copy p {
+    max-width: 830px;
+    margin-top: 10px;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 2rem;
+  }
+
+  .hero-copy .button {
+    margin-top: 15px;
+  }
+
+  .hero-arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    display: none;
+    padding: 10px;
+    border: 0;
+    background: none;
+    color: #fff;
+    opacity: 0.7;
+    cursor: pointer;
+    transform: translateY(-50%);
+  }
+
+  .hero-arrow:hover {
+    opacity: 1;
+  }
+
+  .hero-arrow--prev { left: 10px; }
+  .hero-arrow--next { right: 10px; }
+
+  .hero-dots {
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    width: 100%;
+  }
+
+  .hero-dots[hidden] {
+    display: none;
+  }
+
+  .hero-dots button {
+    width: 12px;
+    height: 12px;
+    padding: 0;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: #fff;
+    cursor: pointer;
+    transform: scale(0.67);
+    transition: all 0.2s ease-in-out;
+  }
+
+  .hero-dots button:hover,
+  .hero-dots button[aria-current='true'] {
+    background: transparent;
+    transform: scale(1);
+  }
+
+  @media (min-width: 769px) {
+    .hero-copy h2 { font-size: 4rem; }
+    .hero-copy p { font-size: 2.5rem; }
+    .hero-arrow:not([hidden]) { display: block; }
+  }
+</style>

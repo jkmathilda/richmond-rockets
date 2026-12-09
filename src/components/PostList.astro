@@ -1,0 +1,40 @@
+---
+/** A page of news summaries with pagination. Shared by /news/ and category pages. */
+import type { Post } from '../utils/content';
+import PostSummary from './PostSummary.astro';
+import Pagination from './Pagination.astro';
+
+interface Props {
+  posts: Post[];
+  current: number;
+  total: number;
+  baseUrl: string;
+  heading?: string;
+}
+
+const { posts, current, total, baseUrl, heading } = Astro.props;
+---
+
+<div class="container content-main">
+  <div class="post-list">
+    {heading ? <h1 class="list-heading">{heading}</h1> : <h1 class="visually-hidden">News</h1>}
+    {posts.map((post) => <PostSummary post={post} />)}
+    {posts.length === 0 && <p class="notice">There are no posts here yet.</p>}
+    <Pagination current={current} total={total} baseUrl={baseUrl} />
+  </div>
+</div>
+
+<style>
+  /* The list occupies two thirds of the page width, as on the original site. */
+  .post-list {
+    max-width: 660px;
+  }
+
+  .list-heading {
+    margin-bottom: 40px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--color-border);
+    color: var(--color-title);
+    font-size: 3rem;
+  }
+</style>

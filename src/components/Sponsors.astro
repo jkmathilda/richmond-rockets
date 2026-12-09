@@ -1,0 +1,95 @@
+---
+/** Sponsor logos grouped by tier (gold, silver, bronze, merit). */
+import type { SponsorTier } from '../data/home';
+
+interface Props {
+  tiers: SponsorTier[];
+}
+
+const { tiers } = Astro.props;
+---
+
+<div class="container sponsors">
+  {
+    tiers.map((tier) => (
+      <section class={`sponsor-tier sponsor-tier--${tier.level}`}>
+        <h3>{tier.title}</h3>
+        <ul>
+          {tier.sponsors.map((s) => (
+            <li class:list={{ featured: s.featured }}>
+              {s.href ? (
+                <a href={s.href}>
+                  <img src={s.logo} alt={s.name} loading="lazy" decoding="async" />
+                </a>
+              ) : (
+                <img src={s.logo} alt={s.name} loading="lazy" decoding="async" />
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</div>
+
+<style>
+  .sponsors {
+    margin-bottom: 3%;
+  }
+
+  .sponsor-tier h3 {
+    margin: 2em;
+    padding: 0.5em 1em;
+    border-bottom: 2px solid currentColor;
+    font-size: 18px;
+  }
+
+  .sponsor-tier--gold h3 { color: #ffcc00; }
+  .sponsor-tier--silver h3 { color: #999999; }
+  .sponsor-tier--bronze h3 { color: #996633; }
+  .sponsor-tier--merit h3 { color: #50adcc; }
+
+  .sponsor-tier ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-around;
+    padding: 0 36px;
+  }
+
+  .sponsor-tier li {
+    flex: 1 1 25%;
+    text-align: center;
+  }
+
+  .sponsor-tier li.featured {
+    flex-basis: 100%;
+  }
+
+  .sponsor-tier img {
+    width: auto;
+    max-width: 100%;
+    max-height: 250px;
+    padding: 1em;
+    vertical-align: middle;
+  }
+
+  .sponsor-tier--silver img,
+  .sponsor-tier--bronze img {
+    max-height: 100px;
+  }
+
+  @media (max-width: 600px) {
+    .sponsor-tier h3 {
+      margin: 2em 0 1em;
+    }
+
+    .sponsor-tier ul {
+      padding: 0;
+    }
+
+    .sponsor-tier li {
+      flex-basis: 50%;
+    }
+  }
+</style>

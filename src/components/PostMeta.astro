@@ -1,0 +1,36 @@
+---
+/** Date and category links for a post. */
+import type { Post } from '../utils/content';
+import { formatDate } from '../utils/content';
+import Icon from './Icon.astro';
+
+interface Props {
+  post: Post;
+  showCategories?: boolean;
+  inline?: boolean;
+}
+
+const { post, showCategories = true, inline = false } = Astro.props;
+---
+
+<p class:list={['meta', { 'meta--inline': inline }]}>
+  <span class="meta-item">
+    <Icon name="clock" />
+    <time datetime={post.date}>{formatDate(post.date)}</time>
+  </span>
+  {
+    showCategories && post.categories.length > 0 && (
+      <span class="meta-item">
+        <Icon name="folder" />
+        {post.categories.map((c, i) => (
+          <>
+            {i > 0 && ', '}
+            <a href={`/category/${c.slug}/`} title={`View all posts in ${c.name}`}>
+              {c.name}
+            </a>
+          </>
+        ))}
+      </span>
+    )
+  }
+</p>

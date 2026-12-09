@@ -1,0 +1,262 @@
+---
+/**
+ * Site header: red top bar (social icons + Store), logo in the middle with a
+ * menu on each side, and a toggle menu on small screens.
+ * Menu entries come from src/data/site.ts.
+ */
+import { site, navLeft, navRight, topBarLinks, topBarSocial } from '../data/site';
+import Icon from './Icon.astro';
+import NavMenu from './NavMenu.astro';
+
+const mobileItems = [...navLeft, ...navRight, ...topBarLinks];
+---
+
+<div class="topbar">
+  <div class="container topbar-inner">
+    <ul class="topbar-links">
+      {
+        topBarSocial.map((s) => (
+          <li>
+            <a href={s.href} aria-label={s.label}>
+              <Icon name={s.icon} />
+            </a>
+          </li>
+        ))
+      }
+      {
+        topBarLinks.map((l) => (
+          <li>
+            <a href={l.href}>{l.label}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <nav class="primary-nav primary-nav--left" aria-label="Main menu">
+      <NavMenu items={navLeft} />
+    </nav>
+
+    <a class="site-logo" href="/" rel="home">
+      <img src={site.logo.src} width={site.logo.width} height={site.logo.height} alt="" />
+      <span class="visually-hidden">{site.name}</span>
+    </a>
+
+    <nav class="primary-nav primary-nav--right" aria-label="Secondary menu">
+      <NavMenu items={navRight} alignRight />
+    </nav>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">
+      <span class="menu-toggle-open"><Icon name="menu" /></span>
+      <span class="menu-toggle-close"><Icon name="close" /></span>
+      <span class="visually-hidden">Menu</span>
+    </button>
+  </div>
+
+  <nav id="mobile-menu" class="mobile-menu" aria-label="Mobile menu" hidden>
+    <ul>
+      {
+        mobileItems.map((item) => (
+          <li>
+            <a href={item.href}>{item.label}</a>
+            {item.children?.length && (
+              <ul>
+                {item.children.map((child) => (
+                  <li>
+                    <a href={child.href}>{child.label}</a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</header>
+
+<script is:inline>
+  (function () {
+    var toggle = document.querySelector('.menu-toggle');
+    var menu = document.getElementById('mobile-menu');
+    if (!toggle || !menu) return;
+    function setOpen(open) {
+      toggle.setAttribute('aria-expanded', String(open));
+      menu.hidden = !open;
+    }
+    toggle.addEventListener('click', function () {
+      setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && !menu.hidden) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+  })();
+</script>
+
+<style>
+  /* ---------- Top bar ---------- */
+  .topbar {
+    display: none;
+    padding: 10px 0;
+    background: var(--color-topbar);
+    font-size: 1.2rem;
+    line-height: 1.5;
+  }
+
+  .topbar-inner {
+    display: flex;
+    justify-content: flex-end;
+    padding-inline: 10px;
+  }
+
+  .topbar-links {
+    display: flex;
+    align-items: center;
+  }
+
+  .topbar-links li {
+    margin: 0 10px;
+  }
+
+  .topbar-links a {
+    display: block;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 700;
+  }
+
+  .topbar-links a:hover {
+    color: #fff;
+  }
+
+  .topbar-links :global(.icon) {
+    display: block;
+    width: 12px;
+    height: 12px;
+    margin-block: 3px;
+  }
+
+  /* ---------- Main header ---------- */
+  .site-header {
+    position: relative;
+    z-index: 5;
+    background-color: #fff;
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+  }
+
+  .site-logo {
+    display: block;
+    font-size: 0;
+  }
+
+  .site-logo img {
+    display: block;
+    width: auto;
+    max-height: 200px;
+  }
+
+  .primary-nav {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    margin: 0 20px;
+    padding: 4px;
+    border: 0;
+    background: none;
+    color: #454545;
+    cursor: pointer;
+  }
+
+  .menu-toggle :global(.icon) {
+    display: block;
+    width: 28px;
+    height: 28px;
+  }
+
+  .menu-toggle-close,
+  .menu-toggle[aria-expanded='true'] .menu-toggle-open {
+    display: none;
+  }
+
+  .menu-toggle[aria-expanded='true'] .menu-toggle-close {
+    display: block;
+  }
+
+  /* ---------- Mobile menu ---------- */
+  .mobile-menu {
+    padding: 10px 20px 20px;
+    background: var(--color-page-edge);
+    font-size: 1.4rem;
+  }
+
+  .mobile-menu a {
+    display: block;
+    padding: 8px 0;
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 700;
+  }
+
+  .mobile-menu a:hover {
+    color: #fff;
+  }
+
+  .mobile-menu ul ul {
+    margin-left: 15px;
+    font-size: 1.3rem;
+  }
+
+  .mobile-menu ul ul a {
+    padding: 5px 0;
+    font-weight: 400;
+  }
+
+  @media (min-width: 481px) {
+    .topbar {
+      display: block;
+    }
+  }
+
+  @media (min-width: 769px) {
+    .header-inner {
+      justify-content: center;
+      padding: 20px 10px;
+    }
+
+    .primary-nav {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      width: 40%;
+    }
+
+    .primary-nav--left {
+      justify-content: flex-end;
+    }
+
+    .site-logo {
+      display: flex;
+      justify-content: center;
+      width: 20%;
+      margin: 0 20px;
+    }
+
+    .menu-toggle,
+    .mobile-menu {
+      display: none;
+    }
+  }
+</style>

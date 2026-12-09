@@ -1,0 +1,178 @@
+---
+/**
+ * Tabs for the old "Tabby Responsive Tabs" content (event pages such as /rroc2025/).
+ *
+ * The imported HTML is a series of sections:
+ *
+ *   <div class="responsive-tabs">
+ *     <h2 class="tabtitle">Event</h2>   <div class="tabcontent">...</div>
+ *     <h2 class="tabtitle">Format</h2>  <div class="tabcontent">...</div>
+ *   </div>
+ *
+ * This script turns each block into tabs (a row of buttons, one section shown
+ * at a time). Keyboard: Left/Right/Home/End move between tabs. A link to an
+ * #anchor inside a hidden section opens that section. Without JavaScript, and
+ * when printing, all sections are shown one after another (see content.css).
+ *
+ * Included by EntryContent.astro; Astro adds it to a page only once.
+ */
+---
+
+<script>
+  let uid = 0;
+
+  function setup(block: HTMLElement) {
+    const titles = [...block.children].filter((el) => el.matches('.tabtitle')) as HTMLElement[];
+    const panels = titles.map((t) => t.nextElementSibling as HTMLElement | null);
+    if (titles.length === 0 || panels.some((p) => !p || !p.matches('.tabcontent'))) return;
+
+    const list = document.createElement('div');
+    list.className = 'rr-tablist';
+    list.setAttribute('role', 'tablist');
+    const tabs = titles.map((title, i) => {
+      const n = ++uid;
+      const tab = document.createElement('button');
+      tab.type = 'button';
+      tab.className = 'rr-tab';
+      tab.id = `rr-tab-${n}`;
+      tab.setAttribute('role', 'tab');
+      tab.textContent = title.textContent?.trim() ?? `Tab ${i + 1}`;
+      const panel = panels[i]!;
+      panel.id ||= `rr-tabpanel-${n}`;
+      tab.setAttribute('aria-controls', panel.id);
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', tab.id);
+      panel.tabIndex = 0;
+      list.append(tab);
+      return tab;
+    });
+
+    function select(i: number, focus = false) {
+      tabs.forEach((tab, j) => {
+        const on = i === j;
+        tab.setAttribute('aria-selected', String(on));
+        tab.tabIndex = on ? 0 : -1;
+        panels[j]!.hidden = !on;
+      });
+      if (focus) tabs[i].focus();
+    }
+
+    list.addEventListener('click', (e) => {
+      const i = tabs.indexOf((e.target as Element).closest('.rr-tab') as HTMLButtonElement);
+      if (i >= 0) select(i);
+    });
+    list.addEventListener('keydown', (e) => {
+      const i = tabs.indexOf(document.activeElement as HTMLButtonElement);
+      const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (i < 0 || next === undefined) return;
+      e.preventDefault();
+      select((next + tabs.length) % tabs.length, true);
+    });
+
+    block.prepend(list);
+    block.classList.add('rr-tabs');
+    select(0);
+
+    // Open the section that holds the #anchor in the address (or a clicked in-page link).
+    const showTarget = () => {
+      const target = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+      const i = target ? panels.findIndex((p) => p!.contains(target)) : -1;
+      if (i >= 0) {
+        select(i);
+        target!.scrollIntoView();
+      }
+    };
+    window.addEventListener('hashchange', showTarget);
+    showTarget();
+  }
+
+  document.querySelectorAll<HTMLElement>('.entry-content .responsive-tabs').forEach(setup);
+</script>
+
+<style is:global>
+  /* Look of the old plugin: grey text tabs, the open one outlined and joined to its panel.
+     (The greys are a little darker than the plugin's #999 so the text is readable.) */
+  .entry-content .rr-tabs .tabtitle {
+    display: none;
+  }
+
+  .entry-content .rr-tablist {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1px 12px;
+    margin: 20px 0 0 12px;
+  }
+
+  .entry-content .rr-tab {
+    position: relative;
+    top: 1px;
+    padding: 10px 12px;
+    border: 1px solid transparent;
+    border-bottom: 0;
+    border-radius: 3px 3px 0 0;
+    background: transparent;
+    color: #757575;
+    font: inherit;
+    font-size: 18px;
+    line-height: 19px;
+    cursor: pointer;
+  }
+
+  .entry-content .rr-tab:hover {
+    color: #333;
+  }
+
+  .entry-content .rr-tab[aria-selected='true'] {
+    border-color: #ddd;
+    background: #fff;
+    color: #666;
+  }
+
+  .entry-content .rr-tabs .tabcontent {
+    margin-bottom: 20px;
+    padding: 20px 20px 0;
+    border: 1px solid #ddd;
+  }
+
+  .entry-content .rr-tabs .tabcontent:focus-visible {
+    outline: 2px solid var(--color-link);
+  }
+
+  @media (max-width: 767px) {
+    .entry-content .rr-tablist {
+      margin-left: 0;
+      gap: 4px;
+    }
+
+    .entry-content .rr-tab {
+      top: 0;
+      border: 1px solid #ddd;
+      border-radius: 3px;
+      font-size: 16px;
+    }
+
+    .entry-content .rr-tab[aria-selected='true'] {
+      border-color: #666;
+      background: #666;
+      color: #fff;
+    }
+
+    .entry-content .rr-tablist {
+      margin-bottom: 10px;
+    }
+  }
+
+  @media print {
+    .entry-content .rr-tablist {
+      display: none;
+    }
+
+    .entry-content .rr-tabs .tabtitle {
+      display: block;
+    }
+
+    .entry-content .rr-tabs .tabcontent[hidden] {
+      display: block;
+    }
+  }
+</style>

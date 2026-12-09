@@ -1,0 +1,124 @@
+---
+/** /product/<slug>/ : one product. Information only; there is no cart or checkout. */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EntryContent from '../../components/EntryContent.astro';
+import { products } from '../../utils/content';
+
+export function getStaticPaths() {
+  return products.map((product) => ({ params: { slug: product.slug }, props: { product } }));
+}
+
+const { product } = Astro.props;
+const [mainImage, ...moreImages] = product.images;
+---
+
+<BaseLayout title={product.name} image={mainImage?.src}>
+  <article class="container content-main product">
+    <div class="product-images">
+      {mainImage && <img class="product-main-image" src={mainImage.src} srcset={mainImage.srcset} sizes="(min-width: 769px) 480px, 100vw" alt={mainImage.alt || product.name} />}
+      {
+        moreImages.length > 0 && (
+          <ul class="product-thumbs">
+            {moreImages.map((image) => (
+              <li>
+                <a href={image.src}>
+                  <img src={image.thumbnail ?? image.src} alt={image.alt || `${product.name}, another view`} loading="lazy" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+
+    <div class="product-summary">
+      <h1 class="page-title">{product.name}</h1>
+      <p class="product-price">{product.priceText}</p>
+      <EntryContent html={product.shortDescriptionHtml || product.descriptionHtml || '<p></p>'} />
+      {
+        product.attributes.length > 0 && (
+          <dl class="product-attributes">
+            {product.attributes.map((attribute) => (
+              <>
+                <dt>{attribute.name}</dt>
+                <dd>{attribute.options.join(', ')}</dd>
+              </>
+            ))}
+          </dl>
+        )
+      }
+      {!product.inStock && <p class="product-stock">Out of stock</p>}
+      <p class="notice">
+        Online ordering is not available on the new site yet. Please
+        <a href="/contact-us/">contact the club</a> to ask about this item.
+      </p>
+    </div>
+
+    {
+      product.shortDescriptionHtml && product.descriptionHtml && (
+        <div class="product-description">
+          <EntryContent html={product.descriptionHtml} />
+        </div>
+      )
+    }
+  </article>
+</BaseLayout>
+
+<style>
+  .product {
+    display: grid;
+    gap: 30px 40px;
+  }
+
+  .product-main-image {
+    display: block;
+    width: 100%;
+  }
+
+  .product-thumbs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .product-thumbs img {
+    display: block;
+    width: 100%;
+  }
+
+  .product-summary .page-title {
+    margin-bottom: 10px;
+  }
+
+  .product-price {
+    margin-bottom: 20px;
+    font-size: 2.2rem;
+  }
+
+  .product-attributes {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 6px 20px;
+    margin-bottom: 20px;
+  }
+
+  .product-attributes dt {
+    font-weight: 700;
+  }
+
+  .product-stock {
+    margin-bottom: 20px;
+    font-weight: 700;
+  }
+
+  @media (min-width: 769px) {
+    .product {
+      grid-template-columns: 480px 1fr;
+    }
+
+    .product-description {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

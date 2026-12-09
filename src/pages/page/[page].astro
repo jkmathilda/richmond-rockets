@@ -1,0 +1,17 @@
+---
+/** /page/2/, /page/3/ ... : the homepage showing older pages of the news grid. */
+import HomePage from '../../components/HomePage.astro';
+import { site } from '../../data/site';
+import { posts, chunk } from '../../utils/content';
+
+export function getStaticPaths() {
+  return chunk(posts, site.homePostsPerPage)
+    .map((_, i) => i + 1)
+    .filter((n) => n > 1)
+    .map((n) => ({ params: { page: String(n) }, props: { page: n } }));
+}
+
+const { page } = Astro.props;
+---
+
+<HomePage page={page} />

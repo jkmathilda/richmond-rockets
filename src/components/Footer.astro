@@ -1,0 +1,119 @@
+---
+/** Site footer: quick links, "Follow Us" buttons and the copyright line. */
+import { site, footerLinks, footerSocial } from '../data/site';
+import Icon from './Icon.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-columns">
+      <nav aria-label="Quick links">
+        <ul class="footer-links">
+          {
+            footerLinks.map((link) => (
+              <li>
+                <a href={link.href}>{link.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <div class="footer-social">
+        <h2>Follow Us</h2>
+        <ul>
+          {
+            footerSocial.map((s) => (
+              <li>
+                <a class="button" href={s.href} target="_blank" rel="noopener" aria-label={s.label}>
+                  <Icon name={s.icon} />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+
+    <p class="copyright">&copy; {year} {site.name}</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    padding: 40px 0;
+    background-color: var(--color-footer);
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .footer-columns {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 30px;
+    padding-bottom: 20px;
+  }
+
+  .footer-links li {
+    margin-bottom: 8px;
+  }
+
+  .footer-links a {
+    color: #fff;
+  }
+
+  .footer-links a:hover {
+    text-decoration: underline;
+  }
+
+  .footer-social {
+    width: 25%;
+    min-width: 200px;
+    padding-top: 15px;
+    text-align: center;
+  }
+
+  .footer-social h2 {
+    margin-bottom: 30px;
+    color: #fff;
+    font-size: 3rem;
+  }
+
+  .footer-social ul {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .footer-social .button {
+    padding: 8px 15px;
+    border-radius: 0;
+    line-height: 1;
+  }
+
+  .footer-social :global(.icon) {
+    display: block;
+    width: 14px;
+    height: 14px;
+  }
+
+  .copyright {
+    padding-top: 20px;
+    border-top: 2px solid rgba(0, 0, 0, 0.15);
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 1.2rem;
+  }
+
+  @media (max-width: 600px) {
+    .footer-social {
+      width: 100%;
+      text-align: left;
+    }
+
+    .footer-social ul {
+      justify-content: flex-start;
+    }
+  }
+</style>

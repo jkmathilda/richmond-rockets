@@ -1,0 +1,50 @@
+[
+ {
+  "id": 1,
+  "name": "General News",
+  "slug": "news",
+  "count": 47
+ },
+ {
+  "id": 16,
+  "name": "Competitions",
+  "slug": "competitions",
+  "count": 29
+ },
+ {
+  "id": 15,
+  "name": "Photos",
+  "slug": "photos",
+  "count": 11
+ },
+ {
+  "id": 35,
+  "name": "Press",
+  "slug": "press",
+  "count": 4
+ },
+ {
+  "id": 31,
+  "name": "COVID-19",
+  "slug": "covid-19",
+  "count": 4
+ },
+ {
+  "id": 21,
+  "name": "Coach's Corner",
+  "slug": "coachs-corner",
+  "count": 4
+ },
+ {
+  "id": 36,
+  "name": "SSBC",
+  "slug": "ssbc",
+  "count": 2
+ },
+ {
+  "id": 37,
+  "name": "Tributes",
+  "slug": "tributes",
+  "count": 2
+ }
+]

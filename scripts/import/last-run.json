@@ -1,0 +1,98 @@
+{
+ "counts": {
+  "pages": 63,
+  "posts": 88,
+  "categories": 8,
+  "products": 1,
+  "volunteerOpps": 1,
+  "mediaReferenced": 1424
+ },
+ "mediaBytesOnDisk": 298464260,
+ "missingMedia": [],
+ "unreferencedUploads": {
+  "files": 1555,
+  "bytes": 102196914,
+  "pruned": false
+ },
+ "excludedPages": {
+  "/attendance/": "Internal attendance form whose options list the full roster of named skaters (minors) by training group.",
+  "/health-declarations/": "Internal report: table of COVID health-declaration submissions with names and visit dates of members (many minors).",
+  "/report-attendance-counts/": "Internal report: per-session attendance submissions naming individual skaters, volunteers and trial participants."
+ },
+ "formPlaceholders": {
+  "/2025-fall-intent/": [
+   "forminator-form-3522"
+  ],
+  "/2025-intent/": [
+   "forminator-form-3522"
+  ],
+  "/2025-summer-dryland-survey/": [
+   "forminator-form-3561"
+  ],
+  "/cart/": [
+   "woocommerce-cart"
+  ],
+  "/checkin/": [
+   "forminator-form-2592"
+  ],
+  "/checkout/": [
+   "woocommerce-checkout"
+  ],
+  "/covid-19-health-declaration/": [
+   "forminator-form-1717"
+  ],
+  "/lt-poll/": [
+   "forminator-poll-3722"
+  ],
+  "/mailing-list/": [
+   "mailchimp-signup"
+  ],
+  "/my-account/": [
+   "woocommerce-my-account"
+  ],
+  "/newsletter/": [
+   "newsletter"
+  ],
+  "/poll/": [
+   "forminator-form-3690"
+  ],
+  "/refund-request-may-2025/": [
+   "forminator-form-3444"
+  ],
+  "/rrssc-agm-registration/": [
+   "forminator-form-3428"
+  ],
+  "/skate-pickup/": [
+   "sign-up-sheet"
+  ],
+  "/skater-intake-form/": [
+   "forminator-form-1624"
+  ],
+  "/skin-suit-poll/": [
+   "forminator-poll-3656"
+  ],
+  "/spring-intent-to-participate-2025/": [
+   "forminator-form-3383"
+  ],
+  "/survey-test/": [
+   "ays-survey"
+  ],
+  "/volunteer-reporting-form/": [
+   "forminator-form-3770"
+  ]
+ },
+ "unresolvedIdLinks": [
+  "/?p=3530"
+ ],
+ "emptyPages": [
+  "/news/",
+  "/pbs/",
+  "/shop/",
+  "/welcome-espanol/",
+  "/welcome-francais/",
+  "/welcome-中文-中国/",
+  "/welcome-中文-台灣/",
+  "/welcome-한국어/"
+ ],
+ "validationProblems": []
+}

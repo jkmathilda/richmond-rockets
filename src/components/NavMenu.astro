@@ -1,0 +1,128 @@
+---
+/** A horizontal menu with hover / keyboard-focus dropdowns. Used by the header. */
+import type { NavItem } from '../data/site';
+import Icon from './Icon.astro';
+
+interface Props {
+  items: NavItem[];
+  /** Open dropdowns towards the left edge (for menus on the right of the page). */
+  alignRight?: boolean;
+}
+
+const { items, alignRight = false } = Astro.props;
+const current = Astro.url.pathname;
+---
+
+<ul class:list={['nav-menu', { 'nav-menu--right': alignRight }]}>
+  {
+    items.map((item) => (
+      <li class:list={{ 'has-children': item.children?.length }}>
+        <a href={item.href} aria-current={item.href === current ? 'page' : undefined}>
+          {item.label}
+          {item.children?.length && <Icon name="chevron" />}
+        </a>
+        {item.children?.length && (
+          <ul class="sub-menu">
+            {item.children.map((child) => (
+              <li>
+                <a href={child.href} aria-current={child.href === current ? 'page' : undefined}>
+                  {child.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .nav-menu {
+    display: flex;
+    align-items: center;
+    line-height: 30px;
+  }
+
+  .nav-menu > li {
+    position: relative;
+    margin: 0 2px;
+  }
+
+  .nav-menu > li > a {
+    display: block;
+    padding: 0 10px;
+    border-radius: 4px;
+    color: var(--color-link);
+    font-weight: 700;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .nav-menu > li:hover > a,
+  .nav-menu > li > a:hover {
+    color: var(--color-link-hover);
+  }
+
+  .nav-menu :global(.icon) {
+    width: 8px;
+    height: 8px;
+    margin-left: 8px;
+    color: #323232;
+    opacity: 0.4;
+  }
+
+  .sub-menu {
+    position: absolute;
+    top: 50px;
+    left: 0;
+    z-index: 5;
+    width: 184px;
+    border: 2px solid #ddd;
+    background-color: #fff;
+    line-height: normal;
+    visibility: hidden;
+    opacity: 0;
+    transition: all 0.2s ease-in-out;
+  }
+
+  .nav-menu--right > li:last-child .sub-menu {
+    right: 0;
+    left: auto;
+  }
+
+  .has-children:hover > .sub-menu,
+  .has-children:focus-within > .sub-menu {
+    top: 40px;
+    visibility: visible;
+    opacity: 1;
+  }
+
+  /* Invisible bridge so the pointer can travel from the link to the dropdown. */
+  .has-children:hover::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    height: 14px;
+  }
+
+  .sub-menu li + li {
+    border-top: 1px solid #ddd;
+  }
+
+  .sub-menu a {
+    display: block;
+    padding: 8px 10px;
+    color: #454545;
+    font-weight: 700;
+    text-align: left;
+  }
+
+  .sub-menu a:hover,
+  .sub-menu a:focus-visible {
+    background-color: #333;
+    color: #fff;
+  }
+</style>

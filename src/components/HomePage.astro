@@ -1,0 +1,209 @@
+---
+/**
+ * The homepage, assembled from the sections defined in src/data/home.ts plus
+ * the latest news. `page` selects which page of the "Rocket News" grid to show
+ * (the homepage itself is page 1; /page/2/ and onwards reuse this component).
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroSlider from './HeroSlider.astro';
+import PostCard from './PostCard.astro';
+import Pagination from './Pagination.astro';
+import Sponsors from './Sponsors.astro';
+import { slides, intro, about, newsBackground, sponsorsIntro, sponsorTiers } from '../data/home';
+import { site } from '../data/site';
+import { posts, chunk } from '../utils/content';
+
+interface Props {
+  page?: number;
+}
+
+const { page = 1 } = Astro.props;
+const newsPages = chunk(posts, site.homePostsPerPage);
+const news = newsPages[page - 1] ?? [];
+---
+
+<BaseLayout title={page > 1 ? `Page ${page} of ${newsPages.length}` : undefined}>
+  <h1 class="visually-hidden">{site.name}</h1>
+
+  <HeroSlider slides={slides} />
+
+  <section class="intro on-dark">
+    <div class="container intro-inner">
+      <img
+        class="intro-image"
+        src={intro.image.src}
+        width={intro.image.width}
+        height={intro.image.height}
+        alt={intro.image.alt}
+      />
+      <div class="intro-text">
+        <Fragment set:html={intro.html} />
+        <p class="intro-buttons">
+          {intro.buttons.map((b) => <a class="button" href={b.href}>{b.label}</a>)}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="about">
+    <div class="container about-inner">
+      <div class="about-text" set:html={about.html} />
+      {
+        about.logos.map((logo) => (
+          <a class="about-logo" href={logo.href}>
+            <img src={logo.src} width={logo.width} height={logo.height} alt={logo.name} />
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section id="news" class="news on-dark" style={`background-image: url('${newsBackground}')`}>
+    <div class="container">
+      <h2 class="section-heading">Rocket News</h2>
+      <div class="news-grid">
+        {news.map((post) => <PostCard post={post} />)}
+      </div>
+      <Pagination current={page} total={newsPages.length} baseUrl="/" />
+    </div>
+  </section>
+
+  <section class="sponsors-intro on-dark">
+    <div class="container">
+      <h2 class="section-heading">{sponsorsIntro.title}</h2>
+      <p set:html={sponsorsIntro.html} />
+    </div>
+  </section>
+
+  <Sponsors tiers={sponsorTiers} />
+</BaseLayout>
+
+<style>
+  .section-heading {
+    margin-bottom: 30px;
+    color: #fff;
+    font-size: 30px;
+  }
+
+  /* ---------- Intro (blue) ---------- */
+  .intro {
+    position: relative;
+    padding: 50px 0 40px;
+    background-color: var(--color-brand-blue);
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .intro-inner::after {
+    content: '';
+    display: table;
+    clear: both;
+  }
+
+  .intro-image {
+    display: block;
+    margin: 0 0 20px;
+  }
+
+  .intro-text :global(p + p) {
+    margin-top: 1.5rem;
+  }
+
+  .intro-text :global(a:not(.button)) {
+    color: #fff;
+  }
+
+  .intro-buttons {
+    padding-top: 4rem;
+  }
+
+  .intro-buttons .button {
+    margin: 0 4px 10px 0;
+  }
+
+  /* ---------- About + affiliation logos ---------- */
+  .about {
+    padding: 6% 0 4%;
+  }
+
+  .about-inner {
+    display: grid;
+    gap: 30px 20px;
+    align-items: start;
+    justify-items: center;
+  }
+
+  .about-text {
+    justify-self: start;
+    color: var(--color-text);
+  }
+
+  .about-text :global(p + p) {
+    margin-top: 1.5rem;
+  }
+
+  .about-logo img {
+    display: block;
+  }
+
+  /* ---------- Rocket News ---------- */
+  .news {
+    padding: 6% 0 4%;
+    background-color: var(--color-brand-blue);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+  }
+
+  .news-grid {
+    display: grid;
+    gap: 20px;
+    align-items: start;
+    margin-bottom: 20px;
+  }
+
+  .news :global(.pagination) {
+    margin-bottom: 0;
+  }
+
+  /* ---------- Sponsors heading (red) ---------- */
+  .sponsors-intro {
+    padding: 6% 0 4%;
+    background-color: var(--color-brand-red);
+  }
+
+  .sponsors-intro .section-heading {
+    margin-bottom: 10px;
+  }
+
+  .sponsors-intro p {
+    max-width: 745px;
+    margin-bottom: 30px;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 20px;
+  }
+
+  .sponsors-intro p :global(a) {
+    color: #fff;
+  }
+
+  @media (min-width: 641px) {
+    .intro-image {
+      float: right;
+      max-width: 49%;
+      margin: 0 0 0 20px;
+    }
+  }
+
+  @media (min-width: 481px) {
+    .news-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 769px) {
+    .about-inner,
+    .news-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

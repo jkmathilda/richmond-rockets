@@ -1,0 +1,13 @@
+---
+/** /news/ : the ten most recent posts. Older posts are at /news/page/N/. */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostList from '../../components/PostList.astro';
+import { site } from '../../data/site';
+import { posts, chunk } from '../../utils/content';
+
+const pages = chunk(posts, site.postsPerPage);
+---
+
+<BaseLayout title="News">
+  <PostList posts={pages[0]} current={1} total={pages.length} baseUrl="/news/" />
+</BaseLayout>

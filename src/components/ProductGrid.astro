@@ -1,0 +1,22 @@
+---
+/** Grid of product tiles, used on /store/ and /shop/. */
+import ProductCard from './ProductCard.astro';
+import { products } from '../utils/content';
+---
+
+{
+  products.length > 0 && (
+    <div class="product-grid">
+      {products.map((product) => <ProductCard product={product} />)}
+    </div>
+  )
+}
+
+<style>
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 30px 20px;
+    margin-top: 30px;
+  }
+</style>

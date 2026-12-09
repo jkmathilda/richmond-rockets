@@ -1,0 +1,31 @@
+---
+/**
+ * Wraps HTML imported from WordPress. The .entry-content class is what
+ * src/styles/content.css targets. If there is no content (or the page was
+ * marked as excluded during import) a short notice is shown instead.
+ * Linked photos inside open in the lightbox (Lightbox.astro); old tabbed
+ * sections become tabs (ContentTabs.astro).
+ */
+import ContentTabs from './ContentTabs.astro';
+import Lightbox from './Lightbox.astro';
+
+interface Props {
+  html?: string;
+  unavailable?: boolean;
+}
+
+const { html = '', unavailable = false } = Astro.props;
+const empty = unavailable || html.trim() === '';
+---
+
+{
+  empty ? (
+    <p class="notice">This page is not available on the new site yet.</p>
+  ) : (
+    <>
+      <div class="entry-content" set:html={html} />
+      <Lightbox />
+      <ContentTabs />
+    </>
+  )
+}

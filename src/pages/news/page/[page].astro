@@ -1,0 +1,23 @@
+---
+/** /news/page/2/ ... : older news. */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PostList from '../../../components/PostList.astro';
+import { site } from '../../../data/site';
+import { posts, chunk } from '../../../utils/content';
+
+export function getStaticPaths() {
+  const pages = chunk(posts, site.postsPerPage);
+  return pages
+    .map((items, i) => ({
+      params: { page: String(i + 1) },
+      props: { items, current: i + 1, total: pages.length },
+    }))
+    .filter((p) => p.props.current > 1);
+}
+
+const { items, current, total } = Astro.props;
+---
+
+<BaseLayout title={`News - Page ${current} of ${total}`}>
+  <PostList posts={items} current={current} total={total} baseUrl="/news/" />
+</BaseLayout>
