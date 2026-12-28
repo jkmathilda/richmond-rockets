@@ -33,9 +33,9 @@ const mapLink = `https://maps.google.ca/maps?${mapQuery.replace('source=s_q', 's
   description="Contact the Richmond Rockets Speed Skating Club: email, mailing address, social media and directions to the Richmond Olympic Oval."
 >
   <p slot="intro">
-    <strong>Interested in trying speed skating?</strong> Fill in our{' '}
-    <a href={outlineHref('try-speed-skating', 'how-to-register')}>Skater Intake Form</a> to be placed on our waitlist for the
-    next trial.
+    <strong>Want to try speed skating?</strong> Fill in our{' '}
+    <a href={outlineHref('try-speed-skating', 'how-to-register')}>Skater Intake Form</a> to join the waitlist for the next
+    trial. For anything else, email <a href="mailto:info@richmondrockets.org">info@richmondrockets.org</a>.
   </p>
 
   <OutlineSection page="contact-us" id="contact-information">
@@ -63,7 +63,7 @@ const mapLink = `https://maps.google.ca/maps?${mapQuery.replace('source=s_q', 's
   <OutlineSection page="contact-us" id="location-map">
     <div class="entry-content">
       <p>
-        Our practice sessions are held on the two Olympic-size hockey rinks at the{' '}
+        We hold our practices on the two Olympic-size hockey rinks at the{' '}
         <a href="http://richmondoval.ca/" rel="noopener">Richmond Olympic Oval</a>:
       </p>
       <address class="venue">
@@ -80,49 +80,47 @@ const mapLink = `https://maps.google.ca/maps?${mapQuery.replace('source=s_q', 's
         referrerpolicy="no-referrer-when-downgrade"></iframe>
     </div>
     <p class="note">
-      More about the Oval as our training venue: <a href={outlineHref('about-us', 'home-ice')}>Our Home Ice</a>. Practice
-      times: <a href={outlineHref('programs', 'fees-schedule')}>Fees &amp; Practice Schedule</a>.
+      More about the Oval: <a href={outlineHref('about-us', 'home-ice')}>Our Home Ice</a>. Practice
+      times: <a href={outlineHref('programs', 'practice-schedule')}>Practice Schedule</a>.
     </p>
   </OutlineSection>
 
   <OutlineSection page="contact-us" id="general-inquiries">
     <div class="entry-content">
       <p>
-        For registration, more information on the sport of short track speed skating, about our club, our practice times,
-        or our membership and skate rental fees, email us at{' '}
-        <a href="mailto:info@richmondrockets.org">info@richmondrockets.org</a>.
+        Email <a href="mailto:info@richmondrockets.org">info@richmondrockets.org</a> with questions about registration,
+        short track speed skating, our club, practice times, or membership and skate rental fees.
       </p>
 
       <h3>Who to contact</h3>
       <ul class="who">
         <li>
           <strong>Trying speed skating:</strong> fill in the{' '}
-          <a href={outlineHref('try-speed-skating', 'how-to-register')}>Skater Intake Form</a> to join the waitlist; the
-          Registrar then contacts you with a link to register for a 2-day Try Speed Skating session. While the online form
-          is unavailable, email <a href="mailto:info@richmondrockets.org">info@richmondrockets.org</a> to ask about the
+          <a href={outlineHref('try-speed-skating', 'how-to-register')}>Skater Intake Form</a> to join the waitlist. The
+          Registrar then sends you a link to register for a 2-day Try Speed Skating session. The online
+          form is still a preview. For now, email <a href="mailto:info@richmondrockets.org">info@richmondrockets.org</a> to ask about the
           waitlist.
         </li>
         <li>
-          <strong>Registration and training group placement:</strong> the Registrar, by email. The 2025 sign-up pages give{' '}
-          <a href="mailto:registrar@richmondrockets.org">registrar@richmondrockets.org</a>{' '}
-          (<a href={registrationPolicy}>Registration and Participation Policy</a>).
+          <strong>Registration and training group placement:</strong> email the Registrar at{' '}
+          <a href="mailto:registrar@richmondrockets.org">registrar@richmondrockets.org</a>. Full details:{' '}
+          <a href={registrationPolicy}>Registration and Participation Policy</a>.
         </li>
         <li>
           <strong>Refund requests:</strong> send the Skater Withdrawal Form to{' '}
-          <a href="mailto:treasurer@richmondrockets.org">treasurer@richmondrockets.org</a>{' '}
-          (<LegacyLink path="/withdrawal-policy/">Withdrawal Policy</LegacyLink>).
+          <a href="mailto:treasurer@richmondrockets.org">treasurer@richmondrockets.org</a>. Full details:{' '}
+          <LegacyLink path="/withdrawal-policy/">Withdrawal Policy</LegacyLink>.
         </li>
         <li>
-          <strong>Board of Directors:</strong> <a href="mailto:board@richmondrockets.org">board@richmondrockets.org</a>{' '}
-          (named in the Registration and Participation Policy).
+          <strong>Board of Directors:</strong> <a href="mailto:board@richmondrockets.org">board@richmondrockets.org</a>
         </li>
         <li>
-          <strong>Sponsorship:</strong> <a href="mailto:info@richmondrockets.org">contact us</a> about sponsorship
-          opportunities; see <a href={outlineHref('about-us', 'sponsors')}>Club Partners &amp; Sponsors</a>.
+          <strong>Sponsorship:</strong> <a href="mailto:info@richmondrockets.org">email us</a> about sponsorship
+          opportunities. See <a href={outlineHref('about-us', 'sponsors')}>Club Partners &amp; Sponsors</a>.
         </li>
         <li>
-          <strong>Coaching:</strong> the club posted that it is looking for coaches in January 2026
-          (<LegacyLink path="/2026/01/coaches-wanted/">Coaches Wanted!</LegacyLink>).
+          <strong>Coaching:</strong> in January 2026 the club posted that it is looking for coaches. See{' '}
+          <LegacyLink path="/2026/01/coaches-wanted/">Coaches Wanted!</LegacyLink>
         </li>
       </ul>
 
@@ -132,9 +130,9 @@ const mapLink = `https://maps.google.ca/maps?${mapQuery.replace('source=s_q', 's
       <LegacyContent path="/mailing-list/" title="Mailing List" />
     </div>
     <p class="note">
-      The old site also had a separate <LegacyLink path="/newsletter/">Newsletter</LegacyLink> sign-up form (not yet available
-      on the new site). Club news is posted on the <a href="/news/">News</a> page, on{' '}
-      <a href={instagram.href} rel="noopener">Instagram</a> and on <a href={facebook.href} rel="noopener">Facebook</a>.
+      Club news is on the <a href="/news/">News</a> page, <a href={instagram.href} rel="noopener">Instagram</a> and{' '}
+      <a href={facebook.href} rel="noopener">Facebook</a>. The separate{' '}
+      <LegacyLink path="/newsletter/">Newsletter</LegacyLink> sign-up form is not available yet.
     </p>
   </OutlineSection>
 </SectionLayout>

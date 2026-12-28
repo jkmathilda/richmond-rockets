@@ -3,18 +3,27 @@
  * Wraps HTML imported from WordPress. The .entry-content class is what
  * src/styles/content.css targets. If there is no content (or the page was
  * marked as excluded during import) a short notice is shown instead.
+ * The HTML first goes through cleanHtml, which strips the fonts, colours and
+ * sizes typed into each post, so content.css alone decides how it looks.
+ *
+ * `article` is for posts and standalone pages, where this content is the whole
+ * page: they all share one column (--container in global.css), one heading
+ * scale and one picture style. Leave it off when embedding in a section page.
+ *
  * Linked photos inside open in the lightbox (Lightbox.astro); old tabbed
  * sections become tabs (ContentTabs.astro).
  */
 import ContentTabs from './ContentTabs.astro';
 import Lightbox from './Lightbox.astro';
+import { cleanHtml } from '../utils/cleanHtml';
 
 interface Props {
   html?: string;
   unavailable?: boolean;
+  article?: boolean;
 }
 
-const { html = '', unavailable = false } = Astro.props;
+const { html = '', unavailable = false, article = false } = Astro.props;
 const empty = unavailable || html.trim() === '';
 ---
 
@@ -23,7 +32,7 @@ const empty = unavailable || html.trim() === '';
     <p class="notice">This page is not available on the new site yet.</p>
   ) : (
     <>
-      <div class="entry-content" set:html={html} />
+      <div class:list={['entry-content', { 'entry-content--article': article }]} set:html={cleanHtml(html, { article })} />
       <Lightbox />
       <ContentTabs />
     </>

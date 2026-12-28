@@ -1,0 +1,562 @@
+/*
+ * The volunteer pages: /volunteering/opportunities/ (vo-) and /volunteering/sign-up/ (su-).
+ * A plain stylesheet, because most of this markup is built in the browser.
+ */
+
+.vo-page {
+  padding-block: var(--space-l) var(--space-section);
+}
+
+.vo-page [hidden] {
+  display: none;
+}
+
+.vo-back {
+  font-size: var(--step--1);
+  font-weight: 600;
+}
+
+.vo-back:hover {
+  text-decoration: underline;
+}
+
+.vo-intro {
+  max-width: 44em;
+  margin-top: var(--space-xs);
+  font-size: var(--step-1);
+  line-height: 1.5;
+}
+
+.vo-intro:empty {
+  display: none;
+}
+
+.vo-banner a {
+  text-decoration: underline;
+}
+
+/* ---------- Filters ---------- */
+
+.vo-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs) var(--space-m);
+}
+
+.vo-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.vo-chip {
+  position: relative;
+  cursor: pointer;
+}
+
+.vo-chip input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.vo-chip span {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  background-color: #fff;
+  color: var(--navy-900);
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.vo-chip:hover span {
+  border-color: var(--blue-600);
+}
+
+.vo-chip input:checked + span {
+  border-color: var(--navy-900);
+  background-color: var(--navy-900);
+  color: #fff;
+}
+
+.vo-chip input:focus-visible + span {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.vo-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: 1.5rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.vo-page input[type='checkbox'],
+.su-form input[type='checkbox'],
+.su-option input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--blue-600);
+}
+
+.vo-status {
+  margin-top: var(--space-s);
+  color: var(--color-text-muted);
+}
+
+/* ---------- List ---------- */
+
+.vo-group {
+  margin-top: var(--space-l);
+}
+
+.vo-group > h2 {
+  margin-bottom: var(--space-s);
+  font-family: var(--font-display);
+  font-size: var(--step-3);
+  font-style: italic;
+  line-height: 1.05;
+}
+
+.vo-card {
+  display: grid;
+  gap: var(--space-s) var(--space-xl);
+  padding: var(--space-m) 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.vo-card-info > * + * {
+  margin-top: 6px;
+}
+
+.vo-tag {
+  color: var(--color-text-subtle);
+  font-size: var(--step--1);
+  font-weight: 600;
+}
+
+.vo-card h3 {
+  margin-top: 0;
+  font-size: var(--step-1);
+}
+
+.vo-card h3 a {
+  color: var(--navy-900);
+}
+
+.vo-card h3 a:hover {
+  color: var(--color-link);
+  text-decoration: underline;
+}
+
+.vo-place {
+  color: var(--color-text-muted);
+  font-size: var(--step--1);
+}
+
+.vo-shifts {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+/* The whole row can be tapped: its link is stretched over it. */
+.vo-shift {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px var(--space-s);
+  padding: var(--space-xs) var(--space-s);
+}
+
+.vo-shift + .vo-shift {
+  border-top: 1px solid var(--color-border);
+}
+
+.vo-shift:hover {
+  background-color: var(--color-surface-ice);
+}
+
+.vo-shift-when > * {
+  display: block;
+  line-height: 1.4;
+}
+
+.vo-shift-when strong {
+  color: var(--color-heading);
+}
+
+.vo-shift-when span {
+  color: var(--color-text-muted);
+  font-size: var(--step--1);
+}
+
+.vo-need {
+  color: var(--red-700);
+  font-size: var(--step--1);
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: right;
+}
+
+.vo-need strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 2.6rem;
+  line-height: 1;
+}
+
+.vo-need--full {
+  color: var(--ink-600);
+}
+
+.vo-go {
+  grid-column: 1 / -1;
+  font-weight: 700;
+}
+
+.vo-go::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+}
+
+.vo-shift:hover .vo-go {
+  text-decoration: underline;
+}
+
+.vo-go:focus-visible {
+  outline: none;
+}
+
+.vo-go:focus-visible::after {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.vo-more {
+  margin-top: var(--space-2xs);
+  font-size: var(--step--1);
+  font-weight: 600;
+}
+
+.vo-empty {
+  margin-top: var(--space-m);
+  padding: var(--space-l) var(--space-m);
+  border-radius: var(--radius);
+  background-color: var(--color-surface-alt);
+}
+
+.vo-empty > * + * {
+  margin-top: var(--space-s);
+}
+
+@media (min-width: 560px) {
+  .vo-shift {
+    grid-template-columns: minmax(0, 1fr) 12rem 11rem;
+  }
+
+  .vo-go {
+    grid-column: auto;
+    text-align: right;
+  }
+}
+
+@media (min-width: 900px) {
+  .vo-card {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    padding-block: var(--space-l);
+  }
+}
+
+/* ---------- Sign-up ---------- */
+
+.su-main {
+  display: grid;
+  gap: var(--space-l) var(--space-2xl);
+  align-items: start;
+}
+
+.su-main h2,
+.su-done h2,
+.vo-empty h2 {
+  font-family: var(--font-display);
+  font-size: var(--step-3);
+  font-style: italic;
+  line-height: 1.05;
+}
+
+.su-about h2 {
+  margin-bottom: var(--space-s);
+}
+
+.su-about p {
+  max-width: var(--measure);
+  margin-bottom: 1em;
+  white-space: pre-line;
+}
+
+.su-facts {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 8px var(--space-m);
+}
+
+.su-facts dt {
+  color: var(--color-heading);
+  font-weight: 700;
+}
+
+.su-facts dd {
+  overflow-wrap: anywhere;
+}
+
+.su-form {
+  display: grid;
+  gap: var(--space-m);
+  padding: var(--space-m) var(--space-s);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-l);
+  scroll-margin-top: var(--space-s);
+}
+
+.su-pair {
+  display: grid;
+  gap: var(--space-m);
+}
+
+.su-field {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.su-field > label:not(.su-consent),
+.su-field > legend {
+  display: block;
+  margin-bottom: 6px;
+  padding: 0;
+  color: var(--color-heading);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.su-optional {
+  color: var(--color-text-subtle);
+  font-weight: 400;
+}
+
+.su-field input:not([type='radio'], [type='checkbox']),
+.su-field textarea {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid var(--ink-500);
+  border-radius: var(--radius);
+  background-color: #fff;
+  color: var(--color-text);
+  font: inherit;
+  /* 16px or more, so phones do not zoom in. */
+  font-size: max(16px, 1.6rem);
+}
+
+.su-field textarea {
+  resize: vertical;
+}
+
+.su-field input[aria-invalid]:not([type='radio'], [type='checkbox']) {
+  border-color: var(--red-600);
+  box-shadow: 0 0 0 1px var(--red-600);
+}
+
+.su-hint {
+  margin-top: 6px;
+  color: var(--color-text-subtle);
+  font-size: var(--step--1);
+}
+
+.su-field > legend + .su-hint {
+  margin: 0 0 var(--space-2xs);
+}
+
+.su-error,
+.su-form-error {
+  color: var(--red-700);
+  font-weight: 600;
+}
+
+.su-error {
+  margin-top: 6px;
+  font-size: var(--step--1);
+}
+
+.su-form-error:empty {
+  display: none;
+}
+
+.su-options {
+  display: grid;
+  gap: 8px;
+}
+
+.su-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.su-option:hover {
+  border-color: var(--blue-600);
+}
+
+.su-option:has(input:checked) {
+  border-color: var(--blue-600);
+  background-color: var(--color-surface-ice);
+  box-shadow: inset 0 0 0 1px var(--blue-600);
+}
+
+.su-shift > * {
+  display: block;
+  line-height: 1.4;
+}
+
+.su-shift > span {
+  color: var(--color-text-muted);
+  font-size: var(--step--1);
+}
+
+.su-shift > .su-spots {
+  color: var(--red-700);
+  font-weight: 700;
+}
+
+.su-shift > .su-spots--full {
+  color: var(--ink-600);
+}
+
+.su-consent {
+  display: flex;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.su-form .button {
+  width: 100%;
+  min-height: 50px;
+}
+
+/* ---------- Confirmation ---------- */
+
+.su-done {
+  max-width: 760px;
+  scroll-margin-top: var(--space-m);
+}
+
+.su-done > * + * {
+  margin-top: var(--space-s);
+}
+
+.su-done h2:focus {
+  outline: none;
+}
+
+.su-done-status {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: var(--radius-pill);
+  background-color: var(--navy-900);
+  color: #fff;
+  font-weight: 700;
+}
+
+.su-done--waitlist .su-done-status {
+  background-color: var(--ink-100);
+  color: var(--color-heading);
+}
+
+.su-done .button-row {
+  margin-top: var(--space-m);
+}
+
+.su-email {
+  margin-top: var(--space-xl);
+  padding: var(--space-m) var(--space-s);
+  border: 1px dashed var(--ink-300);
+  border-radius: var(--radius);
+}
+
+.su-email h3 {
+  font-size: var(--step-1);
+}
+
+.su-email-head {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 4px var(--space-s);
+  margin-block: var(--space-s);
+  padding-bottom: var(--space-s);
+  border-bottom: 1px solid var(--color-border);
+  overflow-wrap: anywhere;
+}
+
+.su-email-head dt {
+  color: var(--color-text-subtle);
+}
+
+.su-email-text {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+@media (min-width: 560px) {
+  .su-options--inline {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .su-pair {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-s);
+  }
+
+  .su-form,
+  .su-email {
+    padding: var(--space-m);
+  }
+}
+
+@media (min-width: 900px) {
+  .su-main {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+}
+
+@media (max-width: 559px) {
+  .su-done .button {
+    width: 100%;
+  }
+}

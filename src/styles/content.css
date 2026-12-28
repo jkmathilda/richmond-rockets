@@ -27,8 +27,7 @@
   max-width: var(--measure);
 }
 
-.entry-content .has-text-align-center,
-.entry-content p[style*='center'] {
+.entry-content .has-text-align-center {
   margin-inline: auto;
 }
 
@@ -486,23 +485,45 @@
   margin-bottom: 0;
 }
 
-/* Old tables set their own cell colours and borders inline; soften them. */
-.entry-content table[border] td,
-.entry-content table[border] th {
-  border-color: var(--color-border);
+/* Cells that had a background colour of their own: day names, group titles. */
+.entry-content table .rr-cell-head.rr-cell-head {
+  background-color: var(--blue-600);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.entry-content table .rr-cell-soft.rr-cell-soft {
+  background-color: var(--ink-100);
+}
+
+/* Rows of empty cells were used as spacers. */
+.entry-content tr:not(:has(> :not(:empty))) > * {
+  padding-block: 0;
+  border-bottom: 0;
 }
 
 /* Wide tables scroll sideways on small screens instead of breaking the page. */
 @media (max-width: 768px) {
   .entry-content table {
     display: block;
-    width: auto !important;
-    height: auto !important;
+    width: auto;
     overflow-x: auto;
+  }
+
+  .entry-content :is(td, th):not(:empty) {
+    min-width: 120px;
   }
 }
 
 /* ---------- Embeds ---------- */
+
+.entry-content iframe {
+  border: 0;
+}
 
 .entry-content iframe,
 .entry-content embed,
@@ -683,34 +704,34 @@
   --fa-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M10 13.5a4.5 4.5 0 0 0 6.4.4l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.6 1.6'/%3E%3Cpath d='M14 10.5a4.5 4.5 0 0 0-6.4-.4l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.6-1.6'/%3E%3C/svg%3E");
 }
 
-/* Inline colours and fonts written into old content, mapped onto the site's
-   palette and fonts (the few values that occur; see the importer's output). */
-.entry-content [style*='font-family'] {
-  font-family: inherit !important;
-}
-
-.entry-content [style*='#00cccc' i] {
-  background-color: var(--blue-600) !important;
-  color: #fff !important;
-  font-family: var(--font-display) !important;
-  font-size: 1.6rem;
+/* Formatting that meant something in old content. cleanHtml (src/utils/) strips
+   inline styles and leaves these classes in their place. */
+.entry-content .rr-alert {
+  color: var(--red-700);
   font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
 }
 
-.entry-content [style*='background-color: #eeeeee' i] {
-  background-color: var(--ink-100) !important;
+.entry-content .rr-bold { font-weight: 700; }
+.entry-content .rr-normal { font-weight: 400; }
+.entry-content .rr-italic { font-style: italic; }
+.entry-content .rr-underline { text-decoration: underline; }
+.entry-content .rr-indent { padding-left: 1.4em; }
+
+.entry-content .rr-no-marker::marker {
+  content: none;
 }
 
-.entry-content [style*='color: #ff0000' i],
-.entry-content [style*='color: #f00' i] {
-  color: var(--red-600) !important;
+.entry-content .rr-callout {
+  margin-bottom: var(--space-m);
+  padding: var(--space-m);
+  border: 1px solid var(--red-100);
+  border-left: 4px solid var(--red-600);
+  border-radius: var(--radius);
+  background: var(--red-50);
 }
 
-.entry-content [style*='color: #0000ff' i],
-.entry-content [style*='color: #3366ff' i] {
-  color: var(--blue-700) !important;
+.entry-content .rr-callout > :last-child {
+  margin-bottom: 0;
 }
 
 /* Email obfuscation plugin inserts hidden decoy text. */
@@ -731,7 +752,7 @@
 
 /* ---------- Sponsor logo blocks inside pages (old logo-showcase plugin) ---------- */
 
-.entry-content .sponsorsblock h4 {
+.entry-content .sponsorsblock :is(h2, h3, h4) {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -744,7 +765,7 @@
   text-transform: uppercase;
 }
 
-.entry-content .sponsorsblock h4::before {
+.entry-content .sponsorsblock :is(h2, h3, h4)::before {
   content: '';
   width: 16px;
   height: 16px;
@@ -752,7 +773,7 @@
   background: var(--medal, var(--ink-300));
 }
 
-.entry-content .sponsorsblock h4::after {
+.entry-content .sponsorsblock :is(h2, h3, h4)::after {
   content: '';
   flex: 1;
   height: 1px;
@@ -780,4 +801,82 @@
   max-height: 250px;
   padding: 1em;
   vertical-align: middle;
+}
+
+/* ---------- News posts and standalone pages ----------
+   One look for all of them: everything fills or starts at the left edge of the
+   same column (--container in global.css), whatever alignment or size the
+   author picked. Section pages, which embed content among their own, are not
+   affected. Pictures 450px or wider get .rr-img-full from cleanHtml; smaller
+   ones keep their size, as they would blur. */
+
+.entry-content--article,
+.entry-content--article :is(p, li, h1, h2, h3, h4, h5, h6, figure, figcaption, td, th, .wp-caption, .elementor-widget) {
+  text-align: left;
+}
+
+.entry-content--article h2 { font-size: var(--step-2); }
+.entry-content--article h3 { font-size: var(--step-1); }
+.entry-content--article :is(h4, h5, h6) {
+  color: var(--color-heading);
+  font-size: var(--step-0);
+  font-weight: 700;
+}
+
+/* Headings inside tables label a cell. */
+.entry-content--article table :is(h2, h3, h4) {
+  margin: 0;
+  font-size: inherit;
+}
+
+.entry-content--article :is(blockquote, small) {
+  font-size: inherit;
+}
+
+.entry-content--article :is(.alignleft, .alignright, .aligncenter, .alignnone) {
+  float: none;
+  max-width: 100%;
+  margin: 0;
+}
+
+.entry-content--article :is(.wp-caption, .wp-block-image, .wp-video, .wp-block-embed, .rr-pdf, .rr-gallery, .wp-block-gallery, table) {
+  margin-bottom: var(--space-m);
+}
+
+.rr-img-full {
+  display: block;
+  width: 100%;
+  max-height: 640px; /* a photo always fits on the screen; the sides are filled in grey */
+  background: var(--ink-100);
+  object-fit: contain;
+}
+
+.entry-content--article img {
+  border-radius: var(--radius);
+}
+
+.entry-content--article :is(.rr-gallery-item, .blocks-gallery-item, .wpls-logo-cnt) img {
+  border-radius: 0;
+}
+
+/* Several pictures in one paragraph: the same gap between them as in galleries. */
+.entry-content--article .rr-img-full + .rr-img-full,
+.entry-content--article a:has(> .rr-img-full) + a:has(> .rr-img-full),
+.entry-content--article br + .rr-img-full,
+.entry-content--article br + a > .rr-img-full {
+  margin-top: 6px;
+}
+
+.entry-content--article :is(.rr-img-full, a:has(> .rr-img-full)) + br,
+.entry-content--article :is(.rr-img-full, a:has(> .rr-img-full)) + br + br {
+  display: none;
+}
+
+.entry-content--article :is(iframe, video) {
+  display: block;
+  width: 100%;
+}
+
+.entry-content--article video {
+  height: auto;
 }

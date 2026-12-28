@@ -25,6 +25,7 @@ src/
     outline.ts           the seven sections, their sub-items and anchor ids;
                          drives the Menu, the Home cards, section sub-navs and the footer   <- edit structure here
     site.ts              club name, logo, social links
+    schedule.ts          practice schedule (/practices/, Programs)                          <- edit practice times here
     home.ts              homepage banner, welcome text, logos, sponsors                     <- edit homepage here
     pages.json           imported WordPress pages      (generated, see below)
     posts.json           imported news posts           (generated)
@@ -74,15 +75,17 @@ scripts/
 | `/try-speed-skating/`, `/programs/`, `/competitions/`, `/volunteering/`, `/about-us/`, `/member-resources/`, `/contact-us/` | `src/pages/<slug>/index.astro` (see "Section pages") |
 | `/news/`, `/news/page/2/` ... | `src/pages/news/` (10 posts per page) |
 | `/category/<name>/` | `src/pages/category/[slug]/[...page].astro` |
-| every other page (`/practices/`) and every post (`/2026/11/some-title/`) | `src/pages/[...path].astro` |
+| `/practices/` | `src/pages/practices.astro` (times from `src/data/schedule.ts`) |
+| `/volunteering/opportunities/`, `/volunteering/sign-up/`, `/admin/` | `src/pages/volunteering/`, `src/pages/admin/`: previews on `src/club/`; see `docs/volunteer-admin-plan.md` |
+| every other page (`/safety-plan/`) and every post (`/2026/11/some-title/`) | `src/pages/[...path].astro` |
 | `/store/`, `/shop/`, `/product/<name>/` | `src/pages/store.astro`, `src/pages/shop.astro`, `src/pages/product/[slug].astro` |
 | `/volunteer-opportunity/<name>/` | `src/pages/volunteer-opportunity/[slug].astro` |
 | not found | `src/pages/404.astro` |
 
 All addresses end with a slash, as they did on the old site. Every imported page and post keeps its
 address. The old `/competitions/` and `/contact-us/` pages now share their address with a section page:
-`[...path].astro` skips them (`sectionPaths` in `outline.ts`) and their content is shown on the section
-page with `LegacyContent`.
+`[...path].astro` skips them (`sectionPaths` in `outline.ts`) and their content is written into the
+section page itself.
 
 ## Site structure: `src/data/outline.ts`
 
@@ -92,7 +95,7 @@ with an anchor, so it can be linked directly (`/programs/#registration`).
 | Section | Address | Sub-items: anchor id (nested items indented) |
 | --- | --- | --- |
 | Try Speed Skating | `/try-speed-skating/` | `who-can-join`, `session-times-fees`, `equipment-safety`, `how-to-register`, `faq` |
-| Programs | `/programs/` | `intro-to-speed-skating`, `club-training`, `fees-schedule`, `registration` |
+| Programs | `/programs/` | `practice-schedule`, `intro-to-speed-skating`, `club-training`, `fees-schedule`, `registration` |
 | Competitions | `/competitions/` | `upcoming-meets`, `hosted-meets`, `results` |
 | Volunteering | `/volunteering/` | `how-it-works`, `family-commitment`, `roles-sign-up`, `log-hours` |
 | About Us | `/about-us/` | `our-club`, `home-ice` (> `training-venue`, `oval-photos`), `coaches` (> `coach-photos`, `coach-bios`), `board`, `club-updates`, `sponsors` |
@@ -129,7 +132,7 @@ import { postsInCategory } from '../../utils/content';
   <p slot="intro">Optional one or two sentences under the page title.</p>
 
   <OutlineSection page="competitions" id="upcoming-meets">
-    <LegacyContent path="/competitions/" />
+    <LegacyContent path="/events-release/" />
   </OutlineSection>
 
   <OutlineSection page="competitions" id="hosted-meets">
@@ -186,9 +189,6 @@ In TypeScript (lists, data), `src/utils/links.ts` has the same checks: `legacyHr
 `assetHref('/docs/RRSSC - Privacy Policy.pdf')` (checks the file is in `public/` and URL-encodes it),
 `checkedHref(href)` (any internal link, including `/programs/#registration`), `findEntry(path)`.
 For anchors in `outline.ts` use `outlineHref(slug, id)`.
-
-The `/competitions/` and `/contact-us/` stubs end with a block marked `INTERIM` that shows the old page's
-content so nothing is lost; once that content has been placed in the sections, delete the block.
 
 ### Checking links
 

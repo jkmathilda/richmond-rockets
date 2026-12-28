@@ -1,0 +1,13 @@
+---
+/** Says that the volunteer sign-up is a preview. Disappears when `isPreview` in src/club/store.ts is false. */
+import { isPreview } from '../club/store';
+---
+
+{
+  isPreview && (
+    <p class="notice vo-banner">
+      <strong>Preview with sample opportunities.</strong> Nothing you enter is sent or saved to the club. To volunteer
+      for real, please <a href="/contact-us/">contact the club</a>.
+    </p>
+  )
+}

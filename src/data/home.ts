@@ -67,8 +67,9 @@ export const intro = {
     alt: 'Richmond Rockets skaters on the ice',
   },
   html: `
-    <p>The <em><strong>Richmond Rockets</strong></em> is a short track speed skating club based in Richmond, BC, Canada. We run our practice sessions out of the two Olympic size hockey rinks at the <a href="http://richmondoval.ca/">Richmond Olympic Oval</a>, located at 6111 River Road, Richmond, BC.</p>
-    <p>For registration, more information on the sport of short track speed skating, about our club, our practice times, our membership &amp; skates rental fees you can also email us at <a href="mailto:info@richmondrockets.org">info@richmondrockets.org</a></p>
+    <p>The <em><strong>Richmond Rockets</strong></em> is a short track speed skating club in Richmond, BC, Canada. In short track, skaters race each other around a track on a hockey-size ice rink.</p>
+    <p>We practise on the two Olympic-size hockey rinks at the <a href="http://richmondoval.ca/">Richmond Olympic Oval</a>, 6111 River Road, Richmond, BC.</p>
+    <p>Questions about registration, the sport, our club, practice times, or membership and skate rental fees? Email <a href="mailto:info@richmondrockets.org">info@richmondrockets.org</a>.</p>
   `,
   buttons: [
     { label: 'Subscribe to our mailing list', href: '/mailing-list/' },
@@ -79,8 +80,8 @@ export const intro = {
 /** "About the club" text and the affiliation logos beside it (homepage, under the welcome text). */
 export const about = {
   html: `
-    <p>Our club was founded in 2006 with the aim to provide training, coaching and social facilities for skaters and their families in the greater Richmond area of British Columbia, to allow speed skaters of all ages and abilities to develop, compete and enjoy the sport.</p>
-    <p>The <em><strong>Richmond Rockets Speed Skating Club</strong></em> is a registered club under <a href="http://www.speed-skating.bc.ca/content/home.asp">Speed Skating BC (SSBC)</a> which is in turn linked with <a href="http://www.speedskating.ca/home">Speed Skating Canada (SSC)</a>.</p>
+    <p>Our club was founded in 2006. We aim to provide training, coaching and social facilities for skaters and their families in the greater Richmond area of British Columbia. Speed skaters of all ages and abilities can develop, compete and enjoy the sport.</p>
+    <p>The <em><strong>Richmond Rockets Speed Skating Club</strong></em> is a registered club under <a href="http://www.speed-skating.bc.ca/content/home.asp">Speed Skating BC (SSBC)</a>, which is linked with <a href="http://www.speedskating.ca/home">Speed Skating Canada (SSC)</a>.</p>
   `,
   logos: [
     {
@@ -120,83 +121,19 @@ export interface SponsorTier {
 
 export const sponsorsIntro = {
   title: 'Sponsors',
-  html: 'THANK YOU to our past sponsors for their support of our growing sport! <a href="/contact-us/">Contact us</a> for sponsorship opportunities.',
+  html: 'Thank you to RBC for supporting our growing sport. <a href="/contact-us/">Contact us</a> about sponsorship opportunities.',
 };
 
 export const sponsorTiers: SponsorTier[] = [
   {
     level: 'gold',
-    title: 'Gold Sponsors',
+    title: 'Gold Sponsor',
     sponsors: [
       {
         name: 'RBC',
         logo: '/wp/wp-content/uploads/2025/09/RBC-logo.jpg',
         href: 'https://www.rbc.com/our-impact/apply-for-funding/index.html',
         featured: true,
-      },
-      {
-        name: 'Houle Electric',
-        logo: '/wp/wp-content/uploads/2017/02/HouleElectric.png',
-        href: 'http://www.houle.ca/',
-      },
-      {
-        name: 'OpenRoad Hyundai',
-        logo: '/wp/wp-content/uploads/2017/02/Open-Road-Hyundai-scaled.jpg',
-        href: 'http://openroadhyundai.ca/',
-      },
-      {
-        name: 'Herbaland',
-        logo: '/wp/wp-content/uploads/2017/03/herbaland720.png',
-        href: 'https://www.herbaland.ca',
-      },
-      {
-        name: 'Geneer',
-        logo: '/wp/wp-content/uploads/2018/01/logo-geneer.jpg',
-        href: 'http://www.geneer.ca',
-      },
-    ],
-  },
-  {
-    level: 'silver',
-    title: 'Silver Sponsors',
-    sponsors: [
-      {
-        name: 'Bau Studio',
-        logo: '/wp/wp-content/uploads/2018/01/logo-bau.jpg',
-        href: 'http://baustudio.ca',
-      },
-      { name: 'P4', logo: '/wp/wp-content/uploads/2018/01/logo-p4.jpg' },
-    ],
-  },
-  {
-    level: 'bronze',
-    title: 'Bronze',
-    sponsors: [
-      {
-        name: 'Craven Huston Powers Architects',
-        logo: '/wp/wp-content/uploads/2017/02/CravenHustonPower.jpg',
-        href: 'http://chparchitects.com/',
-      },
-      {
-        name: 'Heritage Office Furnishings',
-        logo: '/wp/wp-content/uploads/2017/02/Heritage-Office-Furniture.jpg',
-        href: 'http://www.heritageoffice.com/',
-      },
-    ],
-  },
-  {
-    level: 'merit',
-    title: 'Merit Recognition',
-    sponsors: [
-      {
-        name: 'Booster Juice',
-        logo: '/wp/wp-content/uploads/2018/01/logo-booster-juice.jpg',
-        href: 'https://boosterjuice.com/',
-      },
-      {
-        name: 'Starbucks',
-        logo: '/wp/wp-content/uploads/2017/02/Starbucks.jpg',
-        href: 'https://www.starbucks.ca/',
       },
     ],
   },

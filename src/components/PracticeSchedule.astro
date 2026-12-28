@@ -1,0 +1,132 @@
+---
+/**
+ * The practice schedule from src/data/schedule.ts, as tables (/practices/ and Programs).
+ *
+ * Preview: when the schedule was edited in /admin/ in this same browser, the edited version is
+ * drawn instead, with a line saying so. Keep the markup in step with src/admin/schedule-view.ts.
+ */
+import { schedule } from '../data/schedule';
+import { formatDate } from '../admin/format';
+
+const notes = schedule.notes.split(/\n\s*\n/);
+---
+
+<div class="practice-schedule">
+  <p class="notice" data-edited hidden>
+    <strong>Preview:</strong> this is the schedule you edited in the admin. Only this browser shows it.
+  </p>
+  <div data-schedule>
+    <div class="entry-content rr-schedule">
+      <h3>{schedule.season}</h3>
+      {
+        schedule.noRunDates.length > 0 && (
+          <p class="rr-schedule-off"><strong>No practice: </strong>{schedule.noRunDates.map((d) => formatDate(d)).join('; ')}</p>
+        )
+      }
+      {
+        schedule.periods.map((p) => (
+          <table>
+            <caption>{p.name}</caption>
+            <thead>
+              <tr>{['Group', 'Tuesday', 'Thursday', 'Sunday'].map((h) => <th scope="col">{h}</th>)}</tr>
+            </thead>
+            <tbody>
+              {p.rows.map((r) => (
+                <tr>
+                  <th scope="row">{r.group}</th>
+                  {[r.tuesday, r.thursday, r.sunday].map((cell) => <td>{cell || 'No practice'}</td>)}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        ))
+      }
+      {notes.map((n) => <p>{n}</p>)}
+    </div>
+  </div>
+</div>
+
+<script>
+  import { editedSchedule } from '../club/store';
+  import { drawSchedule } from '../admin/schedule-view';
+
+  const edited = await editedSchedule();
+  if (edited) {
+    document.querySelectorAll<HTMLElement>('.practice-schedule').forEach((box) => {
+      box.querySelector('[data-schedule]')!.replaceChildren(drawSchedule(edited));
+      box.querySelector<HTMLElement>('[data-edited]')!.hidden = false;
+    });
+  }
+</script>
+
+<style is:global>
+  .rr-schedule td {
+    white-space: pre-line;
+  }
+
+  .rr-schedule-off strong {
+    color: var(--red-700);
+  }
+
+  .practice-schedule .rr-schedule table {
+    width: 100%;
+  }
+
+  /* Even day columns, wide enough for "Dryland 7:00-8:00 PM" on one line. */
+  @media (min-width: 601px) {
+    .practice-schedule .rr-schedule table {
+      table-layout: fixed;
+    }
+
+    .practice-schedule .rr-schedule thead th:first-child {
+      width: 22%;
+    }
+  }
+
+  /* Phones: one card per group with the days underneath, so no day is hidden off-screen. */
+  @media (max-width: 600px) {
+    .practice-schedule .rr-schedule :is(table, caption, tbody, tr, th, td) {
+      display: block;
+      width: auto;
+    }
+
+    .practice-schedule .rr-schedule table {
+      overflow: visible;
+      border: 0;
+    }
+
+    .practice-schedule .rr-schedule thead {
+      display: none;
+    }
+
+    .practice-schedule .rr-schedule tbody tr {
+      margin-top: var(--space-2xs);
+      overflow: hidden;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+    }
+
+    .practice-schedule .rr-schedule tbody th {
+      border: 0;
+      border-radius: 0;
+      background: var(--navy-900);
+      color: #fff;
+    }
+
+    .practice-schedule .rr-schedule tbody td {
+      display: grid;
+      grid-template-columns: 9rem 1fr;
+      border: 0;
+      border-top: 1px solid var(--color-border);
+      border-radius: 0;
+    }
+
+    .practice-schedule .rr-schedule td::before {
+      font-weight: 700;
+    }
+
+    .practice-schedule .rr-schedule td:nth-of-type(1)::before { content: 'Tuesday'; }
+    .practice-schedule .rr-schedule td:nth-of-type(2)::before { content: 'Thursday'; }
+    .practice-schedule .rr-schedule td:nth-of-type(3)::before { content: 'Sunday'; }
+  }
+</style>

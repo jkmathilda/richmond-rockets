@@ -1,0 +1,203 @@
+---
+/**
+ * /volunteering/opportunities/ : every open volunteer opportunity, soonest first.
+ * The list comes from src/club/store.ts in the browser, so items added in the admin
+ * appear without a new build. Filters are kept in the address (?category=meet&open=1).
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import VolunteerPreviewBanner from '../../components/VolunteerPreviewBanner.astro';
+import { categoryLabels } from '../../club/types';
+import '../../styles/volunteer.css';
+
+const categories = [['', 'All'], ...Object.entries(categoryLabels)];
+---
+
+<BaseLayout
+  title="Volunteer Opportunities"
+  description="Every open volunteer spot at the Richmond Rockets Speed Skating Club: dates, places, hours and how many volunteers are still needed."
+>
+  <PageHeader title="Volunteer Opportunities">
+    <a slot="meta" class="vo-back" href="/volunteering/">&larr; Volunteering</a>
+    <p class="vo-intro">Pick a shift that suits you and sign up. Each shift shows the volunteer hours you earn.</p>
+  </PageHeader>
+
+  <div class="container vo-page">
+    <VolunteerPreviewBanner />
+    <noscript>
+      <p class="notice">
+        This list needs JavaScript. Please <a href="/contact-us/">contact the club</a> to volunteer.
+      </p>
+    </noscript>
+
+    <form id="vo-filters" class="vo-filters" aria-label="Filter opportunities">
+      <fieldset class="vo-chips">
+        <legend class="visually-hidden">Type of work</legend>
+        {
+          categories.map(([value, label], i) => (
+            <label class="vo-chip">
+              <input type="radio" name="category" value={value} checked={i === 0} />
+              <span>{label}</span>
+            </label>
+          ))
+        }
+      </fieldset>
+      <label class="vo-toggle">
+        <input type="checkbox" name="open" value="1" />
+        <span>Hide full shifts</span>
+      </label>
+    </form>
+
+    <p id="vo-status" class="vo-status" role="status">Loading opportunities...</p>
+    <div id="vo-results"></div>
+  </div>
+</BaseLayout>
+
+<script>
+  import { listOpenOpportunities, shiftCounts } from '../../club/store';
+  import { formatDay, formatHours, formatNeed, formatTimes, formatWhen, byDate, upcomingShifts } from '../../club/shifts';
+  import { categoryLabels, type Opportunity, type Shift, type ShiftCount } from '../../club/types';
+  import { el } from '../../club/dom';
+
+  /** Long series show this many shifts; the sign-up page has them all. */
+  const MAX_SHIFTS = 4;
+
+  type Entry = { opportunity: Opportunity; shifts: Shift[] };
+  type Counts = Record<string, ShiftCount>;
+
+  const filters = document.getElementById('vo-filters') as HTMLFormElement;
+  const status = document.getElementById('vo-status')!;
+  const results = document.getElementById('vo-results')!;
+
+  const signUpHref = (o: Opportunity, s?: Shift) =>
+    `/volunteering/sign-up/?${new URLSearchParams({ o: o.slug, ...(s && { shift: s.id }) })}`;
+
+  function shiftRow(o: Opportunity, s: Shift, count: ShiftCount): HTMLElement {
+    const detail = [s.date ? s.label : '', formatTimes(s)].filter(Boolean).join(', ');
+    const need = el('p', { class: count.open > 0 ? 'vo-need' : 'vo-need vo-need--full' });
+    if (count.open > 0) need.append(el('strong', {}, `${count.open} of ${count.needed}`), ' still needed');
+    else need.append(el('strong', {}, 'Full'), count.waitlist > 0 ? ` ${count.waitlist} on the waitlist` : ' waitlist open');
+
+    return el(
+      'li',
+      { class: 'vo-shift' },
+      el(
+        'div',
+        { class: 'vo-shift-when' },
+        el('strong', {}, s.date ? formatDay(s.date) : s.label),
+        ...(detail ? [el('span', {}, detail)] : []),
+        el('span', {}, formatHours(s.creditHours)),
+      ),
+      need,
+      el(
+        'a',
+        { class: count.open > 0 ? 'vo-go' : 'vo-go vo-go--full', href: signUpHref(o, s) },
+        count.open > 0 ? 'Sign up' : 'Join waitlist',
+        el('span', { class: 'visually-hidden' }, `: ${o.title}, ${s.label}, ${formatWhen(s)}. ${formatNeed(count)}`),
+      ),
+    );
+  }
+
+  function card({ opportunity: o, shifts }: Entry, counts: Counts): HTMLElement {
+    const more = shifts.length - MAX_SHIFTS;
+    return el(
+      'li',
+      { class: 'vo-card' },
+      el(
+        'div',
+        { class: 'vo-card-info' },
+        el('p', { class: 'vo-tag' }, categoryLabels[o.category]),
+        el('h3', {}, el('a', { href: signUpHref(o) }, o.title)),
+        el('p', {}, o.summary),
+        el('p', { class: 'vo-place' }, `Place: ${o.location}`),
+      ),
+      el(
+        'div',
+        {},
+        el('ul', { class: 'vo-shifts' }, ...shifts.slice(0, MAX_SHIFTS).map((s) => shiftRow(o, s, counts[s.id]))),
+        ...(more > 0
+          ? [el('p', { class: 'vo-more' }, el('a', { href: signUpHref(o) }, `See ${more} more ${more === 1 ? 'shift' : 'shifts'}`))]
+          : []),
+      ),
+    );
+  }
+
+  async function render(): Promise<void> {
+    const chosen = new FormData(filters);
+    const category = String(chosen.get('category') ?? '');
+    const openOnly = chosen.has('open');
+
+    let entries: Entry[];
+    let counts: Counts;
+    try {
+      const [opportunities, allCounts] = await Promise.all([listOpenOpportunities(), shiftCounts()]);
+      counts = allCounts;
+      entries = opportunities
+        .filter((o) => !category || o.category === category)
+        .map((o) => ({ opportunity: o, shifts: upcomingShifts(o).filter((s) => !openOnly || counts[s.id].open > 0) }))
+        .filter((e) => e.shifts.length > 0)
+        .sort((a, b) => byDate(a.shifts[0], b.shifts[0]));
+    } catch {
+      status.textContent = 'The list could not be loaded. Please reload the page or contact the club.';
+      results.replaceChildren();
+      return;
+    }
+
+    if (entries.length === 0) {
+      const filtered = category !== '' || openOnly;
+      status.textContent = filtered ? 'No opportunities match these filters.' : 'No volunteer spots are open right now.';
+      const box = el('div', { class: 'vo-empty' });
+      if (filtered) {
+        const reset = el('button', { class: 'button', type: 'button' }, 'Show all opportunities');
+        reset.addEventListener('click', () => {
+          filters.reset();
+          update();
+          filters.querySelector<HTMLInputElement>('input')?.focus();
+        });
+        box.append(el('p', {}, 'Try another type of work, or see everything.'), reset);
+      } else {
+        box.append(
+          el('p', {}, 'New ones are posted here through the season. You can also tell the club that you would like to help.'),
+          el('a', { class: 'button', href: '/contact-us/' }, 'Contact the club'),
+        );
+      }
+      results.replaceChildren(box);
+      return;
+    }
+
+    const open = entries.flatMap((e) => e.shifts).reduce((sum, s) => sum + counts[s.id].open, 0);
+    status.textContent =
+      `${entries.length} ${entries.length === 1 ? 'opportunity' : 'opportunities'}, ` +
+      (open > 0 ? `${open} ${open === 1 ? 'volunteer' : 'volunteers'} still needed` : 'all full (you can join a waitlist)');
+
+    const group = (title: string, list: Entry[]) =>
+      list.length === 0
+        ? []
+        : [el('section', { class: 'vo-group' }, el('h2', {}, title), el('ul', {}, ...list.map((e) => card(e, counts))))];
+    results.replaceChildren(
+      ...group('Coming up', entries.filter((e) => e.shifts[0].date)),
+      ...group('Flexible and season roles', entries.filter((e) => !e.shifts[0].date)),
+    );
+  }
+
+  function update(): void {
+    const query = new URLSearchParams();
+    for (const [name, value] of new FormData(filters)) if (value) query.set(name, String(value));
+    history.replaceState(null, '', query.size > 0 ? `?${query}` : location.pathname);
+    void render();
+  }
+
+  const query = new URLSearchParams(location.search);
+  for (const input of filters.querySelectorAll<HTMLInputElement>('input')) {
+    if (query.has(input.name)) input.checked = input.value === query.get(input.name);
+  }
+  if (!filters.querySelector('[name="category"]:checked')) filters.querySelector<HTMLInputElement>('input')!.checked = true;
+
+  filters.addEventListener('change', update);
+  filters.addEventListener('submit', (e) => e.preventDefault());
+  // Fresh numbers after "Back" from a sign-up.
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) void render();
+  });
+  void render();
+</script>

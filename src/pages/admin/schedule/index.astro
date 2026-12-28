@@ -1,0 +1,43 @@
+---
+/** Practice schedule. Behaviour: src/admin/schedule-edit.ts. */
+import AdminLayout from '../../../layouts/AdminLayout.astro';
+---
+
+<AdminLayout title="Practice schedule" section="schedule">
+  <div class="adm-head">
+    <h1 class="adm-title">Practice schedule</h1>
+    <a class="button adm-quiet" href="/practices/">View the public page</a>
+  </div>
+  <div class="adm-split">
+    <div class="adm-stack">
+      <section class="adm-card" aria-labelledby="h-season">
+        <h2 id="h-season">Season</h2>
+        <div id="season"></div>
+      </section>
+      <section aria-labelledby="h-periods" class="adm-stack">
+        <h2 id="h-periods">Periods and groups</h2>
+        <p class="adm-sub">Keep the current period on top.</p>
+        <ol id="periods" class="adm-stack"></ol>
+        <div class="adm-adds"><button type="button" class="adm-add" id="add-period">+ Period</button></div>
+      </section>
+      <section class="adm-card" aria-labelledby="h-dates">
+        <h2 id="h-dates">Days without practice</h2>
+        <p class="adm-none" id="no-dates">None.</p>
+        <ul id="dates" class="adm-dates"></ul>
+        <div class="adm-adds"><button type="button" class="adm-add" id="add-date">+ Day</button></div>
+      </section>
+      <section class="adm-card" aria-labelledby="h-notes">
+        <h2 id="h-notes">Notes</h2>
+        <div id="notes"></div>
+      </section>
+    </div>
+    <section class="adm-preview" aria-labelledby="h-preview">
+      <div class="adm-preview-head"><h2 id="h-preview">Preview</h2></div>
+      <div id="preview" class="adm-preview-frame adm-preview-frame--pad" tabindex="0" role="group" aria-label="Schedule preview"></div>
+    </section>
+  </div>
+</AdminLayout>
+
+<script>
+  import '../../../admin/schedule-edit';
+</script>

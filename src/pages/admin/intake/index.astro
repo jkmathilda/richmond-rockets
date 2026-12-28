@@ -1,0 +1,23 @@
+---
+/** New skaters from the Skater Intake Form. Behaviour: src/admin/intake.ts. */
+import AdminLayout from '../../../layouts/AdminLayout.astro';
+---
+
+<AdminLayout title="New skaters" section="intake">
+  <div class="adm-head">
+    <div>
+      <h1 class="adm-title">New skaters</h1>
+      <p class="adm-sub">From the Skater Intake Form. Whoever has waited longest is first.</p>
+    </div>
+    <div class="button-row">
+      <button type="button" class="button adm-quiet" id="download">Download CSV</button>
+      <a class="button adm-quiet" href="/skater-intake-form/">See the form</a>
+    </div>
+  </div>
+  <div id="filters" class="adm-filters" role="group" aria-label="Show"></div>
+  <div id="list" class="adm-card"></div>
+</AdminLayout>
+
+<script>
+  import '../../../admin/intake';
+</script>

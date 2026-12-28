@@ -2,7 +2,7 @@
 /**
  * Every imported WordPress page (/practices/) and news post (/2026/11/some-title/).
  * The address of each comes from its `path` in src/data/pages.json and posts.json.
- * The homepage, /news/, /store/ and /shop/ have their own files in src/pages/.
+ * The homepage, /news/, /practices/, /skater-intake-form/, /store/ and /shop/ have their own files in src/pages/.
  * Imported pages whose address now belongs to one of the seven section pages
  * (sectionPaths in src/data/outline.ts: /competitions/, /contact-us/) are not
  * routed here; their content is embedded on the section page with LegacyContent.
@@ -13,10 +13,13 @@ import PostMeta from '../components/PostMeta.astro';
 import PageHeader from '../components/PageHeader.astro';
 import { pages, posts, pathToParam, plainText } from '../utils/content';
 import type { Page, Post } from '../utils/content';
+import { FULL_IMAGE_MIN } from '../utils/cleanHtml';
 import { sectionPaths } from '../data/outline';
 
 export function getStaticPaths() {
-  const handledElsewhere = new Set(['/', '/news/', '/shop/', '/store/', ...sectionPaths]);
+  // Old pages taken off the site on purpose (the 2016–2017 sponsors).
+  const removedPages = ['/sponsors/'];
+  const handledElsewhere = new Set(['/', '/news/', '/practices/', '/shop/', '/skater-intake-form/', '/store/', ...removedPages, ...sectionPaths]);
   const postPaths = new Set(posts.map((p) => p.path));
   return [
     ...posts.map((post) => ({ params: { path: pathToParam(post.path) }, props: { post } })),
@@ -41,18 +44,18 @@ const feature = post ? (post.featuredImageLarge ?? null) : page?.excluded ? null
 
 <BaseLayout title={plainText(entry.title)} description={description || undefined} image={image}>
   <article>
-    <PageHeader html={entry.title} narrow>
+    <PageHeader html={entry.title}>
       {post && <PostMeta slot="meta" post={post} showCategories={false} />}
     </PageHeader>
-    <div class="container container--narrow content-main">
+    <div class="container content-main">
       {
         feature && (
           <div class="post-feature-thumbnail">
-            <img src={feature.src} width={feature.width} height={feature.height} alt={feature.alt ?? ''} decoding="async" />
+            <img class:list={{ 'rr-img-full': (feature.width ?? 0) >= FULL_IMAGE_MIN }} src={feature.src} width={feature.width} height={feature.height} alt={feature.alt ?? ''} decoding="async" />
           </div>
         )
       }
-      <EntryContent html={entry.html} unavailable={Boolean(page?.excluded)} />
+      <EntryContent article html={entry.html} unavailable={Boolean(page?.excluded)} />
       {post && <footer class="entry-footer"><PostMeta post={post} inline /></footer>}
     </div>
   </article>
@@ -67,8 +70,7 @@ const feature = post ? (post.featuredImageLarge ?? null) : page?.excluded ? null
     display: block;
     max-width: 100%;
     height: auto;
-    border-radius: var(--radius-l);
-    box-shadow: var(--shadow-m);
+    border-radius: var(--radius);
   }
 
   .entry-footer {

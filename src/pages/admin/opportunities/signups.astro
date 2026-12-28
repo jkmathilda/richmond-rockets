@@ -1,0 +1,24 @@
+---
+/** Sign-ups for one opportunity (?id=...). Behaviour: src/admin/signups.ts. */
+import AdminLayout from '../../../layouts/AdminLayout.astro';
+---
+
+<AdminLayout title="Sign-ups" section="opportunities">
+  <p class="adm-back"><a href="/admin/opportunities/">All opportunities</a></p>
+  <div class="adm-head">
+    <div>
+      <h1 class="adm-title">Sign-ups: <span id="opportunity"></span></h1>
+      <div class="adm-status" id="status"></div>
+    </div>
+    <div class="button-row">
+      <button type="button" class="button" id="copy-all">Copy emails</button>
+      <button type="button" class="button adm-quiet" id="download">Download CSV</button>
+      <a class="button adm-quiet" id="edit-link" href="/admin/opportunities/">Edit</a>
+    </div>
+  </div>
+  <div id="shifts" class="adm-stack"></div>
+</AdminLayout>
+
+<script>
+  import '../../../admin/signups';
+</script>

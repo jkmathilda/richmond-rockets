@@ -1,0 +1,86 @@
+---
+/**
+ * Shell of the admin pages (/admin/...): navigation, preview banner, main area.
+ * Separate from BaseLayout: no public header, menu or footer, and never indexed.
+ *
+ * The content stays hidden until the page's script has checked the login
+ * (requireAdmin in src/admin/shell.ts). That check is part of the preview and is
+ * not security: these pages hold no data, and the real database must refuse
+ * requests from anyone who is not an admin.
+ */
+import '@fontsource/barlow-condensed/latin-700.css';
+import '@fontsource/barlow-condensed/latin-700-italic.css';
+import '../styles/fonts.css';
+import '../styles/global.css';
+import '../styles/content.css';
+import '../styles/admin.css';
+import { isPreview } from '../club/store';
+import { site } from '../data/site';
+
+interface Props {
+  title: string;
+  section: 'overview' | 'newsletters' | 'opportunities' | 'intake' | 'schedule';
+}
+
+const { title, section } = Astro.props;
+const nav = [
+  { id: 'overview', label: 'Overview', href: '/admin/' },
+  { id: 'newsletters', label: 'Newsletters', href: '/admin/newsletters/' },
+  { id: 'opportunities', label: 'Volunteering', href: '/admin/opportunities/' },
+  { id: 'intake', label: 'New skaters', href: '/admin/intake/' },
+  { id: 'schedule', label: 'Schedule', href: '/admin/schedule/' },
+];
+---
+
+<!doctype html>
+<html lang="en-CA" class="admin-root">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {/* Stays after launch: the admin must never be in search results. */}
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{title} - Club admin</title>
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <meta name="theme-color" content="#0a2540" />
+  </head>
+  <body class="admin">
+    <a class="skip-link" href="#adm-main">Skip to content</a>
+    <header class="adm-side on-dark">
+      <a class="adm-logo" href="/admin/">
+        <img src={site.logoReverse.src} width={site.logoReverse.width} height={site.logoReverse.height} alt={site.shortName} />
+        <span>Club admin</span>
+      </a>
+      <nav class="adm-nav" aria-label="Admin">
+        <ul>
+          {nav.map((n) => (
+            <li><a href={n.href} class:list={{ 'is-current': n.id === section }} aria-current={n.id === section ? 'true' : undefined}>{n.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+      <div class="adm-account">
+        <span id="adm-who"></span>
+        <a href="/">View website</a>
+        <button type="button" id="adm-sign-out">Sign out</button>
+      </div>
+    </header>
+
+    <div class="adm-body">
+      {
+        isPreview && (
+          <aside class="adm-preview-note" aria-label="About this preview">
+            <p>
+              <strong>Preview.</strong> Sample data, saved only in this browser. Other visitors do not see your changes, no emails are sent, and the login is only temporary.
+            </p>
+            <button type="button" id="adm-reset">Reset sample data</button>
+          </aside>
+        )
+      }
+      <noscript><p class="adm-loading">The admin needs JavaScript. Please turn it on in your browser.</p></noscript>
+      <p class="adm-loading" id="adm-loading">Loading...</p>
+      <main id="adm-main" tabindex="-1" hidden>
+        <slot />
+      </main>
+    </div>
+    <p id="adm-toast" class="adm-toast" role="status"></p>
+  </body>
+</html>

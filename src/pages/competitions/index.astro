@@ -3,20 +3,50 @@
  * /competitions/ : the "Competitions" section page.
  * Sub-items come from src/data/outline.ts; see README.md, "Section pages".
  *
- * Sources placed here: the old /competitions/ page (embedded under Upcoming Meets),
+ * Sources placed here: the old /competitions/ page (rewritten under Upcoming Meets; it has no other
+ * address, so its calendar, categories and glossary live only here),
  * the meet pages /rroc2023/ ... /rroc2026/, /bcst2026/, /bc-cup-2022/, the event waiver
  * /events-release/, /lt-poll/, /club-records/, /pbs/, and every news post that reports a
  * meet, results or athlete highlights (RESULT_POSTS below).
  */
 import SectionLayout from '../../layouts/SectionLayout.astro';
 import OutlineSection from '../../components/OutlineSection.astro';
-import LegacyContent from '../../components/LegacyContent.astro';
 import LegacyLink from '../../components/LegacyLink.astro';
 import RelatedList from '../../components/RelatedList.astro';
 import ComingSoon from '../../components/ComingSoon.astro';
 import { outlineHref } from '../../data/outline';
-import { requireEntry } from '../../utils/links';
+import { assetHref, requireEntry } from '../../utils/links';
 import type { Post } from '../../utils/content';
+
+const ltpad = assetHref('/docs/LTAD_ENG_final_clickable_lores.pdf');
+const streams = assetHref('/wp/wp-content/uploads/2013/03/bc-skating-streams.png');
+
+/** Short forms used in meet notices, from the old /competitions/ page. */
+const GLOSSARY = [
+  ['LT', 'Long Track'],
+  ['ST', 'Short Track'],
+  ['L2T', 'Learn to Train'],
+  ['T2T', 'Training to Train'],
+  ['C4L', 'Competitive For Life'],
+  ['U14', 'Under 14 years old'],
+  ['U16', 'Under 16 years old'],
+  ['F11/12', 'Female 11 years of age; Female 12 years of age'],
+  ['F13/14', 'Female 13 years of age; Female 14 years of age'],
+  ['M12/13', 'Male 12 years of age; Male 13 years of age'],
+  ['M14/15', 'Male 14 years of age; Male 15 years of age'],
+  ['BCWG', 'BC Winter Games'],
+  ['CWG', 'Canada Winter Games'],
+  ['BCSSA', 'British Columbia Speed Skating Association'],
+  ['SSC', 'Speed Skating Canada'],
+  ['ISU', 'International Skating Union'],
+  ['BCST', 'BC Short Track'],
+  ['LM', 'Lower Mainland'],
+  ['NCCP', 'National Coaching Certification Program'],
+  ['WEC', 'Western Elite Circuit'],
+  ['TBC', 'To be confirmed'],
+  ['LTAD', 'Long Term Athlete Development'],
+  ['LTPAD', 'Long Term Participant Athlete Development Plan'],
+];
 
 /**
  * News posts that report a meet, results, podiums, championships or athlete
@@ -100,56 +130,149 @@ const years = [...byYear.entries()];
   description="Speed skating meets and the competition calendar, the meets the Richmond Rockets host at the Richmond Olympic Oval, and our skaters' results and highlights."
 >
   <p slot="intro">
-    The meet calendar, the meets our club hosts at the Richmond Olympic Oval, and news of our skaters' results.
+    Learn how speed skating competitions work, what they cost and when they are. New here? Read the basics first, then check
+    the calendar.
   </p>
 
   <OutlineSection page="competitions" id="upcoming-meets">
     <div class="entry-content">
+      <h3>What is a meet?</h3>
       <p>
-        Meets are hosted by different clubs throughout the season, mostly in the Lower Mainland, the Fraser Valley and
-        the Interior. The club's Competitions page below explains how meets work and what they typically cost, and
-        has the <strong>2026&ndash;27 calendar</strong> of BC and national meets, the skater categories and a glossary.
-        Speed Skating BC publishes the full list of BC and national events at <a href="https://speedskatingbc.ca/events/">speedskatingbc.ca/events</a>.
+        A meet is a speed skating competition. Different clubs host meets through the season, so the location
+        changes.
+      </p>
+      <p>
+        Most meets are <strong>ability meets</strong>. Skaters race against others of similar ability, not by age group.
+        Skaters can be as young as 4 or as old as 94.
+      </p>
+
+      <h3>Where are they?</h3>
+      <p>
+        Most meets are in the Lower Mainland, the Fraser Valley and the Interior. They are about a 1 to 3 hour drive from
+        Richmond.
+      </p>
+      <p>
+        <strong>Going to a meet outside BC?</strong> You are responsible for your own medical insurance.
+      </p>
+
+      <h3>What does it cost?</h3>
+      <ul>
+        <li><strong>Interclub meets</strong> (ability meets between clubs): registration is $40 to $75 on average, in Canadian dollars.</li>
+        <li><strong>Provincial and national meets:</strong> registration may average $125 to $250.</li>
+        <li><strong>Travel:</strong> extra, and depends on where the meet is.</li>
+      </ul>
+      <p>
+        You also need the right membership. Your Club membership is upgraded when you register for a provincial
+        or national meet. See <a href={outlineHref('programs', 'fees-schedule')}>Fees</a>.
+      </p>
+
+      <h3>Questions about racing?</h3>
+      <p>
+        Email <a href="mailto:info@richmondrockets.org">info@richmondrockets.org</a>.
+      </p>
+
+      <h3>2026&ndash;27 calendar</h3>
+      <p>
+        This calendar shows short track and long track meets and events: interclub, provincial, national and US. It does not
+        list every US event. For full details of BC and national events, see{' '}
+        <a href="https://speedskatingbc.ca/events/">speedskatingbc.ca/events</a>.
+      </p>
+      <iframe
+        title="2026–27 competition calendar"
+        src="https://calendar.google.com/calendar/embed?height=600&wkst=1&ctz=America%2FLos_Angeles&showPrint=0&src=NTU0ZjNmYzM4ZmY4ODFiZjI0NDRiNGZhYzFmNGI5OThmODAxNTUyYzBmMGFjNzg3NGMzMWYyM2I0ZGYwODZkNUBncm91cC5jYWxlbmRhci5nb29nbGUuY29t&color=%23616161"
+        width="100%"
+        height="600"
+        loading="lazy"></iframe>
+
+      <h3>Long track</h3>
+      <p>
+        Our club trains in short track, on a hockey-size rink. Long track is raced on a much larger oval. The only long track
+        rink in BC is in Fort St. John, so you need to travel.
+      </p>
+      <p>
+        BC Long Track meets have no age or speed requirements. Younger children can race on short track blades. Ask your coach
+        what is right for your skater.
+      </p>
+      <p>
+        In November 2025 we asked members if the club should buy long track blades for Group 2 (Advanced) skaters to rent. The
+        poll closed on November 28, 2025: <LegacyLink path="/lt-poll/" />.
       </p>
     </div>
 
-    <LegacyContent path="/competitions/" />
+    <details class="disclosure">
+      <summary>Skater categories by age</summary>
+      <div class="entry-content">
+        <p>
+          Competitions follow the{' '}
+          <a href={ltpad}>Long Term Participant Athlete Development Plan</a> (LTPAD, PDF), adopted by Speed Skating BC and Speed
+          Skating Canada. Your category uses your age on June 30 before the event.
+        </p>
+        <p>Skaters in BC are in one of three streams: Regional, Provincial or Performance.</p>
+        <p>
+          <img
+            src={streams}
+            width="653"
+            height="395"
+            loading="lazy"
+            alt="Chart of age categories. Regional Stream: Active Start, ages 0 to 6; FUNdamentals, girls 6 to 8 and boys 6 to 9; Learn to Train, girls 8 to 11 and boys 9 to 12; Train to Train, girls 11 to 14 and boys 12 to 15; Competitive for Life Novice, ages 15 and up; Competitive for Life Special Olympics, any age. Provincial Stream: Learn to Train; F11 to F14 and M12 to M15; Competitive for Life Open, ages 15 to 29; Competitive for Life Masters, ages 30 and up. Performance Stream: ISU Junior C, B and A, NeoSenior, and Senior (23 and up). Fit for Life (recreational) is for any age."
+          />
+        </p>
+      </div>
+    </details>
 
-    <h3>Long track</h3>
-    <div class="entry-content">
-      <p>
-        BC Long Track meets have no age or speed requirements, but the only long track rink in BC is in Fort St. John,
-        so some travel is needed. In November 2025 the club polled members about buying long track blades that Group 2
-        skaters could rent for these meets (the poll closed on November 28, 2025):{' '}
-        <LegacyLink path="/lt-poll/" />.
-      </p>
-    </div>
+    <details class="disclosure">
+      <summary>Short forms you may see (ST, LT, BCST and more)</summary>
+      <div class="entry-content">
+        <table>
+          <tbody>
+            {GLOSSARY.map(([short, long]) => <tr><th scope="row">{short}</th><td>{long}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+    </details>
 
-    <RelatedList
-      heading="Earlier season calendars (archive)"
-      layout="list"
-      paths={['/2019/09/events-calendar-sept-dec-2019/', '/2017/10/2017-2018-competitions/']}
-    />
+    <details class="disclosure">
+      <summary>Past seasons</summary>
+      <RelatedList layout="list" paths={['/2019/09/events-calendar-sept-dec-2019/', '/2017/10/2017-2018-competitions/']} />
+    </details>
   </OutlineSection>
 
   <OutlineSection page="competitions" id="hosted-meets">
     <h3>Richmond Rockets Oval Challenge (RROC)</h3>
     <div class="entry-content">
-    <p>
-      The club hosts the <strong>Richmond Rockets Oval Challenge</strong> (formerly the <strong>V-Rrooom
-      Challenge</strong>), an interclub meet held in February each year at the Richmond Olympic Oval, 6111 River Road,
-      Richmond. In recent years it has been an SSBC-sanctioned ability meet raced on 100&nbsp;m and 111.2&nbsp;m tracks,
-      described as the last meet to improve on or acquire qualifying times for the BC Short Track Championships in
-      March. Questions about the meet went to{' '}
-      <a href="mailto:competitions@richmondrockets.org">competitions@richmondrockets.org</a>.
-    </p>
+      <p>
+        We host this interclub meet every February at the Richmond Olympic Oval, 6111 River Road, Richmond. It used to be
+        called the V-Rrooom Challenge.
+      </p>
+      <p>
+        The next one is on our calendar for <strong>Saturday, February 13, 2027</strong>. Questions? Email{' '}
+        <a href="mailto:competitions@richmondrockets.org">competitions@richmondrockets.org</a>.
+      </p>
+      <p>
+        In recent years it has been an ability meet approved (sanctioned) by Speed Skating BC, raced on 100&nbsp;m and
+        111.2&nbsp;m tracks. It has been the last meet to get or improve a qualifying time for the BC Short Track
+        Championships in March.
+      </p>
+      <p>
+        Event waiver: <LegacyLink path="/events-release/">Release and Waiver of Liability and Assumption of Risk Agreement (Events)</LegacyLink>.
+      </p>
     </div>
 
-    <ComingSoon what="the date and details of the 2027 Richmond Rockets Oval Challenge">
-      The pages below are for past meets.
-    </ComingSoon>
+    <ComingSoon what="the schedule and registration details for the 2027 Oval Challenge" />
 
-    <h4>Past Oval Challenges</h4>
+    <h3>Provincial meets</h3>
+    <div class="entry-content">
+      <p>
+        Some provincial meets have also been held at our home rink, most recently the BC Short Track Championships in March
+        2026. Families can help as volunteers: see{' '}
+        <a href={outlineHref('volunteering', 'roles-sign-up')}>Volunteer Roles &amp; Sign-Up</a>.
+      </p>
+    </div>
+
+    <details class="disclosure">
+    <summary>Past seasons</summary>
+    <div>
+    <h4>Oval Challenge</h4>
     <ul class="meet-history">
       <li>
         <span class="meet-when">Saturday, February 14, 2026 <span class="meet-past">Past</span></span>
@@ -194,18 +317,8 @@ const years = [...byYear.entries()];
         </span>
       </li>
     </ul>
-    <p>
-      Event waiver for the Oval Challenge:{' '}
-      <LegacyLink path="/events-release/">Release and Waiver of Liability and Assumption of Risk Agreement (Events)</LegacyLink>.
-    </p>
 
-    <h3>Provincial meets at the Richmond Olympic Oval</h3>
-    <div class="entry-content">
-    <p>
-      Provincial competitions held at our home rink also have pages on this site. Families can help as volunteers:
-      see <a href={outlineHref('volunteering', 'roles-sign-up')}>Volunteer Roles &amp; Sign-Up</a>.
-    </p>
-    </div>
+    <h4>Provincial meets at the Richmond Olympic Oval</h4>
     <ul class="meet-history">
       <li>
         <span class="meet-when">BC Short Track Championships, March 13&ndash;15, 2026 <span class="meet-past">Past</span></span>
@@ -226,30 +339,36 @@ const years = [...byYear.entries()];
         <span class="meet-links"><LegacyLink path="/bc-cup-2022/">event page</LegacyLink> (volunteer instructions, schedule)</span>
       </li>
     </ul>
+    </div>
+    </details>
   </OutlineSection>
 
   <OutlineSection page="competitions" id="results">
     <div class="entry-content">
-      <p>
-        News of our skaters' races, podiums, championships and awards, newest first. Each item links to the full
-        story.
-      </p>
+      <p>News of our skaters' races, medals and awards, newest first.</p>
     </div>
 
     <RelatedList heading="Latest" posts={resultPosts.slice(0, 3)} />
 
-    <h3>All results &amp; highlights by year</h3>
-    {years.map(([year, list]) => <RelatedList heading={year} posts={list} layout="list" />)}
+    <h3>All results by year</h3>
+    {
+      years.map(([year, list]) => (
+        <details class="disclosure">
+          <summary>{year}</summary>
+          <RelatedList posts={list} layout="list" />
+        </details>
+      ))
+    }
     <p>
-      See also the <a href="/category/competitions/">Competitions</a> news category and all <a href="/news/">news</a>.
+      More: <a href="/category/competitions/">competition news</a> and <a href="/news/">all news</a>.
     </p>
 
     <h3>Club records &amp; personal bests</h3>
     <ComingSoon what="club records and skaters' personal best times">
-      The old <LegacyLink path="/club-records/">Club Records</LegacyLink> page was never filled in (it holds only
-      placeholder rows), and the old <LegacyLink path="/pbs/">Rockets Personal Bests</LegacyLink> page is empty.
-      Skaters' personal best times from sanctioned meets can be looked up on the{' '}
-      <a href="https://dashboard.speedskatingbc.ca/timeDetails.php">Speed Skating BC dashboard</a>.
+      To look up a skater's personal best (fastest time) from official meets, use the{' '}
+      <a href="https://dashboard.speedskatingbc.ca/timeDetails.php">Speed Skating BC dashboard</a>. The old{' '}
+      <LegacyLink path="/club-records/">Club Records</LegacyLink> and{' '}
+      <LegacyLink path="/pbs/">Rockets Personal Bests</LegacyLink> pages have no times in them.
     </ComingSoon>
   </OutlineSection>
 </SectionLayout>

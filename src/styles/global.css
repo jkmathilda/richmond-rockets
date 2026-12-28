@@ -91,8 +91,9 @@
   --step-4: clamp(3.4rem, 2.6rem + 2.2vw, 5.2rem);
   --step-5: clamp(3.8rem, 2.5rem + 3.6vw, 7rem);
 
-  /* Comfortable line length for running text. */
-  --measure: 68ch;
+  /* Text, boxes and pictures all fill the container, so their edges line up.
+     Set a width here (such as 68ch) to give running text shorter lines again. */
+  --measure: none;
 
   /* ---------- Space, shape, depth ---------- */
   --space-3xs: 0.4rem;
@@ -105,7 +106,7 @@
   --space-2xl: 6.4rem;
   --space-section: clamp(5.6rem, 4rem + 4.5vw, 9.6rem); /* top/bottom of page bands */
 
-  --container: 1200px;
+  --container: 1200px; /* the one width of every page */
   --gutter: clamp(16px, 4vw, 32px);
 
   --radius-s: 4px;
@@ -247,10 +248,6 @@ table {
   max-width: calc(var(--container) + 2 * var(--gutter));
   margin-inline: auto;
   padding-inline: var(--gutter);
-}
-
-.container--narrow {
-  max-width: calc(880px + 2 * var(--gutter));
 }
 
 .visually-hidden {

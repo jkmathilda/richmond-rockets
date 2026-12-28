@@ -1,0 +1,19 @@
+---
+/** /skater-intake-form/ : the form on its own page. Replaces the imported page (skipped in [...path].astro). */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import SkaterIntakeForm from '../components/SkaterIntakeForm.astro';
+---
+
+<BaseLayout title="Skater Intake Form" description="Join the waitlist for the next Try Speed Skating trial with the Richmond Rockets.">
+  <PageHeader title="Skater Intake Form" />
+  <div class="container content-main">
+    <div class="entry-content">
+      <p>
+        Join the waitlist for the next two-session trial. New here? Read{' '}
+        <a href="/try-speed-skating/">Try Speed Skating</a> first.
+      </p>
+    </div>
+    <SkaterIntakeForm />
+  </div>
+</BaseLayout>

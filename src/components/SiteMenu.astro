@@ -22,7 +22,7 @@ const extras = menuExtraLinks.map((l) => ({ ...l, href: checkedHref(l.href) }));
 <dialog id="site-menu" class="site-menu" aria-labelledby="site-menu-title">
   <div class="container site-menu-top">
     <a class="site-menu-logo" href="/">
-      <img src={site.logo.src} width={site.logo.width} height={site.logo.height} alt="" />
+      <img src={site.logoReverse.src} width={site.logoReverse.width} height={site.logoReverse.height} alt="" />
       <span class="visually-hidden">{site.name} home</span>
     </a>
     <h2 id="site-menu-title" class="visually-hidden">Menu</h2>
@@ -173,7 +173,7 @@ const extras = menuExtraLinks.map((l) => ({ ...l, href: checkedHref(l.href) }));
     padding-block: 10px 14px;
   }
 
-  /* The logo has black lettering, so it sits on a white badge here. */
+  /* The Menu is navy, so it uses the reverse (white) logo. */
   .site-menu-logo {
     display: block;
     border-radius: var(--radius);
@@ -182,10 +182,8 @@ const extras = menuExtraLinks.map((l) => ({ ...l, href: checkedHref(l.href) }));
   .site-menu-logo img {
     display: block;
     width: auto;
-    height: 60px;
-    padding: 4px 8px;
-    border-radius: var(--radius);
-    background: #fff;
+    /* The sideways logo is wide: keep it small enough for phones. */
+    height: clamp(34px, 10vw, 60px);
   }
 
   .site-menu-close {

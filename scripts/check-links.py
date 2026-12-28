@@ -159,7 +159,9 @@ def main(argv):
             msg = f'{url}: duplicate id(s): {", ".join(dupes)}'
             (errors if url in sections else warnings).append(msg)
 
-    # Every imported address must still be built.
+    # Every imported address must still be built, except pages removed on purpose
+    # (keep in step with removedPages in src/pages/[...path].astro).
+    removed = {'/sponsors/'}
     missing = []
     for name in ('pages', 'posts', 'products', 'volunteer-opps'):
         data_file = os.path.join(ROOT, 'src', 'data', f'{name}.json')
@@ -167,7 +169,7 @@ def main(argv):
             continue
         for item in json.load(open(data_file, encoding='utf-8')):
             path = item.get('path')
-            if path and resolve(dist, path)[0] is None:
+            if path and path not in removed and resolve(dist, path)[0] is None:
                 missing.append(f'{name}.json: {path} was not built')
     errors.extend(missing)
 

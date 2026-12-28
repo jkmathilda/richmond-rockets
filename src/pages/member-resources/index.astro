@@ -135,37 +135,67 @@ const covidDocs: Doc[] = [
   page="member-resources"
   description="Richmond Rockets member resources: equipment and clothing, skate rentals and sharpening, documents and forms, and club policies."
 >
-  <p slot="intro">Equipment, forms and club policies for Rockets skaters and families.</p>
+  <p slot="intro">Find out what gear you need, how to rent skates, and which forms and club policies apply to you. New to the club? Start with the safety equipment list.</p>
 
   <!-- ============ Equipment & Clothing ============ -->
   <OutlineSection page="member-resources" id="equipment-clothing">
     <p>
-      All skaters must wear a hard shell helmet, protective sport glasses, a neck guard, cut-resistant gloves, knee pads
-      and shin guards, with no skin exposed from the chin down to the toes. No skater is allowed on the ice without this
-      mandatory safety equipment. Speed skates can be rented from the club for the season. The full checklist follows.
+      <strong>No skater is allowed on the ice without the mandatory safety equipment.</strong> No skin may show from the
+      chin down to the toes.
+    </p>
+    <p>All skaters must wear:</p>
+    <ul class="bullets">
+      <li>
+        <strong>Hard shell helmet</strong>, fastened under the chin, with air holes a blade cannot get through. No bike
+        helmets. Check the approved helmet types in the full checklist before you buy.
+      </li>
+      <li><strong>Protective sport glasses</strong>, shatter-resistant and held by a strap, or a complete visor.</li>
+      <li><strong>Neck guard</strong>, cut-resistant, covering the neck and the soft parts of the upper chest.</li>
+      <li><strong>Gloves</strong>, leather, cut-resistant and water-resistant.</li>
+      <li><strong>Ankle cuffs or socks</strong>, made of cut-proof material such as Kevlar or Dyneema.</li>
+      <li><strong>Knee pads</strong>, made of high density foam. Hard plastic knee pads are not permitted.</li>
+      <li><strong>Shin guards</strong>, with hard plastic or built-in puncture/cut-resistant material.</li>
+    </ul>
+    <p>
+      You must also have skate guards, which cover the blades when you walk off the ice. Do not bring a metal water
+      bottle, because metal melts the ice.
     </p>
     <details class="disclosure">
-      <summary>Equipment and clothing checklist: what to put in your skate bag</summary>
+      <summary>Full equipment and clothing checklist: what to put in your skate bag</summary>
       <LegacyContent path="/equipment-and-clothing/" />
     </details>
 
     <h3>Skate rentals</h3>
     <p>
-      Under the <LegacyLink path="/rrssc-equipment-rental-terms-of-use/">RRSSC Equipment Rental Terms of Use</LegacyLink>{' '}
-      (October 2026), rented club skates need a $600 skate damage deposit by post-dated cheque and a signed agreement.
-      Renters must attend at least one skate sharpening lesson, keep the skates maintained and sharpened, and use them only
-      at club practices and SSBC/SSC sanctioned competitions.
+      You can rent speed skates from the club for the season. These are the main rules (October 2026):
+    </p>
+    <ul class="bullets">
+      <li>Sign the rental agreement and give a $600 skate damage deposit by post-dated cheque.</li>
+      <li>
+        Go to at least one skate sharpening lesson. The skater and a parent, guardian or designated adult must attend.
+      </li>
+      <li>Keep the skates maintained. Sharpen them at least once a month, and before you return them.</li>
+      <li>
+        Use them only at club practices and competitions sanctioned by Speed Skating BC (SSBC) or Speed Skating Canada
+        (SSC). Public skating is not permitted, and SSBC insurance does not cover it.
+      </li>
+      <li>You can lose part or all of the deposit for loss, theft, misuse, damage done on purpose, or not
+        following the rules.</li>
+    </ul>
+    <p>
+      Full details:{' '}
+      <LegacyLink path="/rrssc-equipment-rental-terms-of-use/">Equipment Rental Terms of Use</LegacyLink>
     </p>
     <RelatedList
       layout="list"
-      paths={['/rrssc-equipment-rental-terms-of-use/', '/2021/09/skate-care/', '/skate-pickup/']}
+      paths={['/2021/09/skate-care/', '/skate-pickup/']}
     />
-    <p class="note">The Skate Pickup page describes the September 2020 pickup day and is kept for reference.</p>
+    <p class="note">The Skate Pickup page is about a past pickup day in September 2020.</p>
 
     <h3>Skate sharpening</h3>
     <p>
-      Speed skates are sharpened by hand on a sharpening jig with a sharpening stone and a deburring tool, not at a
-      sports store. The club schedules skate sharpening lessons.
+      Speed skates are sharpened by hand, not at a sports store. You use a sharpening jig (a stand that holds the skates),
+      a sharpening stone and a deburring tool. The club schedules lessons to teach you.
     </p>
     <ul class="doc-list">
       <li><LegacyLink path="/speed-skate-sharpening-tutorial/">Speed Skate Sharpening Tutorial</LegacyLink> <span>(step-by-step with photos)</span></li>
@@ -174,8 +204,8 @@ const covidDocs: Doc[] = [
 
     <h3>Club store and clothing</h3>
     <p>
-      The club sells equipment to members, such as ankle guards (tube socks), skate guards, gloves, and safety glasses
-      and straps. Skate rentals and safety equipment are bought through the club's online store on IceReg.
+      We sell members ankle guards (tube socks), skate guards, gloves, and safety glasses and straps. Pay for skate rentals
+      and safety equipment in our online store on IceReg, our registration system.
     </p>
     <p>
       <a class="button" href={checkedHref('https://icereg.ca/#!/events/rrssc-fw-2627/store')}>Richmond Rockets 2026-2027 Online Store</a>
@@ -191,9 +221,10 @@ const covidDocs: Doc[] = [
   <!-- ============ Documents & Forms ============ -->
   <OutlineSection page="member-resources" id="documents-forms">
     <p>
-      Forms and documents for registered members. How to register is explained under{' '}
-      <a href={outlineHref('programs', 'registration')}>Registration &amp; Renewal</a>; the old{' '}
-      <LegacyLink path="/documents/">Registration &amp; Documents</LegacyLink> page lists the same documents.
+      These forms and documents are for registered members. To join or renew, see{' '}
+      <a href={outlineHref('programs', 'registration')}>Registration &amp; Renewal</a>. The old{' '}
+      <LegacyLink path="/documents/">Registration &amp; Documents</LegacyLink> page has the same list. RRSSC
+      is our club's short name, and BCSSA is another name for Speed Skating BC.
     </p>
 
     <h3>Registration, waivers and agreements</h3>
@@ -207,17 +238,17 @@ const covidDocs: Doc[] = [
     </ul>
 
     <p>
-      Safety and conduct documents are under <a href={outlineHref('member-resources', 'policies')}>Policies &amp; Governance</a>;
-      club newsletters are under <a href={outlineHref('about-us', 'club-updates')}>Club Updates &amp; Events</a>.
+      For safety and conduct documents, see{' '}
+      <a href={outlineHref('member-resources', 'policies')}>Policies &amp; Governance</a>. For newsletters, see{' '}
+      <a href={outlineHref('about-us', 'club-updates')}>Club Updates &amp; Events</a>.
     </p>
   </OutlineSection>
 
   <!-- ============ Policies & Governance ============ -->
   <OutlineSection page="member-resources" id="policies">
     <p>
-      The club's policies on safety, conduct, withdrawals and privacy, and its constitution and by-laws.
-      Read the <a href={assetHref('/docs/RRSSC - Privacy Policy.pdf')}>RRSSC Privacy Policy</a> (PDF) for how the club
-      handles members' personal information.
+      These are the club's rules on safety, conduct, withdrawals and privacy. To see how we handle your personal
+      information, read the <a href={assetHref('/docs/RRSSC - Privacy Policy.pdf')}>RRSSC Privacy Policy</a> (PDF).
     </p>
 
     <OutlineSection page="member-resources" id="safe-sport">
@@ -226,11 +257,10 @@ const covidDocs: Doc[] = [
       <ul class="doc-list">
         {safetyDocs.map((d) => <li><a href={d.href}>{d.title}</a> {d.note && <span>({d.note})</span>}</li>)}
       </ul>
-      <h4>COVID-19 measures (2020-2022, historical)</h4>
-      <p>
-        During the COVID-19 pandemic the club followed a Communicable Disease Response Plan with daily health
-        declarations and masks off the ice. These pages are kept for reference.
-      </p>
+      <details class="disclosure">
+      <summary>Past seasons: COVID-19 measures (2020-2022)</summary>
+      <div>
+      <p>These rules are from the pandemic. They included daily health declarations and masks off the ice.</p>
       <ul class="doc-list">
         {covidDocs.map((d) => <li><a href={d.href}>{d.title}</a> {d.note && <span>({d.note})</span>}</li>)}
       </ul>
@@ -247,17 +277,70 @@ const covidDocs: Doc[] = [
         ]}
         more={{ href: '/category/covid-19/', label: 'All COVID-19 posts' }}
       />
+      </div>
+      </details>
     </OutlineSection>
 
     <OutlineSection page="member-resources" id="code-of-conduct">
+      <p>
+        Skaters and their parents or guardians must read and sign the Code of Conduct. It applies to all sanctioned skating
+        activities, on and off the ice.
+      </p>
+      <ul class="bullets">
+        <li>Be honest, polite and respectful to everyone, including coaches and meet officials.</li>
+        <li>Respect other people's property, and settle disagreements fairly and without violence.</li>
+        <li>Harassment, intimidation, abuse, prejudice and lying are not accepted.</li>
+        <li>Consequences range from a warning to suspension or expulsion from the club.</li>
+        <li>
+          The Code says minor skaters must have a parent or designated supervisor present during all club sanctioned
+          activities.
+        </li>
+      </ul>
+    <details class="disclosure">
+      <summary>Read the full Code of Conduct</summary>
       <LegacyContent path="/athlete-code-of-conduct/" />
+    </details>
       <ul class="doc-list">
         {conductDocs.map((d) => <li><a href={d.href}>{d.title}</a> {d.note && <span>({d.note})</span>}</li>)}
       </ul>
     </OutlineSection>
 
     <OutlineSection page="member-resources" id="withdrawal-policy">
+      <p>
+        To ask for a refund, complete the Skater Withdrawal Form and email it to{' '}
+        <a href="mailto:treasurer@richmondrockets.org">treasurer@richmondrockets.org</a>. A full or partial refund is not
+        guaranteed.
+      </p>
+      <ul class="bullets">
+        <li>
+          <strong>Form received prior to October 31:</strong> a $50 administration fee applies. The refund is pro-rated,
+          based on ice-time attendance in September.
+        </li>
+        <li>
+          <strong>November 1 or later:</strong> no refunds. Withdrawals for medical reasons are considered case by case.
+        </li>
+        <li>
+          <strong>Not included in a refund:</strong> association and insurance fees, payment processing fees, volunteer deposits, and
+          equipment bought from the club.
+        </li>
+        <li>
+          <strong>First-year skaters:</strong> you have up to 4-5 lessons to decide. If you stop, you get a partial refund
+          under the policy.
+        </li>
+        <li>
+          <strong>No refund</strong> if the skater or parent is involved in disciplinary matters, or does not follow Oval
+          or club health and safety policies.
+        </li>
+        <li>If KidSport, Jumpstart or a similar group paid part of your fees, only the part you paid can be refunded.</li>
+      </ul>
+      <p>
+        The President, Treasurer and Registrar use these points as a guideline. They decide each case on its merits and the
+        club's finances. Their decision is final.
+      </p>
+    <details class="disclosure">
+      <summary>Read the full Withdrawal Policy</summary>
       <LegacyContent path="/withdrawal-policy/" />
+    </details>
       <ul class="doc-list">
         <li>
           <a href={assetHref('/wp/wp-content/uploads/2025/11/2024-2025-Withdrawal-Form.pdf')}>RRSSC Withdrawal Form</a>{' '}
@@ -265,14 +348,14 @@ const covidDocs: Doc[] = [
         </li>
         <li>
           <LegacyLink path="/refund-request-may-2025/" />{' '}
-          <span>(May 2025 online form; not available on the new site)</span>
+          <span>(May 2025 online form; no longer available)</span>
         </li>
       </ul>
     </OutlineSection>
 
     <OutlineSection page="member-resources" id="bylaws">
       <p>
-        The club is governed by its Constitution and Governing By-Laws, last amended June 4, 2024.
+        Our Constitution and By-Laws set out how the club is run. They were last amended June 4, 2024.
       </p>
       <ul class="doc-list">
         <li>
@@ -281,8 +364,7 @@ const covidDocs: Doc[] = [
         </li>
       </ul>
       <p>
-        The board elected under the by-laws is listed under{' '}
-        <a href={outlineHref('about-us', 'board')}>Board of Directors</a>.
+        To see who runs the club, go to <a href={outlineHref('about-us', 'board')}>Board of Directors</a>.
       </p>
     </OutlineSection>
   </OutlineSection>

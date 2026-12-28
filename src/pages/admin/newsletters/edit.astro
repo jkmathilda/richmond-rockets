@@ -1,0 +1,45 @@
+---
+/** New newsletter, or edit one with ?id=... Behaviour: src/admin/newsletter-edit.ts. */
+import AdminLayout from '../../../layouts/AdminLayout.astro';
+---
+
+<AdminLayout title="Edit newsletter" section="newsletters">
+  <p class="adm-back"><a href="/admin/newsletters/">All newsletters</a></p>
+  <div class="adm-head">
+    <h1 class="adm-title" id="page-title">Newsletter</h1>
+    <div class="adm-status" id="status"></div>
+  </div>
+  <div class="adm-split">
+    <div class="adm-stack">
+      <section class="adm-card" aria-labelledby="h-details">
+        <h2 id="h-details">Details</h2>
+        <div id="details"></div>
+      </section>
+      <section class="adm-card" aria-labelledby="h-content">
+        <h2 id="h-content">Content</h2>
+        <p class="adm-sub">Build the newsletter from parts. The site sets the width, fonts and colours, so every newsletter looks the same.</p>
+        <p class="adm-none" id="no-blocks">Nothing here yet. Add the first part.</p>
+        <ol id="blocks" class="adm-blocks"></ol>
+        <div class="adm-adds" id="add-block" role="group" aria-label="Add a part"></div>
+      </section>
+    </div>
+    <section class="adm-preview" aria-labelledby="h-preview">
+      <div class="adm-preview-head">
+        <h2 id="h-preview">Preview</h2>
+        <button type="button" class="adm-act" id="open-preview">Show full width</button>
+      </div>
+      <div id="preview" class="adm-preview-frame" tabindex="0" role="group" aria-label="Newsletter preview"></div>
+    </section>
+  </div>
+  <dialog id="full-preview" class="adm-full-preview" aria-label="Newsletter preview at full width">
+    <div class="adm-full-preview-bar">
+      <span>As it will look on the site</span>
+      <button type="button" class="button" id="close-preview">Close</button>
+    </div>
+    <div id="full-preview-body"></div>
+  </dialog>
+</AdminLayout>
+
+<script>
+  import '../../../admin/newsletter-edit';
+</script>

@@ -1,0 +1,17 @@
+---
+/** List of volunteer opportunities. Behaviour: src/admin/opportunity-list.ts. */
+import AdminLayout from '../../../layouts/AdminLayout.astro';
+---
+
+<AdminLayout title="Volunteer opportunities" section="opportunities">
+  <div class="adm-head">
+    <h1 class="adm-title">Volunteer opportunities</h1>
+    <a class="button" href="/admin/opportunities/edit/">New opportunity</a>
+  </div>
+  <div id="filters" class="adm-filters" role="group" aria-label="Show"></div>
+  <div id="list" class="adm-card"></div>
+</AdminLayout>
+
+<script>
+  import '../../../admin/opportunity-list';
+</script>

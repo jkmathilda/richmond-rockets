@@ -1,0 +1,272 @@
+---
+/**
+ * The Skater Intake Form: joins the waitlist for the next Try Speed Skating trial.
+ * Used once per page, on /try-speed-skating/#how-to-register and /skater-intake-form/.
+ * What people send is listed in the admin under "New skaters" (/admin/intake/).
+ */
+import { isPreview } from '../club/store';
+import { skatingLevels } from '../club/types';
+import { assetHref } from '../utils/links';
+import '../styles/volunteer.css';
+---
+
+<div class="intake">
+  {
+    isPreview && (
+      <p class="notice">
+        <strong>Preview: this form does not reach the club yet.</strong> To join the waitlist now, email{' '}
+        <a href="mailto:info@richmondrockets.org">info@richmondrockets.org</a>. If you try the form, use made-up details.
+      </p>
+    )
+  }
+  <noscript>
+    <p class="notice">
+      This form needs JavaScript. Please email <a href="mailto:info@richmondrockets.org">info@richmondrockets.org</a> to
+      join the waitlist.
+    </p>
+  </noscript>
+
+  <form id="in-form" class="su-form" novalidate aria-labelledby="in-form-title" hidden>
+    <div>
+      <h3 id="in-form-title">Skater Intake Form</h3>
+      <p>Fill in one form for each skater, to be placed on our waitlist.</p>
+    </div>
+
+    <div class="su-pair">
+      <div class="su-field">
+        <label for="in-firstName">Skater's first name</label>
+        <input id="in-firstName" name="firstName" autocomplete="off" maxlength="80" required />
+        <p class="su-error" id="in-firstName-error" hidden></p>
+      </div>
+      <div class="su-field">
+        <label for="in-lastName">Skater's last name</label>
+        <input id="in-lastName" name="lastName" autocomplete="off" maxlength="80" required />
+        <p class="su-error" id="in-lastName-error" hidden></p>
+      </div>
+    </div>
+
+    <div class="su-pair">
+      <div class="su-field">
+        <label for="in-birthDate">Skater's date of birth</label>
+        <input id="in-birthDate" name="birthDate" type="date" min="1920-01-01" autocomplete="off" required />
+        <p class="su-error" id="in-birthDate-error" hidden></p>
+      </div>
+      <div class="su-field">
+        <label for="in-shoeSize">Shoe size <span class="su-optional">(optional)</span></label>
+        <input id="in-shoeSize" name="shoeSize" autocomplete="off" maxlength="40" aria-describedby="in-shoeSize-hint" />
+        <p class="su-hint" id="in-shoeSize-hint">For the rental skates. For example: youth 3, or women's 7.</p>
+      </div>
+    </div>
+
+    <fieldset class="su-field" aria-describedby="in-skating-hint">
+      <legend>How well does the skater skate now?</legend>
+      <p class="su-hint" id="in-skating-hint">New skaters need basic skating skills. Our coaches check these at the trial.</p>
+      <div class="su-options">
+        {
+          Object.entries(skatingLevels).map(([value, label]) => (
+            <label class="su-option">
+              <input type="radio" name="skating" value={value} required aria-describedby="in-skating-error" />
+              <span>{label}</span>
+            </label>
+          ))
+        }
+      </div>
+      <p class="su-error" id="in-skating-error" hidden></p>
+    </fieldset>
+
+    <div class="su-field">
+      <label for="in-contactName">Contact person</label>
+      <input id="in-contactName" name="contactName" autocomplete="name" maxlength="120" required aria-describedby="in-contactName-hint" />
+      <p class="su-hint" id="in-contactName-hint">For a skater under 19, give a parent or guardian.</p>
+      <p class="su-error" id="in-contactName-error" hidden></p>
+    </div>
+
+    <div class="su-pair">
+      <div class="su-field">
+        <label for="in-email">Email</label>
+        <input id="in-email" name="email" type="email" autocomplete="email" maxlength="200" required />
+        <p class="su-error" id="in-email-error" hidden></p>
+      </div>
+      <div class="su-field">
+        <label for="in-phone">Phone</label>
+        <input id="in-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" required />
+        <p class="su-error" id="in-phone-error" hidden></p>
+      </div>
+    </div>
+
+    <div class="su-field">
+      <label for="in-notes">Questions or notes <span class="su-optional">(optional)</span></label>
+      <textarea id="in-notes" name="notes" rows="3" maxlength="1000" aria-describedby="in-notes-hint"></textarea>
+      <p class="su-hint" id="in-notes-hint">Please leave out medical details.</p>
+    </div>
+
+    <div class="su-field">
+      <label class="su-consent">
+        <input id="in-consent" name="consent" type="checkbox" required aria-describedby="in-consent-error" />
+        <span>
+          I am the skater (19 or older) or the skater's parent or guardian. The club may use these details to manage the
+          waitlist and contact me about it.
+        </span>
+      </label>
+      <p class="su-hint">
+        <a href={assetHref('/docs/RRSSC - Privacy Policy.pdf')} target="_blank" rel="noopener">Privacy policy (PDF, opens in a new tab)</a>
+      </p>
+      <p class="su-error" id="in-consent-error" hidden></p>
+    </div>
+
+    <p id="in-form-error" class="su-form-error" role="alert"></p>
+    <button class="button button--primary" type="submit">Join the waitlist</button>
+  </form>
+
+  <section id="in-done" class="su-done" aria-labelledby="in-done-title" hidden>
+    <p class="su-done-status">Form complete</p>
+    <h3 id="in-done-title" tabindex="-1"></h3>
+    {
+      isPreview && (
+        <p>
+          <strong>This is a preview: the club has not received this form.</strong> When it goes live, this is what people
+          will see.
+        </p>
+      )
+    }
+    <p>
+      The Registrar will contact you with a link to register for a 2-day Try Speed Skating session. Trials are subject to
+      availability.
+    </p>
+    <div class="button-row">
+      <button id="in-again" class="button" type="button">Add another skater</button>
+    </div>
+  </section>
+</div>
+
+<script>
+  import { StoreError, submitIntake } from '../club/store';
+  import { vancouverNow } from '../club/shifts';
+  import type { IntakeInput } from '../club/types';
+
+  const byId = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+  const form = byId<HTMLFormElement>('in-form');
+  const field = (name: string) => form.querySelector<HTMLInputElement>(`[name="${name}"]`)!;
+  const today = () => vancouverNow().slice(0, 10);
+
+  function setError(name: string, message: string): void {
+    const error = document.getElementById(`in-${name}-error`);
+    if (!error) return;
+    error.textContent = message;
+    error.hidden = !message;
+    for (const input of form.querySelectorAll<HTMLInputElement>(`[name="${name}"]`)) {
+      if (message) input.setAttribute('aria-invalid', 'true');
+      else input.removeAttribute('aria-invalid');
+      if (input.type === 'radio' || input.type === 'checkbox') continue;
+      const hint = document.getElementById(`in-${name}-hint`)?.id;
+      const described = [message && error.id, hint].filter(Boolean).join(' ');
+      if (described) input.setAttribute('aria-describedby', described);
+      else input.removeAttribute('aria-describedby');
+    }
+  }
+
+  function check(input: IntakeInput, consent: boolean): Record<string, string> {
+    const digits = input.phone.replace(/\D/g, '').length;
+    return {
+      firstName: input.firstName ? '' : "Enter the skater's first name.",
+      lastName: input.lastName ? '' : "Enter the skater's last name.",
+      birthDate: !input.birthDate
+        ? 'Enter the full date of birth.'
+        : input.birthDate >= today() || input.birthDate < '1920-01-01'
+          ? 'Check the date of birth, especially the year.'
+          : '',
+      skating: input.skating ? '' : 'Choose the closest answer.',
+      contactName: input.contactName ? '' : 'Enter the name of the person we should contact.',
+      email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.email)
+        ? ''
+        : input.email
+          ? 'Check the email address. It should look like name@example.com.'
+          : 'Enter an email address.',
+      phone: digits >= 10 ? '' : digits ? 'Enter the full phone number with area code.' : 'Enter a phone number.',
+      consent: consent ? '' : 'Please agree, so that the club can contact you.',
+    };
+  }
+
+  let sending = false;
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (sending) return;
+    const data = new FormData(form);
+    const text = (name: string) => String(data.get(name) ?? '').trim();
+    const input: IntakeInput = {
+      firstName: text('firstName'),
+      lastName: text('lastName'),
+      birthDate: text('birthDate'),
+      shoeSize: text('shoeSize'),
+      skating: text('skating') as IntakeInput['skating'],
+      contactName: text('contactName'),
+      email: text('email'),
+      phone: text('phone'),
+      notes: text('notes'),
+    };
+    const formError = byId('in-form-error');
+    formError.textContent = '';
+    const errors = check(input, data.has('consent'));
+    for (const [name, message] of Object.entries(errors)) setError(name, message);
+    const wrong = Object.keys(errors).filter((name) => errors[name]);
+    if (wrong.length > 0) {
+      formError.textContent = wrong.length === 1 ? 'One answer needs your attention.' : `${wrong.length} answers need your attention.`;
+      field(wrong[0]).focus();
+      return;
+    }
+
+    sending = true;
+    try {
+      const { firstName } = await submitIntake(input);
+      byId('in-done-title').textContent = `Thank you. ${firstName} is on the waitlist.`;
+      form.hidden = true;
+      byId('in-done').hidden = false;
+      byId('in-done-title').focus({ preventScroll: true });
+      byId('in-done').scrollIntoView({ block: 'start' });
+    } catch (error) {
+      formError.textContent =
+        error instanceof StoreError
+          ? error.message
+          : 'The form could not be saved. Please try again, or email info@richmondrockets.org.';
+    } finally {
+      sending = false;
+    }
+  });
+
+  form.addEventListener('input', (event) => {
+    setError((event.target as HTMLInputElement).name, '');
+    byId('in-form-error').textContent = '';
+  });
+
+  // A brother or sister: the contact details stay filled in.
+  byId('in-again').addEventListener('click', () => {
+    for (const name of ['firstName', 'lastName', 'birthDate', 'shoeSize', 'notes']) field(name).value = '';
+    for (const input of form.querySelectorAll<HTMLInputElement>('[name="skating"], [name="consent"]')) input.checked = false;
+    byId('in-done').hidden = true;
+    form.hidden = false;
+    form.scrollIntoView({ block: 'start' });
+    field('firstName').focus({ preventScroll: true });
+  });
+
+  field('birthDate').max = today();
+  form.hidden = false;
+</script>
+
+<style>
+  .intake {
+    margin-bottom: var(--space-m);
+  }
+
+  .intake [hidden] {
+    display: none;
+  }
+
+  .intake h3 {
+    margin: 0 0 var(--space-2xs);
+    font-size: var(--step-2);
+  }
+
+  .intake .su-done h3 {
+    margin-top: var(--space-s);
+  }
+</style>

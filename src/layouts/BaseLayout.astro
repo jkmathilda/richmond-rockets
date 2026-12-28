@@ -20,7 +20,7 @@ interface Props {
   image?: string;
 }
 
-const { title, description = site.description, image = site.logo.src } = Astro.props;
+const { title, description = site.description, image = site.shareImage } = Astro.props;
 const fullTitle = title ? `${title} - ${site.name}` : site.name;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 const imageUrl = Astro.site ? new URL(image, Astro.site).href : image;
@@ -31,6 +31,8 @@ const imageUrl = Astro.site ? new URL(image, Astro.site).href : image;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {/* Preview build: keep search engines out until this replaces the live site. Remove this line and public/robots.txt at launch. */}
+    <meta name="robots" content="noindex, nofollow" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     {canonical && <link rel="canonical" href={canonical} />}

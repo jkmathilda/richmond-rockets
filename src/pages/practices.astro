@@ -1,0 +1,57 @@
+---
+/**
+ * /practices/ : the Practice Schedule page. Times come from src/data/schedule.ts.
+ * Replaces the imported page of the same address (skipped in [...path].astro); the
+ * paragraph about parents staying at the facility is that page's own text.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import PracticeSchedule from '../components/PracticeSchedule.astro';
+import { outlineHref } from '../data/outline';
+---
+
+<BaseLayout
+  title="Practice Schedule"
+  description="Practice days and times of the Richmond Rockets at the Richmond Olympic Oval, by group, with the dates without practice."
+>
+  <PageHeader title="Practice Schedule" />
+  <div class="container content-main">
+    <div class="entry-content">
+      <p>
+        When and where each group practises at the Richmond Olympic Oval. On-ice is skating practice. Dryland is
+        training off the ice.
+      </p>
+    </div>
+    <PracticeSchedule />
+    <div class="entry-content">
+      <h3>At the Oval</h3>
+      <ul>
+        <li>
+          <strong>Skaters under 16:</strong> a parent, guardian or designated adult must be present at the Oval while
+          their child is taking part. This is a City of Richmond rule.
+        </li>
+        <li>
+          <strong>Health rules:</strong> if the Provincial Health Officer orders health regulations, our current safety
+          policies and procedures apply. Please read our{' '}
+          <a href="/safety-plan/">Communicable Disease Response Plan</a>.
+        </li>
+      </ul>
+      <details>
+        <summary>The rule in full</summary>
+        <p>
+          The City of Richmond has mandated that all Richmond public facilities and sanctioned sports organizations
+          utilizing these facilities enforce a rule that a parent / guardian / designated adult of participants / athletes /
+          minors &lt;16 years old must be present while their child is participating within the designated areas of the
+          facility. In the event of any current health-related regulations ordered by the Provincial Health Officer, current
+          safety policies and procedures will be in effect. Please familiarize yourself with our{' '}
+          <a href="/safety-plan/">Communicable Disease Response Plan</a>.
+        </p>
+      </details>
+      <p>
+        See also: <a href={outlineHref('programs', 'club-training')}>training groups</a>,{' '}
+        <a href={outlineHref('programs', 'fees-schedule')}>fees</a> and{' '}
+        <a href={outlineHref('contact-us', 'location-map')}>how to find the Oval</a>.
+      </p>
+    </div>
+  </div>
+</BaseLayout>

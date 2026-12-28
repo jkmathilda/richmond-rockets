@@ -1,0 +1,435 @@
+---
+/**
+ * /volunteering/sign-up/?o=<slug>&shift=<shift id> : one opportunity, its sign-up form and
+ * the confirmation. A single static page, because opportunities made in the admin are not
+ * known when the site is built. The markup is here; the script fills it in.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import VolunteerPreviewBanner from '../../components/VolunteerPreviewBanner.astro';
+import { isPreview } from '../../club/store';
+import { assetHref } from '../../utils/links';
+import '../../styles/volunteer.css';
+
+const membershipOptions = [
+  ['yes', 'Yes'],
+  ['no', 'No'],
+  ['unsure', 'Not sure'],
+];
+---
+
+<BaseLayout title="Volunteer Sign-Up" description="Sign up for a volunteer shift with the Richmond Rockets Speed Skating Club.">
+  <PageHeader title="Volunteer Sign-Up">
+    <a slot="meta" class="vo-back" href="/volunteering/opportunities/">&larr; All volunteer opportunities</a>
+    <p id="su-summary" class="vo-intro"></p>
+  </PageHeader>
+
+  <div class="container vo-page">
+    <VolunteerPreviewBanner />
+    <noscript>
+      <p class="notice">
+        Sign-up needs JavaScript. Please <a href="/contact-us/">contact the club</a> to volunteer.
+      </p>
+    </noscript>
+
+    {/* Not found, or nothing left to sign up for. */}
+    <div id="su-message" class="vo-empty" hidden>
+      <h2 id="su-message-title"></h2>
+      <p id="su-message-text"></p>
+      <a class="button" href="/volunteering/opportunities/">See all opportunities</a>
+    </div>
+
+    <div id="su-main" class="su-main" hidden>
+      <section class="su-about" aria-labelledby="su-about-title">
+        <h2 id="su-about-title">About this role</h2>
+        <div id="su-description"></div>
+        <dl id="su-facts" class="su-facts"></dl>
+      </section>
+
+      <form id="su-form" class="su-form" novalidate aria-labelledby="su-form-title">
+        <h2 id="su-form-title">Sign up</h2>
+
+        <fieldset class="su-field" data-field="shiftId">
+          <legend>Choose a shift</legend>
+          <div id="su-shifts" class="su-options"></div>
+          <p class="su-error" id="su-shiftId-error" hidden></p>
+        </fieldset>
+
+        <div class="su-pair">
+          <div class="su-field" data-field="firstName">
+            <label for="su-firstName">First name</label>
+            <input id="su-firstName" name="firstName" autocomplete="given-name" maxlength="80" required />
+            <p class="su-error" id="su-firstName-error" hidden></p>
+          </div>
+          <div class="su-field" data-field="lastName">
+            <label for="su-lastName">Last name</label>
+            <input id="su-lastName" name="lastName" autocomplete="family-name" maxlength="80" required />
+            <p class="su-error" id="su-lastName-error" hidden></p>
+          </div>
+        </div>
+        <div class="su-pair">
+          <div class="su-field" data-field="email">
+            <label for="su-email">Email</label>
+            <input id="su-email" name="email" type="email" autocomplete="email" maxlength="200" required />
+            <p class="su-error" id="su-email-error" hidden></p>
+          </div>
+          <div class="su-field" data-field="phone">
+            <label for="su-phone">Phone</label>
+            <input id="su-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" required />
+            <p class="su-error" id="su-phone-error" hidden></p>
+          </div>
+        </div>
+
+        <div class="su-field" data-field="skaterName">
+          <label for="su-skaterName">Skater or family name <span class="su-optional">(optional)</span></label>
+          <input id="su-skaterName" name="skaterName" maxlength="120" aria-describedby="su-skaterName-hint" />
+          <p class="su-hint" id="su-skaterName-hint">So your volunteer hours go to the right family.</p>
+        </div>
+
+        <fieldset class="su-field" data-field="membership" aria-describedby="su-membership-hint">
+          <legend>Do you have a Speed Skating BC (SSBC) volunteer membership?</legend>
+          <p class="su-hint" id="su-membership-hint">Every volunteer needs one to be insured, on or off the ice.</p>
+          <div class="su-options su-options--inline">
+            {
+              membershipOptions.map(([value, label]) => (
+                <label class="su-option">
+                  <input type="radio" name="membership" value={value} required aria-describedby="su-membership-error" />
+                  <span>{label}</span>
+                </label>
+              ))
+            }
+          </div>
+          <p class="su-error" id="su-membership-error" hidden></p>
+        </fieldset>
+
+        <div class="su-field" data-field="notes">
+          <label for="su-notes">Notes <span class="su-optional">(optional)</span></label>
+          <textarea id="su-notes" name="notes" rows="3" maxlength="1000"></textarea>
+        </div>
+
+        <div class="su-field" data-field="consent">
+          <label class="su-consent">
+            <input id="su-consent" name="consent" type="checkbox" required aria-describedby="su-consent-error" />
+            <span>
+              I agree that the club may use these details to organize this shift, contact me about it and record my
+              volunteer hours.
+            </span>
+          </label>
+          <p class="su-hint">
+            <a href={assetHref('/docs/RRSSC - Privacy Policy.pdf')} target="_blank" rel="noopener">Privacy policy (PDF, opens in a new tab)</a>
+          </p>
+          <p class="su-error" id="su-consent-error" hidden></p>
+        </div>
+
+        <p id="su-form-error" class="su-form-error" role="alert"></p>
+        <button id="su-submit" class="button button--primary" type="submit">Sign up</button>
+      </form>
+    </div>
+
+    <section id="su-done" class="su-done" aria-labelledby="su-done-title" hidden>
+      <p id="su-done-status" class="su-done-status"></p>
+      <h2 id="su-done-title" tabindex="-1"></h2>
+      <p id="su-done-text"></p>
+      <dl id="su-done-facts" class="su-facts"></dl>
+      <div class="button-row">
+        <a id="su-calendar" class="button button--primary" download="volunteer-shift.ics">Add to calendar</a>
+        <button id="su-again" class="button" type="button">Choose another shift</button>
+        <a class="button" href="/volunteering/opportunities/">See all opportunities</a>
+      </div>
+      {
+        isPreview && (
+          <div class="su-email">
+            <h3>Confirmation email: example only, not sent</h3>
+            <p class="su-hint">When sign-up goes live, the volunteer will receive this email.</p>
+            <dl class="su-email-head">
+              <dt>To</dt>
+              <dd id="su-email-to" />
+              <dt>Subject</dt>
+              <dd id="su-email-subject" />
+            </dl>
+            <div id="su-email-text" class="su-email-text" />
+          </div>
+        )
+      }
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  import { getOpportunity, isPreview, shiftCounts, signUp, StoreError } from '../../club/store';
+  import { formatHours, formatNeed, formatWhen, upcomingShifts } from '../../club/shifts';
+  import { canAddToCalendar, shiftCalendar } from '../../club/calendar';
+  import { confirmationEmail } from '../../club/confirmation-email';
+  import type { Opportunity, Shift, ShiftCount, Signup, SignupInput } from '../../club/types';
+  import { el } from '../../club/dom';
+
+  const byId = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+  const form = byId<HTMLFormElement>('su-form');
+  const submit = byId<HTMLButtonElement>('su-submit');
+  const query = new URLSearchParams(location.search);
+
+  let opportunity: Opportunity;
+  let counts: Record<string, ShiftCount> = {};
+  let calendarUrl = '';
+
+  function show(id: 'su-message' | 'su-main' | 'su-done'): void {
+    for (const part of ['su-message', 'su-main', 'su-done']) byId(part).hidden = part !== id;
+  }
+
+  function showMessage(title: string, text: string): void {
+    byId('su-message-title').textContent = title;
+    byId('su-message-text').textContent = text;
+    show('su-message');
+  }
+
+  function facts(list: HTMLElement, rows: [string, string | string[]][]): void {
+    list.replaceChildren(
+      ...rows
+        .filter(([, value]) => value.length > 0)
+        .flatMap(([label, value]) => [
+          el('dt', {}, label),
+          el('dd', {}, ...(Array.isArray(value) ? [el('ul', {}, ...value.map((v) => el('li', {}, v)))] : [value])),
+        ]),
+    );
+  }
+
+  /* ---------- Shift picker ---------- */
+
+  const chosenShift = () => form.querySelector<HTMLInputElement>('[name="shiftId"]:checked')?.value ?? '';
+
+  function updateSubmit(): void {
+    const count = counts[chosenShift()];
+    submit.textContent = count && count.open === 0 ? 'Join the waitlist' : 'Sign up';
+  }
+
+  function drawShifts(shifts: Shift[], selected: string): void {
+    byId('su-shifts').replaceChildren(
+      ...shifts.map((s) => {
+        const input = el('input', {
+          type: 'radio',
+          name: 'shiftId',
+          value: s.id,
+          required: '',
+          'aria-describedby': 'su-shiftId-error',
+        });
+        input.checked = s.id === selected || shifts.length === 1;
+        const count = counts[s.id];
+        return el(
+          'label',
+          { class: 'su-option su-option--shift' },
+          input,
+          el(
+            'span',
+            { class: 'su-shift' },
+            el('strong', {}, s.date ? formatWhen(s) : s.label),
+            el('span', {}, [s.date ? s.label : '', formatHours(s.creditHours)].filter(Boolean).join(', ')),
+            el('span', { class: count.open > 0 ? 'su-spots' : 'su-spots su-spots--full' }, formatNeed(count)),
+          ),
+        );
+      }),
+    );
+    updateSubmit();
+  }
+
+  /* ---------- Errors ---------- */
+
+  function setError(field: string, message: string): void {
+    const error = byId(`su-${field}-error`);
+    error.textContent = message;
+    error.hidden = !message;
+    for (const input of form.querySelectorAll<HTMLInputElement>(`[name="${field}"]`)) {
+      if (message) input.setAttribute('aria-invalid', 'true');
+      else input.removeAttribute('aria-invalid');
+      if (input.type !== 'radio' && input.type !== 'checkbox') {
+        if (message) input.setAttribute('aria-describedby', error.id);
+        else input.removeAttribute('aria-describedby');
+      }
+    }
+  }
+
+  function check(input: SignupInput, consent: boolean): Record<string, string> {
+    return {
+      shiftId: input.shiftId ? '' : 'Choose a shift.',
+      firstName: input.firstName ? '' : 'Enter your first name.',
+      lastName: input.lastName ? '' : 'Enter your last name.',
+      email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.email)
+        ? ''
+        : input.email
+          ? 'Check the email address. It should look like name@example.com.'
+          : 'Enter your email address.',
+      phone:
+        input.phone.replace(/\D/g, '').length >= 10
+          ? ''
+          : input.phone
+            ? 'Enter the full phone number with area code.'
+            : 'Enter your phone number.',
+      membership: input.membership ? '' : 'Choose an answer. "Not sure" is fine.',
+      consent: consent ? '' : 'Please agree, so that the club can organize your shift.',
+    };
+  }
+
+  function focusField(field: string): void {
+    form.querySelector<HTMLInputElement>(`[name="${field}"]`)?.focus();
+  }
+
+  /* ---------- Confirmation ---------- */
+
+  function showConfirmation(signup: Signup, shift: Shift): void {
+    const waitlisted = signup.status === 'waitlist';
+    byId('su-done').classList.toggle('su-done--waitlist', waitlisted);
+    byId('su-done-status').textContent = waitlisted ? 'Waitlisted' : 'Confirmed';
+    byId('su-done-title').textContent = waitlisted
+      ? `You are on the waitlist, ${signup.firstName}`
+      : `Thank you, ${signup.firstName}. You have a spot.`;
+    byId('su-done-text').textContent =
+      (waitlisted ? 'This shift is full. Please do not come unless the club tells you that a spot has opened.' : '') +
+      (isPreview ? ' This is a preview: the club has not received this sign-up and no email was sent.' : '');
+    facts(byId('su-done-facts'), [
+      ['What', `${opportunity.title}, ${shift.label}`],
+      ['When', formatWhen(shift, true)],
+      ['Where', opportunity.location],
+      ['Credit', formatHours(shift.creditHours) + (signup.skaterName ? ` for ${signup.skaterName}` : '')],
+      ['Name', `${signup.firstName} ${signup.lastName}`],
+      ['Contact', `${signup.email}, ${signup.phone}`],
+    ]);
+
+    // Someone on the waitlist does not have a shift to put in the calendar yet.
+    const calendar = byId<HTMLAnchorElement>('su-calendar');
+    calendar.hidden = waitlisted || !canAddToCalendar(shift);
+    URL.revokeObjectURL(calendarUrl);
+    calendarUrl = '';
+    if (!calendar.hidden) {
+      calendarUrl = URL.createObjectURL(
+        new Blob([shiftCalendar(opportunity, shift, signup.id)], { type: 'text/calendar;charset=utf-8' }),
+      );
+      calendar.href = calendarUrl;
+    }
+
+    if (isPreview) {
+      const email = confirmationEmail(signup, opportunity, shift);
+      byId('su-email-to').textContent = email.to;
+      byId('su-email-subject').textContent = email.subject;
+      byId('su-email-text').textContent = email.text;
+    }
+
+    byId('su-again').hidden = upcomingShifts(opportunity).length < 2;
+    show('su-done');
+    byId('su-done-title').focus({ preventScroll: true });
+    byId('su-done').scrollIntoView({ block: 'start' });
+  }
+
+  /* ---------- Submit ---------- */
+
+  let sending = false;
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (sending) return;
+    const data = new FormData(form);
+    const text = (name: string) => String(data.get(name) ?? '').trim();
+    const input: SignupInput = {
+      opportunityId: opportunity.id,
+      shiftId: text('shiftId'),
+      firstName: text('firstName'),
+      lastName: text('lastName'),
+      email: text('email'),
+      phone: text('phone'),
+      skaterName: text('skaterName'),
+      membership: text('membership') as SignupInput['membership'],
+      notes: text('notes'),
+    };
+
+    const formError = byId('su-form-error');
+    formError.textContent = '';
+    const errors = check(input, data.has('consent'));
+    for (const [field, message] of Object.entries(errors)) setError(field, message);
+    const wrong = Object.keys(errors).filter((field) => errors[field]);
+    if (wrong.length > 0) {
+      formError.textContent = wrong.length === 1 ? 'One answer needs your attention.' : `${wrong.length} answers need your attention.`;
+      focusField(wrong[0]);
+      return;
+    }
+
+    sending = true;
+    try {
+      const signup = await signUp(input);
+      showConfirmation(signup, opportunity.shifts.find((s) => s.id === input.shiftId)!);
+    } catch (error) {
+      const code = error instanceof StoreError ? error.code : '';
+      if (code === 'duplicate' || code === 'invalid') {
+        setError('email', (error as StoreError).message);
+        focusField('email');
+      } else if (code === 'closed' || code === 'not-found') {
+        // The form stays, so nothing typed is lost.
+        formError.replaceChildren(
+          (error as StoreError).message,
+          ' ',
+          el('a', { href: '/volunteering/opportunities/' }, 'See other opportunities'),
+        );
+      } else {
+        formError.textContent = 'Your sign-up could not be saved. Please try again, or contact the club.';
+      }
+    } finally {
+      sending = false;
+    }
+  });
+
+  form.addEventListener('input', (event) => {
+    const { name } = event.target as HTMLInputElement;
+    if (document.getElementById(`su-${name}-error`)) setError(name, '');
+    if (name === 'shiftId') {
+      updateSubmit();
+      // "Already signed up" is about one shift, so it no longer applies.
+      setError('email', '');
+    }
+    byId('su-form-error').textContent = '';
+  });
+
+  // Another shift with the same contact details, without typing them again.
+  byId('su-again').addEventListener('click', async () => {
+    counts = await shiftCounts();
+    drawShifts(upcomingShifts(opportunity), '');
+    show('su-main');
+    form.scrollIntoView({ block: 'start' });
+    focusField('shiftId');
+  });
+
+  /* ---------- Start ---------- */
+
+  async function start(): Promise<void> {
+    const found = await getOpportunity(query.get('o') ?? '');
+    if (!found) {
+      showMessage('We could not find that opportunity', 'The link may be old, or the opportunity may have been removed.');
+      return;
+    }
+    opportunity = found;
+    document.title = document.title.replace('Volunteer Sign-Up', () => `${found.title}: Volunteer Sign-Up`);
+    document.querySelector('.page-title')!.textContent = found.title;
+    byId('su-summary').textContent = found.summary;
+
+    const shifts = upcomingShifts(found);
+    if (found.status !== 'published') {
+      showMessage('Sign-up is closed', 'This opportunity is no longer taking volunteers. Other shifts may still need help.');
+      return;
+    }
+    if (shifts.length === 0) {
+      showMessage('This opportunity has finished', 'All of its dates have passed. Other shifts may still need help.');
+      return;
+    }
+
+    counts = await shiftCounts();
+    byId('su-description').replaceChildren(
+      ...found.description
+        .split(/\n\s*\n/)
+        .filter((p) => p.trim())
+        .map((p) => el('p', {}, p.trim())),
+    );
+    facts(byId('su-facts'), [
+      ['Where', found.location],
+      ['Requirements', found.requirements.length > 0 ? found.requirements : 'None listed'],
+    ]);
+    drawShifts(shifts, query.get('shift') ?? '');
+    show('su-main');
+  }
+
+  start().catch(() => showMessage('Something went wrong', 'Please reload the page, or contact the club.'));
+</script>

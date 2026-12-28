@@ -42,12 +42,58 @@ import SiteMenu from './SiteMenu.astro';
 
 <SiteMenu />
 
+<script>
+  // Smaller header once the page is scrolled (not on very short screens, where it scrolls away).
+  const header = document.querySelector<HTMLElement>('.site-header')!;
+  const short = window.matchMedia('(max-height: 480px)');
+  const update = () => header.classList.toggle('is-small', window.scrollY > 20 && !short.matches);
+  window.addEventListener('scroll', update, { passive: true });
+  short.addEventListener('change', update);
+  update();
+</script>
+
+<style is:global>
+  /* The header stays at the top of the screen: tall at the top of the page, smaller once
+     the page is scrolled. --header-height is the smaller height: links to a heading, and
+     anything else that sticks to the top, stop below it. */
+  :root {
+    --header-height: calc(max(46px, min(8.4vw, 48px)) + 16px);
+    --header-height-tall: calc(max(46px, min(10vw, 60px)) + 24px);
+  }
+
+  @media (min-width: 769px) {
+    :root {
+      --header-height: 84px;
+      --header-height-tall: 112px;
+    }
+  }
+
+  /* A phone held sideways is too short for it: there the header scrolls away. */
+  @media (max-height: 480px) {
+    :root {
+      --header-height: 0px;
+      --header-height-tall: 84px;
+    }
+  }
+
+  html {
+    scroll-padding-top: var(--header-height);
+  }
+</style>
+
 <style>
   .site-header {
-    position: relative;
+    position: sticky;
+    top: 0;
     z-index: 5;
     background-color: #fff;
     box-shadow: 0 1px 0 var(--color-border);
+    transition: margin-bottom var(--duration) ease;
+  }
+
+  /* The margin makes up for the lost height, so the page does not jump. */
+  .site-header.is-small {
+    margin-bottom: calc(var(--header-height-tall) - var(--header-height));
   }
 
   /* The lane stripe along the bottom edge of the header. */
@@ -66,7 +112,11 @@ import SiteMenu from './SiteMenu.astro';
     align-items: center;
     justify-content: space-between;
     gap: 16px;
+    height: var(--header-height-tall);
     padding-block: 10px 14px;
+    transition:
+      height var(--duration) ease,
+      padding var(--duration) ease;
   }
 
   .site-logo {
@@ -78,7 +128,18 @@ import SiteMenu from './SiteMenu.astro';
   .site-logo img {
     display: block;
     width: auto;
-    height: 60px;
+    /* The sideways logo is wide: keep it small enough for phones. */
+    height: clamp(34px, 10vw, 60px);
+    transition: height var(--duration) ease;
+  }
+
+  .is-small .header-inner {
+    height: var(--header-height);
+    padding-block: 6px 10px;
+  }
+
+  .is-small .site-logo img {
+    height: clamp(30px, 8.4vw, 48px);
   }
 
   .header-actions {
@@ -158,6 +219,36 @@ import SiteMenu from './SiteMenu.astro';
 
     .site-logo img {
       height: 80px;
+    }
+
+    .is-small .header-inner {
+      padding-block: 10px 14px;
+    }
+
+    .is-small .site-logo img {
+      height: 60px;
+    }
+  }
+
+  @media (max-height: 480px) {
+    .site-header {
+      position: relative;
+    }
+
+    .header-inner {
+      padding-block: 10px 14px;
+    }
+
+    .site-logo img {
+      height: clamp(34px, 10vw, 60px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-header,
+    .header-inner,
+    .site-logo img {
+      transition: none;
     }
   }
 

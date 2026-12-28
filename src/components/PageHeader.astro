@@ -5,7 +5,7 @@
  * date), the <h1>, and an optional intro under it (default slot).
  *
  *   <PageHeader title="News" />
- *   <PageHeader html={post.title} narrow><PostMeta slot="meta" post={post} /></PageHeader>
+ *   <PageHeader html={post.title}><PostMeta slot="meta" post={post} /></PageHeader>
  *
  * Styles: .page-header and .page-title in src/styles/global.css.
  */
@@ -14,15 +14,13 @@ interface Props {
   title?: string;
   /** Title as HTML (imported titles may contain entities or markup). */
   html?: string;
-  /** Use the narrow reading column (posts and pages) instead of the full container. */
-  narrow?: boolean;
 }
 
-const { title, html, narrow = false } = Astro.props;
+const { title, html } = Astro.props;
 ---
 
 <header class="page-header">
-  <div class:list={['container', { 'container--narrow': narrow }]}>
+  <div class="container">
     <span class="stripe-mark" aria-hidden="true"></span>
     {Astro.slots.has('meta') && <div class="page-header-meta"><slot name="meta" /></div>}
     {html ? <h1 class="page-title" set:html={html} /> : <h1 class="page-title">{title}</h1>}

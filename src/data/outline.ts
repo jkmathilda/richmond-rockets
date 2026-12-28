@@ -46,7 +46,7 @@ export const outline: OutlineSection[] = [
   section({
     slug: 'try-speed-skating',
     title: 'Try Speed Skating',
-    blurb: 'New to the sport? Everything you need for your first time on the ice.',
+    blurb: 'New to the sport? How to try speed skating, what to wear and how to sign up.',
     items: [
       { title: 'Who Can Join & What to Expect', id: 'who-can-join' },
       { title: 'Session Times & Fees', id: 'session-times-fees' },
@@ -58,18 +58,19 @@ export const outline: OutlineSection[] = [
   section({
     slug: 'programs',
     title: 'Programs',
-    blurb: 'Our programs and training groups, fees, the practice schedule and registration.',
+    blurb: 'The practice schedule, our programs and training groups, fees and registration.',
     items: [
+      { title: 'Practice Schedule', id: 'practice-schedule' },
       { title: 'Intro to Speed Skating', id: 'intro-to-speed-skating' },
       { title: 'Club Training & Training Groups', id: 'club-training' },
-      { title: 'Fees & Practice Schedule', id: 'fees-schedule' },
+      { title: 'Fees', id: 'fees-schedule' },
       { title: 'Registration & Renewal', id: 'registration' },
     ],
   }),
   section({
     slug: 'competitions',
     title: 'Competitions',
-    blurb: 'Meets and the competition calendar, the meets we host, and our results.',
+    blurb: 'Upcoming competitions (called meets), the meets we host, and our results.',
     items: [
       { title: 'Upcoming Meets & Competition Calendar', id: 'upcoming-meets' },
       { title: 'Rockets-Hosted Meets', id: 'hosted-meets' },
@@ -202,6 +203,7 @@ export interface MenuLink {
  * in the outline, so they are listed here rather than under a section.
  */
 export const menuExtraLinks: MenuLink[] = [
+  { label: 'Practice Schedule', href: '/practices/' },
   { label: 'News', href: '/news/' },
   { label: 'Store', href: '/store/' },
 ];
@@ -209,6 +211,7 @@ export const menuExtraLinks: MenuLink[] = [
 /** Footer links, in order. Section anchors are checked against the outline at build time. */
 export const footerLinks: MenuLink[] = [
   { label: 'Contact Us', href: outlineHref('contact-us') },
+  { label: 'Practice Schedule', href: '/practices/' },
   { label: 'Registration', href: outlineHref('programs', 'registration') },
   { label: 'FAQ', href: outlineHref('try-speed-skating', 'faq') },
   { label: 'Privacy Policy', href: encodeURI('/docs/RRSSC - Privacy Policy.pdf') },

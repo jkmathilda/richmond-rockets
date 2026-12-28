@@ -61,15 +61,21 @@ const newsletters = [
   description="About the Richmond Rockets Speed Skating Club: our club, our home ice at the Richmond Olympic Oval, our coaches and board, club news and our sponsors."
 >
   <p slot="intro">
-    The Richmond Rockets Speed Skating Club is a short track speed skating club in Richmond, BC, founded in 2006,
-    practising at the Richmond Olympic Oval.
+    We are a volunteer-based short track speed skating club in Richmond, BC. Short track is racing on a hockey-size
+    rink. Meet our coaches and board, see where we skate, and read our news.
   </p>
 
   <!-- ============ Our Club ============ -->
   <OutlineSection page="about-us" id="our-club">
-    <div class="prose">
-      <Fragment set:html={about.html} />
-    </div>
+    <p>
+      Our club was founded in 2006. We provide training, coaching and social facilities for skaters and their families in
+      the greater Richmond area. We want skaters of all ages and abilities to develop, compete and enjoy the sport.
+    </p>
+    <p>
+      The Richmond Rockets Speed Skating Club is a registered club under{' '}
+      <a href="http://www.speed-skating.bc.ca/content/home.asp">Speed Skating BC (SSBC)</a>. SSBC is linked with{' '}
+      <a href="http://www.speedskating.ca/home">Speed Skating Canada (SSC)</a>.
+    </p>
     <ul class="about-logos">
       {
         about.logos.map((logo) => (
@@ -82,8 +88,7 @@ const newsletters = [
       }
     </ul>
     <p>
-      As a volunteer-based club, the Rockets rely on coaches, board members and parents; see{' '}
-      <a href={outlineHref('volunteering')}>Volunteering</a> to get involved.
+      We rely on coaches, board members and parents. To help, see <a href={outlineHref('volunteering')}>Volunteering</a>.
     </p>
     <RelatedList
       heading="Messages from our Presidents"
@@ -100,18 +105,23 @@ const newsletters = [
   <OutlineSection page="about-us" id="home-ice">
     <OutlineSection page="about-us" id="training-venue">
       <p>
-        We run our practice sessions on the two Olympic-size hockey rinks at the{' '}
-        <a href="https://richmondoval.ca/">Richmond Olympic Oval</a>, 6111 River Road, Richmond, BC. As our club
-        president wrote in September 2021, the Richmond Oval is the official Regional Training Centre for the sport, and
-        “we are very fortunate to have this as our home”.
+        We practise on the two Olympic-size hockey rinks at the{' '}
+        <a href="https://richmondoval.ca/">Richmond Olympic Oval</a>, 6111 River Road, Richmond, BC.
       </p>
       <p>
-        The Oval also hosts the meets we organise, such as the{' '}
-        <a href={outlineHref('competitions', 'hosted-meets')}>Richmond Rockets Oval Challenge</a>, and runs its own
-        high-performance short track program (some Rockets skaters and alumni train in it) and summer camps.
+        In September 2021 our club president wrote that the Oval is the official Regional Training Centre for the sport,
+        and “we are very fortunate to have this as our home”.
+      </p>
+      <p>
+        We also hold meets (race events) there, such as the{' '}
+        <a href={outlineHref('competitions', 'hosted-meets')}>Richmond Rockets Oval Challenge</a>.
+      </p>
+      <p>
+        The Oval runs its own high-performance short track program and summer camps. Some Rockets skaters and alumni train
+        in that program.
       </p>
       <ul class="bullets">
-        <li>Practice times: <a href={outlineHref('programs', 'fees-schedule')}>Fees &amp; Practice Schedule</a></li>
+        <li>Practice times: <a href={outlineHref('programs', 'practice-schedule')}>Practice Schedule</a></li>
         <li>Directions and map: <a href={outlineHref('contact-us', 'location-map')}>Richmond Olympic Oval Location &amp; Map</a></li>
       </ul>
       <RelatedList layout="list" paths={['/2021/09/presidents-message/', '/2021/05/ovalhp-camps/', '/2019/08/new-ice-times/']} />
@@ -119,8 +129,8 @@ const newsletters = [
 
     <OutlineSection page="about-us" id="oval-photos">
       <p>
-        Rockets racing at the Richmond Olympic Oval during the BC Short Track Championships (March 2026) and the Richmond
-        Rockets Oval Challenge (February 2026). Select a photo to enlarge it.
+        Rockets racing at the BC Short Track Championships (March 2026) and the Richmond Rockets Oval Challenge (February
+        2026). Select a photo to enlarge it.
       </p>
       <EntryContent html={ovalGallery} />
       <RelatedList
@@ -140,14 +150,14 @@ const newsletters = [
   <!-- ============ Coaches ============ -->
   <OutlineSection page="about-us" id="coaches">
     <p>
-      “At the Richmond Rockets, we have dedicated coaches who spend hours planning and creating individual training
-      programs for each skater in our skating groups. […] All our coaches have competitive speed skating backgrounds.”
-      (Club president, <LegacyLink path="/2022/08/welcome-back/">Welcome Back, August 2022</LegacyLink>)
+      “We have dedicated coaches who spend hours planning and creating individual training programs for each skater in
+      our skating groups. […] All our coaches have competitive speed skating backgrounds.” (Club president,{' '}
+      <LegacyLink path="/2022/08/welcome-back/">August 2022</LegacyLink>)
     </p>
 
     <OutlineSection page="about-us" id="coach-photos">
       <ComingSoon what="photos and names of our current coaching staff" />
-      <p>Coaches named in recent club news (this is not a confirmed current list):</p>
+      <p>These coaches were named in recent club news. This is not a confirmed current list.</p>
       <ul class="bullets">
         <li>
           <strong>Christopher (Chris) Poljer-So</strong>: head coach, in{' '}
@@ -173,13 +183,15 @@ const newsletters = [
       <h4>From club news</h4>
       <p>
         <strong>Christopher Poljer-So</strong> is a former Richmond Rockets skater and a former high-performance short
-        track speed skater who trained in Calgary. The club hired him in{' '}
-        <LegacyLink path="/2019/08/new-ice-times/">August 2019</LegacyLink> to coach Group 1; he was then also an assistant
-        coach in the Oval's high-performance program. By March 2025 he was the club's head coach.
+        track speed skater who trained in Calgary.
+      </p>
+      <p>
+        The club hired Christopher in <LegacyLink path="/2019/08/new-ice-times/">August 2019</LegacyLink> to coach Group 1, one of our two training groups. Christopher was then also an assistant coach in the Oval's high-performance
+        program, and was the club's head coach by March 2025.
       </p>
       <h4>Coaches wanted</h4>
       <p>
-        In <LegacyLink path="/2026/01/coaches-wanted/">January 2026</LegacyLink> the club posted that it is looking for
+        In <LegacyLink path="/2026/01/coaches-wanted/">January 2026</LegacyLink> we posted that we are looking for
         coaches. If you are interested, <a href={outlineHref('contact-us', 'general-inquiries')}>contact us</a>.
       </p>
       <RelatedList
@@ -201,7 +213,7 @@ const newsletters = [
   <OutlineSection page="about-us" id="board">
     <LegacyContent path="/board-members/" />
     <p>
-      The board is elected at the club's Annual General Meeting (AGM). The club's constitution and by-laws are under{' '}
+      The board is elected at the club's Annual General Meeting (AGM). For the club's rules, see{' '}
       <a href={outlineHref('member-resources', 'bylaws')}>Bylaws &amp; Constitution</a>.
     </p>
     <RelatedList
@@ -209,7 +221,7 @@ const newsletters = [
       layout="list"
       paths={['/2026/06/end-of-year-wrap-up/', '/2025/06/2025-ssbc-awards-and-agm/', '/2020/07/2020-agm/', '/2019/04/rockets-news-spring-2019/']}
       links={[
-        { href: legacyHref('/rrssc-agm-registration/'), title: 'AGM 2025 Registration (2025; the form is not available on the new site)' },
+        { href: legacyHref('/rrssc-agm-registration/'), title: 'AGM 2025 Registration (2025; form no longer available)' },
       ]}
     />
   </OutlineSection>
@@ -217,8 +229,8 @@ const newsletters = [
   <!-- ============ Club Updates & Events ============ -->
   <OutlineSection page="about-us" id="club-updates">
     <p>
-      The latest club news is below. Competition results are under{' '}
-      <a href={outlineHref('competitions', 'results')}>Results &amp; Highlights</a>, and every post is in the{' '}
+      Here is our latest news. For race results, see{' '}
+      <a href={outlineHref('competitions', 'results')}>Results &amp; Highlights</a>. For every post, see the{' '}
       <a href="/news/">news archive</a>.
     </p>
     <RelatedList posts={latestClubNews} more={{ href: '/news/', label: 'All news' }} />
@@ -241,8 +253,9 @@ const newsletters = [
       paths={['/2023/07/jims-memorial-service/', '/2023/03/our-friend-jim-minami/']}
     />
 
+    <details class="disclosure">
+      <summary>Past seasons: club events and updates</summary>
     <RelatedList
-      heading="Club events and season updates"
       layout="list"
       paths={[
         '/2024/07/mini-meet/',
@@ -266,9 +279,12 @@ const newsletters = [
       ]}
       more={{ href: '/category/news/', label: 'All General News posts' }}
     />
+    </details>
 
     <h3>Newsletters</h3>
-    <p>Club newsletters from 2016 to 2019 (also listed on the old <LegacyLink path="/newsletters/">Newsletters</LegacyLink> page):</p>
+    <p>
+      Past newsletters, 2016 to 2019. See also the old <LegacyLink path="/newsletters/">Newsletters</LegacyLink> page.
+    </p>
     <RelatedList layout="list" links={newsletters} />
     <RelatedList
       layout="list"
@@ -283,9 +299,8 @@ const newsletters = [
 
     <h3>Photo archive</h3>
     <p>
-      Photos and slideshow links from meets and practices, 2010 to 2016, are on the old{' '}
-      <LegacyLink path="/photos-2017/">Photos</LegacyLink> page (many of its external slideshow links are very old). Newer
-      photos are in the <a href="/category/photos/">photo posts</a>.
+      For newer photos, see the <a href="/category/photos/">photo posts</a>. For 2010 to 2016, see the old{' '}
+      <LegacyLink path="/photos-2017/">Photos</LegacyLink> page. Many of its slideshow links are very old.
     </p>
   </OutlineSection>
 
@@ -297,9 +312,6 @@ const newsletters = [
     </div>
     <h3>Earlier support</h3>
     <ul class="bullets">
-      <li>
-        <LegacyLink path="/sponsors/">2016–2017 Sponsors</LegacyLink> (historical list of sponsor logos from the 2016–2017 season)
-      </li>
       <li>
         <a href={assetHref('/docs/media_release/Congrats letter for gaming grants - from Teresa Wat, MLA.pdf')}>
           Congratulation letter from Richmond Centre MLA Teresa Wat on the club receiving a gaming grant

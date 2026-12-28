@@ -20,39 +20,25 @@ import RelatedList from '../../components/RelatedList.astro';
 import ComingSoon from '../../components/ComingSoon.astro';
 import { outlineHref } from '../../data/outline';
 import { legacyHref } from '../../utils/links';
+import { volunteerOpps } from '../../utils/content';
+import { isPreview } from '../../club/store';
 
 const contactHref = outlineHref('contact-us', 'contact-information');
 
+const opportunitiesHref = '/volunteering/opportunities/';
+
 const meetVolunteerLinks = [
-  {
-    href: legacyHref('/rroc2025/'),
-    title: 'Richmond Rockets Oval Challenge 2025 (past): "Volunteer" tab',
-    description: 'Parent volunteer opportunities and instructions: IceReg registration, volunteer membership, sign-up sheet.',
-  },
-  {
-    href: legacyHref('/rroc2024/'),
-    title: 'Richmond Rockets Oval Challenge 2024 (past): "Volunteers" tab',
-    description: 'Parent volunteer opportunities and instructions for the 2024 meet.',
-  },
-  {
-    href: legacyHref('/rroc2023/'),
-    title: 'Richmond Rockets Oval Challenge 2023 (past): "Registration" tab',
-    description: 'Parent volunteer opportunities and volunteer, official and coach registration for the 2023 meet.',
-  },
-  {
-    href: legacyHref('/bc-cup-2022/'),
-    title: 'BC Cup Short Track 2022 (past): volunteer instructions',
-    description: 'Arrival times for registration desk, hospitality and other volunteers, site map and volunteer list.',
-  },
+  { href: legacyHref('/rroc2025/'), title: 'Richmond Rockets Oval Challenge 2025: "Volunteer" tab' },
+  { href: legacyHref('/rroc2024/'), title: 'Richmond Rockets Oval Challenge 2024: "Volunteers" tab' },
+  { href: legacyHref('/rroc2023/'), title: 'Richmond Rockets Oval Challenge 2023: "Registration" tab' },
+  { href: legacyHref('/bc-cup-2022/'), title: 'BC Cup Short Track 2022: volunteer instructions' },
   {
     href: legacyHref('/2021/09/bc-speed-skating-level-1-clinics/'),
-    title: 'BC Speed Skating Level 1 Officials Clinics (fall 2021, past)',
-    description: 'Introduction to speed skating and officiating for new volunteers.',
+    title: 'BC Speed Skating Level 1 Officials Clinics (fall 2021)',
   },
   {
     href: legacyHref('/2018/01/v-rrooom-challenge-iv/'),
-    title: 'V-Rrooom Challenge IV (January 2018, past): call for timers and place judges',
-    description: 'A call for parent volunteers to help as timers and place judges, guided by a chief timer and place judge.',
+    title: 'V-Rrooom Challenge IV (January 2018): call for timers and place judges',
   },
 ];
 ---
@@ -62,160 +48,368 @@ const meetVolunteerLinks = [
   description="How volunteering works at the Richmond Rockets Speed Skating Club: the family volunteer commitment and deposit, volunteer roles, and logging your hours."
 >
   <p slot="intro">
-    The Richmond Rockets is a volunteer-run club. Skater families help at practices, at the meets we host and in
-    running the club.
+    Each skater family must volunteer at least 20 hours in the Fall/Winter season. You give a{' '}
+    <a href="#family-commitment">$200 deposit</a> for each registered skater, and we keep part of it if you do fewer
+    hours.
+  </p>
+  <p slot="intro">
+    <a class="button button--primary vol-cta" href={opportunitiesHref}>Find a volunteer shift</a>
   </p>
 
-  <OutlineSection page="volunteering" id="how-it-works">
-    <div class="entry-content">
-    <p>
-      Volunteering is a way to get involved in speed skating and to contribute to the sport. The club's coaches and
-      management committee are described on the old site as volunteers who rely on support from the parents and
-      friends of skaters.
-    </p>
-    <ul>
+  <div slot="aside" class="vol-board">
+    <h2 class="vol-board-title">Volunteers needed</h2>
+
+    {/* Filled in below from src/club/store.ts: the opportunities that need the most people. */}
+    {isPreview && <p class="vol-board-count">Sample opportunities (preview)</p>}
+    <ul id="vol-needed" class="vol-list" hidden></ul>
+    <p id="vol-none" class="vol-board-empty" hidden>No open volunteer spots are posted right now.</p>
+    <a class="button button--primary vol-board-cta" href={opportunitiesHref}>See all opportunities</a>
+
+    <h3 class="vol-board-sub">Ongoing</h3>
+    <ul class="vol-list">
       <li>
-        <strong>Every registered skater's family volunteers.</strong> Each skater family completes a minimum of 20
-        volunteer hours in the regular (Fall/Winter) season and provides a volunteer deposit; see{' '}
-        <a href="#family-commitment">Family Volunteer Commitment</a>.
+        <LegacyLink path="/2026/01/coaches-wanted/">Coaches wanted</LegacyLink>
+        <span class="vol-meta">Posted January 2026</span>
       </li>
       <li>
-        <strong>At practices</strong>, volunteers take attendance, help with supervision and help get skaters ready on
-        the ice.
-      </li>
-      <li>
-        <strong>At meets</strong>, all of the officials are volunteers. Clinics and workshops train parents as time
-        keepers, place judges, clerks of course, lap recorders, runners and more.
-      </li>
-      <li>
-        <strong>Running the club</strong>: the Board of Directors and other club roles are held by volunteers; see{' '}
-        <a href="#roles-sign-up">Volunteer Roles &amp; Sign-Up</a>.
-      </li>
-      <li>
-        <strong>The volunteer coordinator</strong> collects deposits, assigns tasks and keeps the record of volunteer
-        hours at practices and meets, and contacts families about the tasks and hours needed.
-      </li>
-      <li>
-        <strong>Insurance</strong>: all volunteers need a BCSSA (Speed Skating BC) volunteer membership to be insured,
-        whether they are on the ice or not. Parents and guardians add a volunteer membership for themselves when they
-        register.
+        <a href="#roles-sign-up">Club and meet roles</a>
+        <span class="vol-meta">Practice helpers, meet officials, board and committee roles</span>
       </li>
     </ul>
+
+    {
+      volunteerOpps.length > 0 && (
+        <>
+          <h3 class="vol-board-sub">Recently closed</h3>
+          <ul class="vol-list vol-list--closed">
+            {volunteerOpps.map((o) => (
+              <li>
+                <a href={o.path}>{o.title}</a>
+                <span class="vol-meta">{[o.when, o.where].filter(Boolean).join(' · ')}</span>
+              </li>
+            ))}
+          </ul>
+        </>
+      )
+    }
+
+    <p class="vol-board-contact">Questions? <a href={contactHref}>Contact the club</a></p>
+  </div>
+
+  <OutlineSection page="volunteering" id="how-it-works">
+    <p>Volunteers run our club. Families help at practices, at the meets (competitions) we host and behind the scenes.</p>
+    {
+      isPreview && (
+        <p class="note">
+          Online sign-up is a preview for now and does not reach the club. To volunteer today, please{' '}
+          <a href={contactHref}>contact the club</a>.
+        </p>
+      )
+    }
+    <ol class="steps">
+      <li>
+        <strong>Find a shift.</strong> The <a href={opportunitiesHref}>opportunities page</a> shows the date, place,
+        hours and how many people we still need.
+      </li>
+      <li><strong>Sign up.</strong> Choose a shift and leave your name, email and phone number.</li>
+      <li>
+        <strong>Come and help.</strong> Your hours count towards your family's{' '}
+        <a href="#family-commitment">20 hours</a>.
+      </li>
+    </ol>
+
+    <h3>Insurance</h3>
     <p>
-      The terms are set out in the <a href="#family-commitment">RRSSC Volunteer Agreement</a>, which is also listed
-      with the club's <a href={outlineHref('member-resources', 'documents-forms')}>Documents &amp; Forms</a>.
+      Every volunteer needs a Speed Skating BC volunteer membership to be insured, on or off the ice. Speed Skating BC
+      (SSBC or BCSSA) is the sport's provincial body. Parents and guardians add this membership for themselves when they
+      register.
     </p>
-    </div>
+
+    <h3>Where you can help</h3>
+    <ul class="bullets">
+      <li><strong>At practices:</strong> take attendance, help supervise and help skaters get ready for the ice.</li>
+      <li>
+        <strong>At meets:</strong> all officials are volunteers. Clinics and workshops train parents as time keepers,
+        place judges, clerks of course, lap recorders, runners and more.
+      </li>
+      <li>
+        <strong>Running the club:</strong> volunteers sit on the board and fill{' '}
+        <a href="#roles-sign-up">other club roles</a>.
+      </li>
+    </ul>
   </OutlineSection>
 
   <OutlineSection page="volunteering" id="family-commitment">
-    <div class="entry-content">
-    <p>The RRSSC Volunteer Agreement (October 2026, shown in full below) says:</p>
-    <ul>
+    <p>The hours are for each family. The deposit is for each skater.</p>
+    <ul class="bullets">
       <li>
-        <strong>Regular season (Fall/Winter): a minimum of 20 hours per skater family</strong> is required to fulfil
-        your obligation to the club.
+        <strong>Hours:</strong> each skater family must volunteer at least 20 hours in the regular (Fall/Winter) season.
       </li>
       <li>
-        <strong>Volunteer Activity Deposit: $200 for each registered skater</strong>, as a post-dated cheque dated
-        March 31, payable to Richmond Rockets Speed Skating Club. It is returned at the AGM once the minimum hours are
-        reached; if fewer hours are completed, part of the deposit is kept and put towards the expenses of the club's
+        <strong>Volunteer Activity Deposit:</strong> $200 for each registered skater. Give us a post-dated cheque,
+        dated March 31 and payable to Richmond Rockets Speed Skating Club.
+      </li>
+      <li>
+        <strong>If you reach 20 hours:</strong> you get the deposit back at the AGM (the club's Annual General Meeting).
+      </li>
+      <li>
+        <strong>If you do fewer hours:</strong> we keep part of the deposit. It goes towards the cost of the club's
         events.
       </li>
       <li>
-        <strong>Spring/Summer</strong>: volunteers are still needed, and families are asked to help with club tasks as
-        necessary.
-      </li>
-      <li>
-        Hours can be earned in many ways, for example bringing in a corporate sponsor (1.5 hours per sponsor), jobs at
-        the Richmond Rockets Oval Challenge and at provincial or national competitions the club hosts at the Oval, and
-        operational duties during the regular season.
+        <strong>Spring/Summer:</strong> we still need volunteers. We will ask you to help with club tasks as necessary.
       </li>
     </ul>
-    </div>
+    <p>Our volunteer coordinator will contact you about the tasks and hours needed.</p>
 
-    <LegacyContent path="/volunteer-agreement/" title link />
+    <h3>Ways to earn hours</h3>
+    <p>For example, you can:</p>
+    <ul class="bullets">
+      <li>Help during the regular season, such as taking attendance or helping to hand out skates.</li>
+      <li>Do a job at the Richmond Rockets Oval Challenge, our club's own meet.</li>
+      <li>Do a job at a provincial or national competition that we host at the Oval.</li>
+      <li>Bring in a corporate sponsor (1.5 hours for each sponsor).</li>
+    </ul>
+
+    <details class="disclosure">
+      <summary>Read the full Volunteer Agreement (October 2026)</summary>
+      <div><LegacyContent path="/volunteer-agreement/" title link /></div>
+    </details>
+    <p class="note">
+      The agreement is also under <a href={outlineHref('member-resources', 'documents-forms')}>Documents &amp; Forms</a>.
+    </p>
   </OutlineSection>
 
   <OutlineSection page="volunteering" id="roles-sign-up">
-    <h3>Current opportunities</h3>
-    <div class="entry-content">
-    <p>
-      The club posts volunteer opportunities on its <LegacyLink path="/volunteer-club/">Club Volunteer Signup</LegacyLink>{' '}
-      page. The most recent one was <strong>Junior Coach Snack Support &ndash; October 2026</strong>: providing a snack
-      for the junior coaches who volunteer on the ice, on October practice days at the Richmond Oval North Rink, with
-      four parent spots and 1 hour of volunteer credit per spot. October 2026 has now passed.
-    </p>
-    </div>
-    <ComingSoon what="new volunteer opportunities and online sign-up">
-      To volunteer in the meantime, please <a href={contactHref}>contact the club</a>.
-    </ComingSoon>
-    <RelatedList
-      layout="list"
-      paths={['/volunteer-opportunity/junior-coach-snack-support-oct-2026/', '/volunteer-club/']}
-    />
+    <p>All open shifts are on one page, soonest first, with the number of volunteers still needed.</p>
+    <p><a class="button button--primary" href={opportunitiesHref}>See opportunities and sign up</a></p>
 
     <h3>Volunteer roles</h3>
-    <div class="entry-content">
     <p>
-      The roles below come from the club's Volunteer Opportunities page: helping at practices, officiating at meets,
-      the elected Board positions, and the non-voting roles that keep the club running through the season. The
-      current board is listed under <a href={outlineHref('about-us', 'board')}>Board of Directors</a>.
+      Some roles are for one practice or meet. Others last the season, such as equipment manager or photographer.
+      Members elect the board each year; see the <a href={outlineHref('about-us', 'board')}>current board</a>.
     </p>
-    </div>
-    <LegacyContent path="/volunteer-opportunities/" title link />
+    <details class="disclosure">
+      <summary>See all volunteer roles</summary>
+      <div><LegacyContent path="/volunteer-opportunities/" title link /></div>
+    </details>
 
-    <h3>Volunteering and officiating at meets</h3>
-    <div class="entry-content">
+    <h3>Helping at meets</h3>
     <p>
-      The club needs many volunteers for the meets it hosts (see{' '}
-      <a href={outlineHref('competitions', 'hosted-meets')}>Rockets-Hosted Meets</a>). For recent Oval Challenges,
-      volunteers registered for the meet in IceReg so that they were insured, which needs a current SSC/SSBC
-      (volunteer) membership; in 2025 the minimum age for volunteer positions was 16. Lunch was provided for
-      registered full-day volunteers, officials and coaches.
+      We need many volunteers for the <a href={outlineHref('competitions', 'hosted-meets')}>meets we host</a>. Some
+      jobs need training:
     </p>
-    <p>
-      The Volunteer Agreement adds that assistant timers and place judges must attend a Level 1 course and be trained
-      by a certified official, and that track stewards must attend a Level 1 course and have advanced speed skating
-      skills. Past meet pages and calls for volunteers:
-    </p>
-    </div>
-    <RelatedList links={meetVolunteerLinks} layout="list" />
+    <ul class="bullets">
+      <li>
+        <strong>Assistant timers and place judges</strong> must attend a Level 1 course and be trained by a certified
+        official.
+      </li>
+      <li>
+        <strong>Track stewards</strong> (who put moved track markers back in place) must attend a Level 1 course and have advanced speed skating skills. For
+        provincial and national competitions, they also need track steward experience.
+      </li>
+    </ul>
+    <p>At recent Oval Challenges:</p>
+    <ul class="bullets">
+      <li>
+        Volunteers registered for the meet in IceReg, the online registration system, so that they were insured. This
+        needs a current SSC (Speed Skating Canada) or SSBC volunteer membership.
+      </li>
+      <li>The minimum age for volunteer positions was 16 (2025 meet).</li>
+      <li>Registered full-day volunteers, officials and coaches were given lunch.</li>
+    </ul>
 
     <h3>Coaches</h3>
-    <div class="entry-content">
     <p>
-      Besides volunteers, the club has coaches who train the skaters and on-ice helpers who assist them at practices.
-      In January 2026 the club posted that it was looking for coaches. Meet the current team under{' '}
-      <a href={outlineHref('about-us', 'coaches')}>Meet Our Coaches</a>.
+      Coaches train our skaters, and on-ice helpers assist them at practices. In January 2026 we posted that we were{' '}
+      <LegacyLink path="/2026/01/coaches-wanted/">looking for coaches</LegacyLink>. You can also{' '}
+      <a href={outlineHref('about-us', 'coaches')}>meet our current coaches</a>.
     </p>
-    </div>
-    <RelatedList layout="list" paths={['/2026/01/coaches-wanted/']} />
 
-    <RelatedList
-      heading="Earlier notices about volunteering (archive)"
-      layout="list"
-      paths={[
-        '/2021/09/presidents-message/',
-        '/2020/09/registration-is-open/',
-        '/2020/09/return-to-sport/',
-        '/2018/08/2018-2019-registration/',
-      ]}
-    />
+    <details class="disclosure">
+      <summary>Closed opportunities and past seasons</summary>
+      <div>
+        <RelatedList
+          heading="Closed opportunities"
+          layout="list"
+          paths={['/volunteer-opportunity/junior-coach-snack-support-oct-2026/', '/volunteer-club/']}
+        />
+        <RelatedList heading="Volunteering at past meets" layout="list" links={meetVolunteerLinks} />
+        <RelatedList
+          heading="Earlier notices about volunteering"
+          layout="list"
+          paths={[
+            '/2021/09/presidents-message/',
+            '/2020/09/registration-is-open/',
+            '/2020/09/return-to-sport/',
+            '/2018/08/2018-2019-registration/',
+          ]}
+        />
+      </div>
+    </details>
   </OutlineSection>
 
   <OutlineSection page="volunteering" id="log-hours">
-    <div class="entry-content">
     <p>
-      The volunteer coordinator keeps the record of volunteer hours at practices and meets. On the old site, families
-      reported their hours with the online <LegacyLink path="/volunteer-reporting-form/">Volunteer Reporting Form</LegacyLink>{' '}
-      (&ldquo;Report Volunteer Hours&rdquo;). Some tasks state the credit they earn, for example 1 hour per spot for
-      the Junior Coach Snack Support, or 1.5 hours per corporate sponsor brought to the club.
+      Our volunteer coordinator keeps the record of volunteer hours at practices and meets. Each shift on the{' '}
+      <a href={opportunitiesHref}>opportunities page</a> shows how many hours it is worth.
     </p>
-    </div>
     <ComingSoon what="an online form and step-by-step instructions for logging your volunteer hours">
-      The old reporting form does not work on the new site. Until it is replaced, please{' '}
-      <a href={contactHref}>contact the club</a> to report your hours.
+      The old <LegacyLink path="/volunteer-reporting-form/">Volunteer Reporting Form</LegacyLink> does not work on this
+      site. For now, please <a href={contactHref}>contact the club</a> to report your hours.
     </ComingSoon>
   </OutlineSection>
 </SectionLayout>
+
+<script>
+  import { listOpenOpportunities, shiftCounts } from '../../club/store';
+  import { formatDay, upcomingShifts } from '../../club/shifts';
+  import { el } from '../../club/dom';
+
+  const SHOWN = 3;
+
+  async function showMostNeeded(): Promise<void> {
+    const [opportunities, counts] = await Promise.all([listOpenOpportunities(), shiftCounts()]);
+    const needed = opportunities
+      .map((o) => {
+        const shifts = upcomingShifts(o).filter((s) => counts[s.id].open > 0);
+        return { o, next: shifts[0], open: shifts.reduce((sum, s) => sum + counts[s.id].open, 0) };
+      })
+      .filter((x) => x.open > 0)
+      .sort((a, b) => b.open - a.open)
+      .slice(0, SHOWN);
+
+    const list = document.getElementById('vol-needed')!;
+    list.replaceChildren(
+      ...needed.map(({ o, next, open }) =>
+        el(
+          'li',
+          {},
+          el('a', { href: `/volunteering/sign-up/?${new URLSearchParams({ o: o.slug })}` }, o.title),
+          el('span', { class: 'vol-need' }, `${open} ${open === 1 ? 'volunteer' : 'volunteers'} needed`),
+          el('span', { class: 'vol-meta' }, next.date ? `Next: ${formatDay(next.date)}` : 'Flexible dates'),
+        ),
+      ),
+    );
+    list.hidden = needed.length === 0;
+    document.getElementById('vol-none')!.hidden = needed.length > 0;
+  }
+
+  // If the list cannot be loaded, the button to the full page is still there.
+  showMostNeeded().catch(() => {});
+</script>
+
+<style>
+  /* The intro underlines its links; not this button. */
+  .vol-cta.vol-cta {
+    text-decoration: none;
+  }
+
+  /* "Volunteers needed" side panel */
+  .vol-board {
+    padding: var(--space-m);
+    border: 1px solid var(--color-border);
+    border-top: 4px solid var(--red-500);
+    border-radius: var(--radius-l);
+    background-color: var(--color-surface-ice);
+    font-size: var(--step--1);
+  }
+
+  .vol-board-title {
+    margin: 0 0 var(--space-xs);
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-style: italic;
+    line-height: 1.1;
+  }
+
+  .vol-board-sub {
+    margin: var(--space-m) 0 var(--space-2xs);
+    color: var(--color-text-subtle);
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .vol-board-count {
+    margin: 0 0 var(--space-2xs);
+    color: var(--color-text-muted);
+  }
+
+  .vol-board-empty {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+
+  /* One compact row per opportunity, so the list stays readable with ten or more. */
+  .vol-list {
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background-color: #fff;
+    list-style: none;
+  }
+
+  .vol-list :global(li) {
+    padding: 10px var(--space-xs);
+  }
+
+  .vol-list :global(li + li) {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .vol-list :global(a) {
+    display: block;
+    color: var(--navy-900);
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .vol-list :global(a:hover) {
+    color: var(--color-link);
+  }
+
+  .vol-board :global(.vol-meta) {
+    display: block;
+    margin-top: 2px;
+    color: var(--color-text-muted);
+    font-size: var(--step--2);
+    line-height: 1.4;
+  }
+
+  .vol-list :global(.vol-need) {
+    display: block;
+    color: var(--red-700);
+    font-weight: 700;
+  }
+
+  .vol-list--closed {
+    background-color: transparent;
+  }
+
+  .vol-list--closed :global(a) {
+    color: var(--color-text-muted);
+    font-weight: 600;
+  }
+
+  /* On wide screens the panel is sticky: let a long list scroll inside it. */
+  @media (min-width: 1240px) {
+    .vol-board {
+      max-height: calc(100vh - var(--header-height) - 2 * var(--space-m));
+      overflow-y: auto;
+    }
+  }
+
+  .vol-board-cta {
+    width: 100%;
+    margin-top: var(--space-xs);
+    text-align: center;
+  }
+
+  .vol-board-contact {
+    margin-top: var(--space-s);
+  }
+</style>
+

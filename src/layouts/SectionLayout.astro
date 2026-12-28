@@ -64,7 +64,7 @@ if (problems.length) {
   </PageHeader>
 
   <div class="container section-page">
-    <div class="section-columns">
+    <div class:list={['section-columns', Astro.slots.has('aside') && 'has-aside']}>
       <nav class="section-nav" aria-label={`${section.title}: on this page`}>
         <p class="section-nav-title" aria-hidden="true">On this page</p>
         <ul>
@@ -86,6 +86,15 @@ if (problems.length) {
           }
         </ul>
       </nav>
+
+      {/* Optional side panel: <div slot="aside">...</div>. Right column on wide screens, above the content otherwise. */}
+      {
+        Astro.slots.has('aside') && (
+          <aside class="section-aside">
+            <slot name="aside" />
+          </aside>
+        )
+      }
 
       <div class="section-body">
         <Fragment set:html={body} />
@@ -123,6 +132,8 @@ if (problems.length) {
       });
     };
 
+    // Start below the header, which stays at the top of the screen (0 when it scrolls away).
+    const headerHeight = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
     const observer = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
@@ -131,7 +142,7 @@ if (problems.length) {
         }
         update();
       },
-      { rootMargin: '-80px 0px -55% 0px' },
+      { rootMargin: `-${headerHeight + 80}px 0px -50% 0px` },
     );
     sections.forEach((s) => observer.observe(s));
   }
@@ -162,7 +173,7 @@ if (problems.length) {
   /* ---------- Sub-nav: sticky scrolling bar (narrow screens) ---------- */
   .section-nav {
     position: sticky;
-    top: 0;
+    top: var(--header-height);
     z-index: 4;
     margin: calc(-1 * var(--space-l)) calc(-1 * var(--gutter)) var(--space-l);
     border-bottom: 1px solid var(--color-border);
@@ -221,6 +232,7 @@ if (problems.length) {
   }
 
   /* ---------- Section headings (OutlineSection) ---------- */
+  /* Text, boxes, lists and lines all fill this column, so their edges line up. */
   .section-body {
     min-width: 0;
   }
@@ -275,6 +287,43 @@ if (problems.length) {
     line-height: 1.1;
   }
 
+  /* ---------- Optional side panel (slot="aside") ---------- */
+  .section-aside {
+    min-width: 0;
+    margin-bottom: var(--space-l);
+  }
+
+  @media (min-width: 960px) {
+    .has-aside .section-nav {
+      grid-row: 1 / span 2;
+    }
+
+    .has-aside .section-aside,
+    .has-aside .section-body {
+      grid-column: 2;
+    }
+  }
+
+  @media (min-width: 1240px) {
+    .section-columns.has-aside {
+      grid-template-columns: 220px minmax(0, 1fr) 300px;
+      gap: var(--space-xl);
+    }
+
+    .has-aside .section-nav,
+    .has-aside .section-body,
+    .has-aside .section-aside {
+      grid-row: 1;
+    }
+
+    .has-aside .section-aside {
+      position: sticky;
+      top: calc(var(--header-height) + var(--space-m));
+      grid-column: 3;
+      margin: 0;
+    }
+  }
+
   /* ---------- Wide screens: sidebar sub-nav ---------- */
   @media (min-width: 960px) {
     .section-page {
@@ -289,7 +338,7 @@ if (problems.length) {
     }
 
     .section-nav {
-      top: var(--space-m);
+      top: calc(var(--header-height) + var(--space-m));
       margin: 0;
       border: 0;
       background: none;
@@ -359,6 +408,13 @@ if (problems.length) {
 
     .section-body :global(.outline-section) {
       scroll-margin-top: var(--space-m);
+    }
+  }
+
+  @media (min-width: 1240px) {
+    .section-columns.has-aside {
+      grid-template-columns: 220px minmax(0, 1fr) 300px;
+      gap: var(--space-xl);
     }
   }
 </style>

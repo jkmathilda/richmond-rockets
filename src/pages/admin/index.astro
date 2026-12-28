@@ -1,0 +1,75 @@
+---
+/** Login screen, then the overview. Behaviour: src/admin/dashboard.ts. */
+import AdminLayout from '../../layouts/AdminLayout.astro';
+import { isPreview } from '../../club/store';
+---
+
+<AdminLayout title="Overview" section="overview">
+  <section id="login" class="adm-login" aria-labelledby="login-title" hidden>
+    <span class="stripe-mark" aria-hidden="true"></span>
+    <h1 id="login-title" class="adm-title">Admin login</h1>
+    <p>Only for the club's admin. Volunteers and members do not need an account.</p>
+    {
+      isPreview && (
+        <p class="adm-callout" id="login-note">
+          <strong>This is a design preview.</strong> This login is temporary and does not
+          protect anything yet. Do not use a password you use elsewhere.
+        </p>
+      )
+    }
+    <form id="login-form">
+      <div class="adm-field">
+        <label for="login-email">Email</label>
+        <input class="adm-input" id="login-email" type="email" autocomplete="username" required />
+      </div>
+      <div class="adm-field">
+        <label for="login-password">Password</label>
+        <input class="adm-input" id="login-password" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required />
+        <label class="adm-show"><input type="checkbox" id="login-show" /> Show password</label>
+      </div>
+      <p class="adm-error" id="login-error" role="alert"></p>
+      <button class="button button--primary" type="submit" aria-describedby={isPreview ? 'login-note' : undefined}>Log in</button>
+    </form>
+    <p class="adm-sub">There is no way to register: only the admin's own account works.</p>
+  </section>
+
+  <div id="dashboard" hidden>
+    <div class="adm-head">
+      <h1 class="adm-title">Overview</h1>
+      <div class="button-row">
+        <a class="button" href="/admin/opportunities/edit/">New opportunity</a>
+        <a class="button" href="/admin/newsletters/edit/">New newsletter</a>
+        <a class="button adm-quiet" href="/admin/schedule/">Edit schedule</a>
+      </div>
+    </div>
+    <div class="adm-dash">
+      <section class="adm-card" aria-labelledby="h-fill">
+        <h2 id="h-fill">Volunteers still needed</h2>
+        <p class="adm-sub" id="to-fill-total"></p>
+        <div id="to-fill"></div>
+      </section>
+      <div class="adm-stack">
+        <section class="adm-card" aria-labelledby="h-intake">
+          <h2 id="h-intake">New skaters waiting for a trial</h2>
+          <div id="intake"></div>
+        </section>
+        <section class="adm-card" id="waiting-card" aria-labelledby="h-wait" hidden>
+          <h2 id="h-wait">On the waitlist</h2>
+          <div id="waiting"></div>
+        </section>
+        <section class="adm-card" aria-labelledby="h-recent">
+          <h2 id="h-recent">Recent sign-ups</h2>
+          <div id="recent"></div>
+        </section>
+        <section class="adm-card" aria-labelledby="h-drafts">
+          <h2 id="h-drafts">Drafts</h2>
+          <div id="drafts"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+</AdminLayout>
+
+<script>
+  import '../../admin/dashboard';
+</script>

@@ -1,0 +1,31 @@
+---
+/** New opportunity, edit one with ?id=..., or start from a copy with ?copy=... Behaviour: src/admin/opportunity-edit.ts. */
+import AdminLayout from '../../../layouts/AdminLayout.astro';
+---
+
+<AdminLayout title="Edit opportunity" section="opportunities">
+  <p class="adm-back"><a href="/admin/opportunities/">All opportunities</a></p>
+  <div class="adm-head">
+    <h1 class="adm-title" id="page-title">Volunteer opportunity</h1>
+    <div class="adm-status" id="status"></div>
+  </div>
+  <p class="adm-callout" id="copy-note" hidden>
+    This is a copy and is not saved yet. Check the title and the dates of the shifts. Sign-ups are not copied.
+  </p>
+  <div class="adm-split adm-split--even">
+    <section class="adm-card" aria-labelledby="h-details">
+      <h2 id="h-details">About the work</h2>
+      <div id="details"></div>
+    </section>
+    <section class="adm-card" aria-labelledby="h-shifts">
+      <h2 id="h-shifts">Shifts</h2>
+      <p class="adm-sub">Volunteers sign up for a shift. For work without a fixed time, leave the date and times empty.</p>
+      <ol id="shifts" class="adm-blocks"></ol>
+      <div class="adm-adds"><button type="button" class="adm-add" id="add-shift">+ Shift</button></div>
+    </section>
+  </div>
+</AdminLayout>
+
+<script>
+  import '../../../admin/opportunity-edit';
+</script>
