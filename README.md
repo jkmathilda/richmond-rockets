@@ -23,7 +23,7 @@ npm run preview    # serves dist/ locally to check the build
 src/
   data/
     outline.ts           the seven sections, their sub-items and anchor ids;
-                         drives the Menu, the Home cards, section sub-navs and the footer   <- edit structure here
+                         drives the Menu, section sub-navs and the footer   <- edit structure here
     site.ts              club name, logo, social links
     schedule.ts          practice schedule (/practices/, Programs)                          <- edit practice times here
     home.ts              homepage banner, welcome text, logos, sponsors                     <- edit homepage here
@@ -36,7 +36,7 @@ src/
   components/
     Header.astro, SiteMenu.astro   logo, social icons, Menu button and the full-screen menu
     Footer.astro                   footer links (from outline.ts), Follow Us, copyright
-    HomePage.astro                 the homepage (banner, section cards, welcome, news, sponsors)
+    HomePage.astro                 the homepage (banner, quick links, welcome, news, sponsors)
     OutlineSection.astro           one sub-item of a section page (<section id> + heading)
     LegacyContent.astro            embeds an imported page/post on a section page
     LegacyLink.astro               checked link to an imported page/post
@@ -71,7 +71,7 @@ scripts/
 | Address | File |
 | --- | --- |
 | `/` | `src/pages/index.astro` (sections in `src/components/HomePage.astro`) |
-| `/page/2/` ... | `src/pages/page/[page].astro` (homepage with older news in the grid) |
+| `/page/2/` ... | `src/pages/page/[page].astro` (old addresses; they lead to `/news/`) |
 | `/try-speed-skating/`, `/programs/`, `/competitions/`, `/volunteering/`, `/about-us/`, `/member-resources/`, `/contact-us/` | `src/pages/<slug>/index.astro` (see "Section pages") |
 | `/news/`, `/news/page/2/` ... | `src/pages/news/` (10 posts per page) |
 | `/category/<name>/` | `src/pages/category/[slug]/[...page].astro` |
@@ -102,16 +102,16 @@ with an anchor, so it can be linked directly (`/programs/#registration`).
 | Member Resources | `/member-resources/` | `equipment-clothing`, `documents-forms`, `policies` (> `safe-sport`, `code-of-conduct`, `withdrawal-policy`, `bylaws`) |
 | Contact Us | `/contact-us/` | `contact-information`, `location-map`, `general-inquiries` |
 
-`outline.ts` is the only place this structure is written down. From it come the Menu, the seven cards on
-the homepage, the "On this page" sub-nav of each section page, the section headings, and the footer
+`outline.ts` is the only place this structure is written down. From it come the Menu,
+the "On this page" sub-nav of each section page, the section headings, and the footer
 (`footerLinks`, which refer to anchors through `outlineHref('programs', 'registration')`, so a wrong id
-fails the build). `menuExtraLinks` are the Menu's extra links (News, Store) that are not part of the outline.
+fails the build). `menuExtraLinks` are the Menu's extra links (Practice Schedule, News) that are not part
+of the outline, and `iceRegStore` is the Menu's Store item.
 
 - **Rename a heading**: change its `title`. Everything follows.
 - **Do not change an `id`** unless you mean to: ids are addresses (menu, footer, bookmarks, links in posts).
 - **Add a sub-item**: add `{ title, id }` to the section's `items` (or to an item's `children`), then add a
   matching `<OutlineSection>` to the section page. The build fails until both exist.
-- **Card text on the homepage**: the section's `blurb`.
 
 ## Section pages
 
@@ -258,18 +258,19 @@ their system for reduced motion.
 ### Change the menu or footer
 
 - Sections, sub-items and their order: `src/data/outline.ts` (see "Site structure" above).
-- The Menu's extra links (News, Store): `menuExtraLinks` in `src/data/outline.ts`.
+- The Menu's extra links (Practice Schedule, News): `menuExtraLinks` in `src/data/outline.ts`.
+- The Menu's Store item: `iceRegStore` in `src/data/outline.ts`. **Update its address each season.**
 - Footer links: `footerLinks` in `src/data/outline.ts`.
 - Social icons: `headerSocial` (header and Menu) and `footerSocial` (footer) in `src/data/site.ts`.
 
 The Menu button opens the same full-screen menu on every screen size (`src/components/SiteMenu.astro`).
-Without JavaScript the button is replaced by a link to the section cards on the homepage.
+Without JavaScript the button is replaced by a link to the homepage, which then lists the seven sections.
 
 ### Change the homepage
 
-Open `src/data/home.ts`: the banner (title, photo, the two buttons), the welcome text and photo, the
-Speed Skating Canada / BC logos, and the sponsor tiers. The seven section cards come from `outline.ts`
-(their text is each section's `blurb`). The "Rocket News" grid fills itself from the latest posts.
+Open `src/data/home.ts`: the banner (title, photo, the two buttons), the three "Explore the Club"
+links (`quickLinks`), the welcome text and photo, the Speed Skating Canada / BC logos, and the sponsor tiers.
+"Rocket News" shows the three latest posts by itself.
 The old feature slides (`slides`) are still in `home.ts` but not shown; `HeroSlider.astro` can show them again.
 
 ### Add a news post

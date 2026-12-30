@@ -7,10 +7,11 @@
  * to an #anchor on the current page work.
  *
  * Contents: the seven sections and their sub-items (anchor links) from
- * src/data/outline.ts, then Home, the extra links (menuExtraLinks) and the
- * social icons.
+ * src/data/outline.ts, then Store (the club's IceReg store, in a new tab;
+ * its address is iceRegStore in outline.ts), then a "More" row with Home,
+ * the extra links (menuExtraLinks) and the social icons.
  */
-import { outline, menuExtraLinks } from '../data/outline';
+import { outline, menuExtraLinks, iceRegStore } from '../data/outline';
 import { site, headerSocial } from '../data/site';
 import { checkedHref } from '../utils/links';
 import Icon from './Icon.astro';
@@ -49,6 +50,12 @@ const extras = menuExtraLinks.map((l) => ({ ...l, href: checkedHref(l.href) }));
           </li>
         ))
       }
+      <li class="site-menu-section site-menu-store">
+        <a class="site-menu-section-link" href={iceRegStore.href} target="_blank" rel="noopener">
+          Store<Icon name="external" /><span class="visually-hidden"> (opens IceReg in a new tab)</span>
+        </a>
+        <p class="site-menu-note">Opens on IceReg, our registration system.</p>
+      </li>
       <li class="site-menu-section site-menu-extra">
         <span class="site-menu-section-link" aria-hidden="true">More</span>
         <ul>
@@ -280,6 +287,22 @@ const extras = menuExtraLinks.map((l) => ({ ...l, href: checkedHref(l.href) }));
     text-underline-offset: 0.25em;
   }
 
+  /* Store leaves the site: a small arrow beside the title and a line under it say so. */
+  .site-menu-store :global(.icon) {
+    width: 0.5em;
+    height: 0.5em;
+    margin-left: 0.3em;
+    color: var(--blue-300);
+    vertical-align: 0.12em;
+  }
+
+  .site-menu-note {
+    margin: 0;
+    padding: 5px 0;
+    font-size: 1.6rem;
+    line-height: 1.35;
+  }
+
   .site-menu-extra .site-menu-section-link {
     color: var(--blue-300);
   }
@@ -326,6 +349,30 @@ const extras = menuExtraLinks.map((l) => ({ ...l, href: checkedHref(l.href) }));
   @media (min-width: 560px) {
     .site-menu-sections {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* "More" is a full-width row under the sections: links side by side, social icons at the end. */
+    .site-menu-extra {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0 var(--space-l);
+    }
+
+    .site-menu-extra .site-menu-section-link {
+      flex-basis: 100%;
+    }
+
+    .site-menu-extra > ul:not(.site-menu-social) {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 var(--space-l);
+    }
+
+    .site-menu-social {
+      margin-top: 0;
+      margin-left: auto;
     }
   }
 

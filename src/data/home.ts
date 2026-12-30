@@ -1,7 +1,7 @@
 /**
- * Homepage content: the banner at the top, the welcome text and affiliation
- * logos, and the sponsor tiers. The seven entry-point cards come from
- * src/data/outline.ts; the "Rocket News" grid fills itself from the latest posts.
+ * Homepage content: the banner at the top, the three "Explore the Club" quick
+ * links, the welcome text and affiliation logos, and the sponsor tiers. The
+ * "Rocket News" grid fills itself from the latest posts.
  *
  * Edit the text, links and image paths here. Images live under
  * public/wp/wp-content/uploads/ and are referenced by their site path.
@@ -9,7 +9,9 @@
 
 /** Banner at the top of the homepage. */
 export const banner = {
-  title: 'Short Track Speed Skating at the Richmond Olympic Oval',
+  title: 'Short Track Speed Skating',
+  /** Smaller line under the title. */
+  subtitle: 'at the Richmond Olympic Oval',
   image: {
     src: '/wp/wp-content/uploads/2024/07/IMG_8014-scaled.jpg',
     width: 2560,
@@ -21,6 +23,32 @@ export const banner = {
     { label: 'Programs & Schedule', href: '/programs/' },
   ],
 };
+
+/**
+ * The three "Explore the Club" cards under the banner.
+ *   label  the card's title
+ *   href   the page it opens, starting and ending with "/" (add #name to open
+ *          the page at one of its headings)
+ *   text   one short line saying what is there
+ * If an address does not exist, the site will not build and the error names it.
+ */
+export const quickLinks = [
+  {
+    label: 'Practice Schedule',
+    href: '/practices/',
+    text: 'See when and where we practise.',
+  },
+  {
+    label: 'Upcoming Meets',
+    href: '/competitions/#upcoming-meets',
+    text: 'Find the next races, which we call meets.',
+  },
+  {
+    label: 'Volunteering',
+    href: '/volunteering/',
+    text: 'Learn how families help out and how to sign up.',
+  },
+];
 
 export interface Slide {
   title: string;
@@ -55,8 +83,8 @@ export const slides: Slide[] = [
 ];
 
 /**
- * Welcome text and photo on the homepage (shown with `about` below the section
- * cards). `html` values may contain simple HTML. `buttons` were part of the old
+ * Welcome text and photo on the homepage (shown with `about` below the quick
+ * links). `html` values may contain simple HTML. `buttons` were part of the old
  * homepage's blue intro block and are NOT SHOWN now (kept for reference).
  */
 export const intro = {

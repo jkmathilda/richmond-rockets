@@ -3,7 +3,6 @@
  * anchor id of every sub-item. This one file drives
  *
  *   - the Menu (header overlay)             src/components/SiteMenu.astro
- *   - the seven entry-point cards on Home   src/components/HomePage.astro
  *   - the sticky in-page sub-nav            src/layouts/SectionLayout.astro
  *   - the section headings on each page     src/components/OutlineSection.astro
  *   - the footer links                      src/components/Footer.astro
@@ -33,8 +32,6 @@ export interface OutlineSection {
   title: string;
   /** Page address, always `/${slug}/`. */
   href: string;
-  /** One line for the Home entry-point card (keep it general; no facts that need checking). */
-  blurb: string;
   items: OutlineItem[];
 }
 
@@ -46,7 +43,6 @@ export const outline: OutlineSection[] = [
   section({
     slug: 'try-speed-skating',
     title: 'Try Speed Skating',
-    blurb: 'New to the sport? How to try speed skating, what to wear and how to sign up.',
     items: [
       { title: 'Who Can Join & What to Expect', id: 'who-can-join' },
       { title: 'Session Times & Fees', id: 'session-times-fees' },
@@ -58,7 +54,6 @@ export const outline: OutlineSection[] = [
   section({
     slug: 'programs',
     title: 'Programs',
-    blurb: 'The practice schedule, our programs and training groups, fees and registration.',
     items: [
       { title: 'Practice Schedule', id: 'practice-schedule' },
       { title: 'Intro to Speed Skating', id: 'intro-to-speed-skating' },
@@ -70,7 +65,6 @@ export const outline: OutlineSection[] = [
   section({
     slug: 'competitions',
     title: 'Competitions',
-    blurb: 'Upcoming competitions (called meets), the meets we host, and our results.',
     items: [
       { title: 'Upcoming Meets & Competition Calendar', id: 'upcoming-meets' },
       { title: 'Rockets-Hosted Meets', id: 'hosted-meets' },
@@ -80,7 +74,6 @@ export const outline: OutlineSection[] = [
   section({
     slug: 'volunteering',
     title: 'Volunteering',
-    blurb: 'How volunteering works, the family commitment, roles and logging your hours.',
     items: [
       { title: 'How Volunteering Works', id: 'how-it-works' },
       { title: 'Family Volunteer Commitment (20 Hours per Season)', id: 'family-commitment' },
@@ -91,7 +84,6 @@ export const outline: OutlineSection[] = [
   section({
     slug: 'about-us',
     title: 'About Us',
-    blurb: 'Our club, our home ice, our coaches and board, club news and our sponsors.',
     items: [
       { title: 'Our Club', id: 'our-club' },
       {
@@ -118,7 +110,6 @@ export const outline: OutlineSection[] = [
   section({
     slug: 'member-resources',
     title: 'Member Resources',
-    blurb: 'Equipment and clothing, documents and forms, and club policies.',
     items: [
       { title: 'Equipment & Clothing', id: 'equipment-clothing' },
       { title: 'Documents & Forms', id: 'documents-forms' },
@@ -137,7 +128,6 @@ export const outline: OutlineSection[] = [
   section({
     slug: 'contact-us',
     title: 'Contact Us',
-    blurb: 'How to reach the club and how to find us at the Richmond Olympic Oval.',
     items: [
       { title: 'Contact Information', id: 'contact-information' },
       { title: 'Richmond Olympic Oval Location & Map', id: 'location-map' },
@@ -199,13 +189,26 @@ export interface MenuLink {
 }
 
 /**
+ * The club's online store on IceReg (our registration system). The Menu's
+ * "Store" item and the store button on Member Resources both use it.
+ *
+ * UPDATE EACH SEASON: IceReg gives every season a new address. The "2627" in
+ * it means 2026-27, so for 2027-28 it becomes "2728". Change the address and
+ * the season below, and nothing else.
+ */
+export const iceRegStore = {
+  href: 'https://icereg.ca/#!/events/rrssc-fw-2627/store',
+  season: '2026-2027',
+};
+
+/**
  * Links in the Menu's secondary area. These pages exist on the site but are not
  * in the outline, so they are listed here rather than under a section.
+ * (Store is not here: it is its own Menu item, see iceRegStore above.)
  */
 export const menuExtraLinks: MenuLink[] = [
   { label: 'Practice Schedule', href: '/practices/' },
   { label: 'News', href: '/news/' },
-  { label: 'Store', href: '/store/' },
 ];
 
 /** Footer links, in order. Section anchors are checked against the outline at build time. */

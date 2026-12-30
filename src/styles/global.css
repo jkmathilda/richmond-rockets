@@ -89,7 +89,6 @@
   --step-2: clamp(2.2rem, 1.95rem + 0.7vw, 2.7rem);
   --step-3: clamp(2.7rem, 2.25rem + 1.25vw, 3.6rem);
   --step-4: clamp(3.4rem, 2.6rem + 2.2vw, 5.2rem);
-  --step-5: clamp(3.8rem, 2.5rem + 3.6vw, 7rem);
 
   /* Text, boxes and pictures all fill the container, so their edges line up.
      Set a width here (such as 68ch) to give running text shorter lines again. */

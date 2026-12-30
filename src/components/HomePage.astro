@@ -1,33 +1,25 @@
 ---
 /**
- * The homepage: banner, the seven section entry points (from src/data/outline.ts),
+ * The homepage: banner, the three "Explore the Club" quick links,
  * the welcome / about text with the affiliation logos,
- * the latest news and the sponsors (from src/data/home.ts).
- * `page` selects which page of the "Rocket News" grid to show (the homepage
- * itself is page 1; /page/2/ and onwards reuse this component).
+ * the three latest news stories and the sponsors (from src/data/home.ts).
  */
+import '@fontsource/barlow-condensed/latin-600.css'; // the banner title's weight
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from './PostCard.astro';
-import Pagination from './Pagination.astro';
 import Sponsors from './Sponsors.astro';
-import { banner, intro, about, newsBackground, sponsorsIntro, sponsorTiers } from '../data/home';
+import { banner, quickLinks, intro, about, newsBackground, sponsorsIntro, sponsorTiers } from '../data/home';
 import { outline } from '../data/outline';
 import { site } from '../data/site';
-import { posts, chunk } from '../utils/content';
+import { posts } from '../utils/content';
 import { checkedHref } from '../utils/links';
 
-interface Props {
-  page?: number;
-}
-
-const { page = 1 } = Astro.props;
-const newsPages = chunk(posts, site.homePostsPerPage);
-const news = newsPages[page - 1] ?? [];
+const news = posts.slice(0, site.homePostsPerPage);
 const buttons = banner.buttons.map((b) => ({ ...b, href: checkedHref(b.href) }));
-const [featured, ...sections] = outline;
+const links = quickLinks.map((l) => ({ ...l, href: checkedHref(l.href) }));
 ---
 
-<BaseLayout title={page > 1 ? `Page ${page} of ${newsPages.length}` : undefined}>
+<BaseLayout>
   <section class="banner on-dark">
     <img
       class="banner-image"
@@ -39,44 +31,37 @@ const [featured, ...sections] = outline;
     />
     <div class="container banner-copy">
       <span class="stripe-mark" aria-hidden="true"></span>
-      <h1 class="display">{banner.title}</h1>
+      <h1 class="display">{banner.title} <span class="banner-subtitle">{banner.subtitle}</span></h1>
       <p class="banner-buttons">
         {buttons.map((b, i) => <a class:list={['button', i === 0 ? 'button--primary' : 'button--ghost']} href={b.href}>{b.label}</a>)}
       </p>
     </div>
   </section>
 
-  <section id="sections" class="entry-points" aria-labelledby="sections-heading">
+  <section id="sections" class="quick-links" aria-labelledby="sections-heading">
     <div class="container">
-      <h2 id="sections-heading" class="visually-hidden">Explore the club</h2>
-      <article class="entry entry--featured">
-        <h3 class="display"><a href={featured.href}>{featured.title}</a></h3>
-        <p class="entry-blurb">{featured.blurb}</p>
-        <ul class="entry-links">
-          {featured.items.map((item) => <li><a href={`${featured.href}#${item.id}`}>{item.title}</a></li>)}
-        </ul>
-      </article>
-      <div class="entry-grid">
+      <span class="stripe-mark" aria-hidden="true"></span>
+      <h2 id="sections-heading" class="section-heading display">Explore the Club</h2>
+      <ul class="quick-grid">
         {
-          sections.map((s) => (
-            <article class="entry">
-              <span class="stripe-mark" aria-hidden="true"></span>
-              <h3 class="display"><a href={s.href}>{s.title}</a></h3>
-              <p class="entry-blurb">{s.blurb}</p>
-              <ul class="entry-links">
-                {s.items.map((item) => (
-                  <li>
-                    <a href={`${s.href}#${item.id}`}>{item.title}</a>
-                  </li>
-                ))}
-              </ul>
-              <a class="entry-more" href={s.href} aria-hidden="true" tabindex="-1">
-                Go to {s.title} <span class="arrow">&rarr;</span>
-              </a>
-            </article>
+          links.map((l) => (
+            <li class="quick-card">
+              <h3 class="display">
+                <a href={l.href}>
+                  {l.label} <span class="arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </h3>
+              <p>{l.text}</p>
+            </li>
           ))
         }
-      </div>
+      </ul>
+      {/* The Menu needs JavaScript; without it, its button leads to this list. */}
+      <noscript>
+        <ul class="all-sections">
+          {outline.map((s) => <li><a href={s.href}>{s.title}</a></li>)}
+        </ul>
+      </noscript>
     </div>
   </section>
 
@@ -122,7 +107,9 @@ const [featured, ...sections] = outline;
       <div class="news-grid">
         {news.map((post) => <PostCard post={post} />)}
       </div>
-      <Pagination current={page} total={newsPages.length} baseUrl="/" />
+      <p class="news-more">
+        <a class="button button--ghost" href="/news/">View All News <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      </p>
     </div>
   </section>
 
@@ -174,16 +161,9 @@ const [featured, ...sections] = outline;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center 70%;
-  }
-
-  .banner::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background:
-      linear-gradient(to top, rgba(10, 37, 64, 0.88) 0%, rgba(10, 37, 64, 0.45) 45%, rgba(10, 37, 64, 0.05) 75%),
-      linear-gradient(to right, rgba(10, 37, 64, 0.55) 0%, rgba(10, 37, 64, 0) 60%);
+    /* As high as it goes while the helmets stay in view, so the skaters are above
+       the heading. Made for this photo: for another one, start from "center". */
+    object-position: center max(100%, 90px - 29.7vw);
   }
 
   .banner-copy {
@@ -193,13 +173,48 @@ const [featured, ...sections] = outline;
     padding-block: var(--space-xl) calc(var(--space-xl) + clamp(24px, 5vw, 64px));
   }
 
+  /* Dark shade behind the heading and buttons only: it moves with the text and
+     fades out above and to the sides, so the rest of the photo stays bright. */
+  .banner-copy::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 0 -400px;
+    background: linear-gradient(
+      rgba(10, 37, 64, 0) 10px,
+      rgba(10, 37, 64, 0.3) 45px,
+      rgba(10, 37, 64, 0.65) 100px,
+      rgba(10, 37, 64, 0.88) 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      rgba(0, 0, 0, 0.15) 100px,
+      rgba(0, 0, 0, 0.5) 200px,
+      rgba(0, 0, 0, 0.85) 300px,
+      #000 400px 1050px,
+      rgba(0, 0, 0, 0.8) 1190px,
+      rgba(0, 0, 0, 0.4) 1360px,
+      rgba(0, 0, 0, 0.1) 1500px,
+      transparent 1600px
+    );
+  }
+
   .banner h1 {
-    max-width: 13em;
     color: #fff;
-    font-size: var(--step-5);
+    font-style: normal; /* upright and a little lighter; the other headings are bold and slanted */
+    font-weight: 600;
+    font-size: clamp(2.5rem, 8.1vw, 7rem); /* stays on one line, on phones too */
     line-height: 0.95;
     text-transform: uppercase;
     text-shadow: 0 2px 24px rgba(10, 37, 64, 0.45);
+  }
+
+  .banner-subtitle {
+    display: block;
+    margin-top: 0.25em;
+    font-size: 0.52em;
+    line-height: 1;
   }
 
   .banner-buttons {
@@ -215,19 +230,27 @@ const [featured, ...sections] = outline;
     font-size: 2rem;
   }
 
-  /* ---------- Section entry points ---------- */
-  .entry-points {
+  /* ---------- Explore the Club: quick links ---------- */
+  .quick-links {
     margin-top: calc(-1 * clamp(24px, 5vw, 64px));
     padding: calc(var(--space-xl) + clamp(24px, 5vw, 64px)) 0 var(--space-section);
     background-color: var(--color-surface-alt);
   }
 
-  .entry {
+  .quick-links .section-heading {
+    color: var(--navy-900);
+  }
+
+  .quick-grid {
+    display: grid;
+    gap: var(--space-m);
+  }
+
+  .quick-card {
     position: relative;
-    display: flex;
-    flex-direction: column;
-    padding: var(--space-m) var(--space-m) var(--space-m);
+    padding: var(--space-m);
     border: 1px solid var(--color-border);
+    border-top: 4px solid var(--blue-500);
     border-radius: var(--radius-l);
     background-color: #fff;
     box-shadow: var(--shadow-s);
@@ -237,188 +260,59 @@ const [featured, ...sections] = outline;
       border-color var(--duration) ease;
   }
 
-  .entry:hover {
-    border-color: var(--blue-100);
+  .quick-card:hover {
+    border-top-color: var(--red-500);
     box-shadow: var(--shadow-m);
     transform: translateY(-2px);
   }
 
-  .entry .stripe-mark {
-    width: 40px;
-    height: 6px;
-    margin-bottom: var(--space-xs);
-  }
-
-  .entry h3 {
+  .quick-card h3 {
     font-size: var(--step-3);
   }
 
-  .entry h3 a {
+  .quick-card a {
     color: var(--navy-900);
   }
 
-  .entry h3 a:hover {
+  .quick-card:hover a {
     color: var(--blue-700);
   }
 
-  .entry-blurb {
+  .quick-card .arrow {
+    color: var(--red-600);
+  }
+
+  .quick-card:hover .arrow {
+    transform: translateX(3px);
+  }
+
+  /* The whole card is clickable through its one link. */
+  .quick-card a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .quick-card a:focus-visible {
+    outline: none;
+  }
+
+  .quick-card:has(a:focus-visible) {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+
+  .quick-card p {
     margin-top: var(--space-2xs);
     color: var(--color-text-muted);
   }
 
-  .entry-links {
-    margin-top: var(--space-s);
-    padding-top: var(--space-xs);
-    border-top: 1px solid var(--ink-150);
-    font-size: 1.55rem;
-  }
-
-  .entry-links li {
-    padding: 3px 0;
-  }
-
-  .entry-links a {
-    display: inline-flex;
-    gap: 8px;
-    color: var(--color-text);
-    font-weight: 500;
-  }
-
-  .entry-links a::before {
-    content: '';
-    flex: none;
-    width: 7px;
-    height: 7px;
-    margin-top: 0.62em;
-    border-top: 2px solid var(--blue-500);
-    border-right: 2px solid var(--blue-500);
-    transform: rotate(45deg);
-  }
-
-  .entry-links a:hover {
-    color: var(--blue-700);
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-  }
-
-  .entry-more {
-    margin-top: auto;
-    padding-top: var(--space-m);
-    color: var(--red-600);
-    font-family: var(--font-display);
-    font-size: 1.8rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
-
-  .entry-more:hover {
-    color: var(--red-700);
-  }
-
-  /* The first section (Try Speed Skating) is the big blue welcome card. */
-  .entry--featured {
-    margin-bottom: var(--space-m);
-    padding: clamp(2.4rem, 1.6rem + 2.4vw, 4.4rem);
-    overflow: hidden;
-    border: 0;
-    background: linear-gradient(120deg, var(--blue-600) 0%, var(--navy-800) 100%);
-    box-shadow: var(--shadow-m);
-    color: #fff;
-    isolation: isolate;
-  }
-
-  .entry--featured:hover {
-    transform: none;
-  }
-
-  /* A short-track oval drawn behind the text. */
-  .entry--featured::before,
-  .entry--featured::after {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    top: 50%;
-    right: -80px;
-    width: 520px;
-    height: 230px;
-    border: 2px solid rgba(255, 255, 255, 0.22);
-    border-radius: 999px;
-    transform: translateY(-50%) rotate(-8deg);
-    pointer-events: none;
-  }
-
-  .entry--featured::after {
-    right: -50px;
-    width: 460px;
-    height: 170px;
-    border-color: rgba(232, 37, 44, 0.55);
-  }
-
-  .entry--featured h3 {
-    font-size: var(--step-4);
-    text-transform: uppercase;
-  }
-
-  .entry--featured h3 a,
-  .entry--featured h3 a:hover {
-    color: #fff;
-  }
-
-  .entry--featured .entry-blurb {
-    max-width: 40em;
-    margin-top: var(--space-xs);
-    color: rgba(255, 255, 255, 0.92);
-    font-size: var(--step-0);
-  }
-
-  .entry--featured .entry-links {
+  .all-sections {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-top: var(--space-m);
-    padding-top: 0;
-    border-top: 0;
-  }
-
-  .entry--featured .entry-links li {
-    padding: 0;
-  }
-
-  .entry--featured .entry-links a {
-    align-items: center;
-    min-height: 40px;
-    padding: 6px 16px;
-    border-radius: var(--radius-pill);
-    background-color: rgba(255, 255, 255, 0.12);
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
-    color: #fff;
+    gap: var(--space-xs) var(--space-m);
+    margin-top: var(--space-l);
     font-weight: 600;
-    transition: background-color var(--duration) ease;
-  }
-
-  .entry--featured .entry-links a::before {
-    margin-top: 0;
-    border-color: var(--red-100);
-  }
-
-  .entry--featured .entry-links a:hover {
-    background-color: #fff;
-    color: var(--navy-900);
-    text-decoration: none;
-  }
-
-  .entry--featured .entry-links a:hover::before {
-    border-color: var(--red-600);
-  }
-
-  .entry--featured :focus-visible {
-    outline-color: var(--color-focus-on-dark);
-  }
-
-  .entry-grid {
-    display: grid;
-    gap: var(--space-m);
   }
 
   /* ---------- Welcome / about ---------- */
@@ -516,8 +410,8 @@ const [featured, ...sections] = outline;
     align-items: stretch;
   }
 
-  .news :global(.pagination) {
-    margin-top: var(--space-xl);
+  .news-more {
+    margin-top: var(--space-l);
   }
 
   /* ---------- Sponsors heading (red band) ---------- */
@@ -546,15 +440,9 @@ const [featured, ...sections] = outline;
     text-underline-offset: 0.2em;
   }
 
-  @media (min-width: 560px) {
+  @media (min-width: 700px) {
     .news-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (min-width: 641px) {
-    .entry-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 
@@ -566,13 +454,7 @@ const [featured, ...sections] = outline;
   }
 
   @media (min-width: 900px) {
-    .news-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-
-  @media (min-width: 960px) {
-    .entry-grid {
+    .quick-grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
@@ -583,20 +465,17 @@ const [featured, ...sections] = outline;
       height: 76vh;
     }
 
+    /* The text fills the width here, so the photo sits higher and fades out behind
+       the buttons: that keeps the skaters above the heading. */
     .banner-image {
-      object-position: 62% 70%;
+      height: 72%;
+      object-position: 68% 100%;
+      mask-image: linear-gradient(#000 70%, transparent);
     }
 
+    /* One button per line. */
     .banner-buttons .button {
-      flex: 1 1 auto;
-    }
-
-    .entry--featured::before {
-      right: -260px;
-    }
-
-    .entry--featured::after {
-      right: -230px;
+      flex: 1 1 100%;
     }
   }
 </style>

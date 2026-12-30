@@ -1,17 +1,13 @@
 ---
-/** /page/2/, /page/3/ ... : the homepage showing older pages of the news grid. */
-import HomePage from '../../components/HomePage.astro';
-import { site } from '../../data/site';
+/** /page/2/, /page/3/ ... : old homepage addresses with older news. They now lead to /news/. */
 import { posts, chunk } from '../../utils/content';
 
+// The old homepage showed 9 posts per page.
 export function getStaticPaths() {
-  return chunk(posts, site.homePostsPerPage)
-    .map((_, i) => i + 1)
-    .filter((n) => n > 1)
-    .map((n) => ({ params: { page: String(n) }, props: { page: n } }));
+  return chunk(posts, 9)
+    .slice(1)
+    .map((_, i) => ({ params: { page: String(i + 2) } }));
 }
 
-const { page } = Astro.props;
+return Astro.redirect('/news/', 301);
 ---
-
-<HomePage page={page} />

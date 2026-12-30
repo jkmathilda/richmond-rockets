@@ -14,7 +14,7 @@ import OutlineSection from '../../components/OutlineSection.astro';
 import LegacyContent from '../../components/LegacyContent.astro';
 import LegacyLink from '../../components/LegacyLink.astro';
 import RelatedList from '../../components/RelatedList.astro';
-import { outlineHref } from '../../data/outline';
+import { outlineHref, iceRegStore } from '../../data/outline';
 import { legacyHref, assetHref, checkedHref } from '../../utils/links';
 
 interface Doc {
@@ -208,7 +208,7 @@ const covidDocs: Doc[] = [
       and safety equipment in our online store on IceReg, our registration system.
     </p>
     <p>
-      <a class="button" href={checkedHref('https://icereg.ca/#!/events/rrssc-fw-2627/store')}>Richmond Rockets 2026-2027 Online Store</a>
+      <a class="button" href={iceRegStore.href}>Richmond Rockets {iceRegStore.season} Online Store</a>
     </p>
     <ul class="doc-list">
       <li><a href={checkedHref('/store/')}>Store</a> <span>(store information and club merchandise)</span></li>

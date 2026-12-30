@@ -263,4 +263,12 @@ import SiteMenu from './SiteMenu.astro';
       padding: 0 14px 0 12px;
     }
   }
+
+  /* The smallest phones: a tighter Menu button, so the bar fits the screen. */
+  @media (max-width: 339px) {
+    .menu-button {
+      margin-left: 0;
+      padding-inline: 8px;
+    }
+  }
 </style>

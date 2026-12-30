@@ -17,7 +17,7 @@ export const site = {
   description:
     'The Richmond Rockets is a short track speed skating club based in Richmond, BC, Canada.',
   /**
-   * Club logo ("Orbit"). Source files are in design/logos/v4/ (older logos: v4/previous/ and v3/).
+   * Club logo ("Orbit"). Source files are in design/logos/v4/ (older logos: v4/previous/ and v3/; unused idea: v5/).
    * `logo` is the sideways version used in the header; `logoReverse` is the
    * same for dark backgrounds (the Menu); `logoStacked` is the tall version.
    */
@@ -28,8 +28,8 @@ export const site = {
   shareImage: '/logo/share.png',
   /** How many posts per page on /news/ and category lists. */
   postsPerPage: 10,
-  /** How many posts per page in the "Rocket News" grid on the homepage. */
-  homePostsPerPage: 9,
+  /** How many of the latest posts to show under "Rocket News" on the homepage. */
+  homePostsPerPage: 3,
 };
 
 /** Icons at the top right of the header, in this order (before the Menu button). */

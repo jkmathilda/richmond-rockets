@@ -1,7 +1,7 @@
 ---
 /** Small inline SVG icons, so the site needs no icon font. */
 interface Props {
-  name: 'facebook' | 'instagram' | 'clock' | 'folder' | 'chevron' | 'menu' | 'close';
+  name: 'facebook' | 'instagram' | 'clock' | 'folder' | 'chevron' | 'menu' | 'close' | 'external';
 }
 
 const paths: Record<Props['name'], string> = {
@@ -15,6 +15,7 @@ const paths: Record<Props['name'], string> = {
     'M21 7h-8.600l-2-2.500H3A1.500 1.500 0 001.500 6v12A1.500 1.500 0 003 19.500h15.500l4-8.500V8.500A1.500 1.500 0 0021 7zM3.500 6.500h6l2 2.500H20.500v1.500H7l-3.500 6.800V6.500zm13.800 11H5.200l2.900-5.500h11.800l-2.600 5.500z',
   chevron: 'M5.500 8.300L12 14.800l6.500-6.500 1.800 1.700L12 18.300 3.700 10l1.800-1.700z',
   menu: 'M3 5.500h18v2.200H3V5.500zm0 5.400h18v2.200H3v-2.200zm0 5.400h18v2.200H3v-2.200z',
+  external: 'M13.500 3v2.200h3.700l-7.800 7.800 1.600 1.600 7.800-7.800v3.700H21V3h-7.500zM5.200 5.500h5.300v2.200H5.200v11.100h11.100v-3.100h2.200v5.300H3V5.500h2.200z',
   close: 'M6.400 4.800L12 10.400l5.600-5.600 1.600 1.600L13.600 12l5.600 5.600-1.600 1.600L12 13.600l-5.600 5.600-1.600-1.600L10.400 12 4.800 6.400l1.600-1.600z',
 };
 

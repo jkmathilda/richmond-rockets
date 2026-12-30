@@ -3,6 +3,7 @@
  *
  *   Barlow Condensed 700 + 700 italic   headings, buttons, labels  (@fontsource/barlow-condensed,
  *                                        imported in BaseLayout.astro: latin-700.css, latin-700-italic.css)
+ *   Barlow Condensed 600                the homepage banner title   (imported in HomePage.astro)
  *   Figtree (variable 300-900)          body text                   (@fontsource-variable/figtree, below)
  *
  * Only the latin subset is loaded. font-display: swap shows text in the
