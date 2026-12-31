@@ -24,7 +24,7 @@ import { isPreview } from '../../club/store';
       </div>
       <div class="adm-field">
         <label for="login-password">Password</label>
-        <input class="adm-input" id="login-password" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required />
+        <input class="adm-input" id="login-password" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" aria-describedby="login-error" required />
         <label class="adm-show"><input type="checkbox" id="login-show" /> Show password</label>
       </div>
       <p class="adm-error" id="login-error" role="alert"></p>

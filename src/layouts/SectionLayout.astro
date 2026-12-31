@@ -121,9 +121,10 @@ if (problems.length) {
       links.forEach((a, id) => {
         if (current && id === current.id) {
           a.setAttribute('aria-current', 'location');
-          // Keep the active link in view in the horizontal bar on phones.
+          // Keep the active link in view in the horizontal bar on phones,
+          // but do not move a link away while it has the keyboard focus.
           const bar = a.closest('ul');
-          if (bar && bar.scrollWidth > bar.clientWidth) {
+          if (bar && bar.scrollWidth > bar.clientWidth && !bar.querySelector(':focus-visible')) {
             bar.scrollTo({ left: a.offsetLeft - 16, behavior: 'smooth' });
           }
         } else {
@@ -132,8 +133,8 @@ if (problems.length) {
       });
     };
 
-    // Start below the header, which stays at the top of the screen (0 when it scrolls away).
-    const headerHeight = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    // Start below everything that stays at the top of the screen.
+    const stickyHeight = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
     const observer = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
@@ -142,9 +143,12 @@ if (problems.length) {
         }
         update();
       },
-      { rootMargin: `-${headerHeight + 80}px 0px -50% 0px` },
+      { rootMargin: `-${stickyHeight + 80}px 0px -50% 0px` },
     );
     sections.forEach((s) => observer.observe(s));
+
+    // The horizontal bar on phones: show the whole link that has the keyboard focus.
+    nav.addEventListener('focusin', (e) => (e.target as Element).scrollIntoView({ block: 'nearest', inline: 'nearest' }));
   }
 </script>
 
@@ -182,6 +186,18 @@ if (problems.length) {
     backdrop-filter: blur(8px);
   }
 
+  /* Links and fields reached with the keyboard stop below the bar, not behind it. */
+  @media (max-width: 959px) {
+    :global(html:has(.section-nav)) {
+      scroll-padding-top: calc(var(--header-height) + 62px);
+    }
+
+    /* The bar's own links are already in view: the page must not move for them. */
+    .section-nav a {
+      scroll-margin-top: -62px;
+    }
+  }
+
   .section-nav-title,
   .section-nav-sub {
     display: none;
@@ -192,6 +208,7 @@ if (problems.length) {
     gap: 8px;
     padding: 10px var(--gutter);
     overflow-x: auto;
+    scroll-padding-inline: var(--gutter);
     scrollbar-width: none;
   }
 
@@ -238,7 +255,7 @@ if (problems.length) {
   }
 
   .section-body :global(.outline-section) {
-    scroll-margin-top: 76px;
+    scroll-margin-top: 14px;
   }
 
   /* Sections are separated by a hairline and plenty of air. */

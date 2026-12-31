@@ -69,7 +69,7 @@ function dayNote(date: string): string {
 
 function drawDates(): void {
   byId('dates').replaceChildren(...model.dates.map((d, i) => {
-    const note = el('p', { class: 'adm-sub' }, dayNote(d.value));
+    const note = el('p', { class: 'adm-sub', role: 'status' }, dayNote(d.value));
     return el('li', { class: 'adm-date' },
       form.field(`${d.key}:date`, `Day ${i + 1}`, { type: 'date', value: d.value, set: (v) => { d.value = v; note.textContent = dayNote(v); } }),
       note,
@@ -97,7 +97,7 @@ function drawPeriods(): void {
     const name = `period ${i + 1}`;
     const act = (label: string, action: string, disabled: boolean, run: () => void) =>
       rowButton(label, name, run, { 'data-of': p.id, 'data-do': action, disabled });
-    const shift = (by: -1 | 1, action: string) => () => { moveItem(model.periods, i, by); drawPeriods(); changed(); refocus(p.id, action); };
+    const shift = (by: -1 | 1, action: string) => () => { moveItem(model.periods, i, by); drawPeriods(); changed(); refocus(p.id, action); say(`Moved to position ${i + by + 1} of ${model.periods.length}.`); };
     return el('li', { class: 'adm-card adm-period' },
       el('fieldset', {},
         el('legend', { class: 'visually-hidden' }, `Period ${i + 1}`),
@@ -130,8 +130,9 @@ function drawPeriods(): void {
 function drawRow(p: (typeof model.periods)[number], row: { key: string; value: ScheduleRow }, r: number): HTMLElement {
   const v = row.value;
   const name = `group row ${r + 1}`;
-  const shift = (by: -1 | 1, action: string) => () => { moveItem(p.rows, r, by); drawPeriods(); changed(); refocus(row.key, action); };
-  return el('li', { class: 'adm-block' },
+  const shift = (by: -1 | 1, action: string) => () => { moveItem(p.rows, r, by); drawPeriods(); changed(); refocus(row.key, action); say(`Moved to position ${r + by + 1} of ${p.rows.length}.`); };
+  return el('li', { class: 'adm-block' }, el('fieldset', {},
+    el('legend', { class: 'visually-hidden' }, `Group row ${r + 1}`),
     el('div', { class: 'adm-block-bar' },
       el('span', { class: 'adm-block-name', 'aria-hidden': 'true' }, `Group row ${r + 1}`),
       rowButton('Move up', name, shift(-1, 'up'), { 'data-of': row.key, 'data-do': 'up', disabled: r === 0 }),
@@ -147,7 +148,7 @@ function drawRow(p: (typeof model.periods)[number], row: { key: string; value: S
       }, { 'data-of': row.key, 'data-do': 'remove' })),
     form.field(`${row.key}:group`, 'Group', { value: v.group, set: (x) => (v.group = x) }),
     el('div', { class: 'adm-days' }, days.map(([day, label]) =>
-      form.field(`${row.key}:${day}`, label, { type: 'textarea', rows: 4, value: v[day], set: (x) => (v[day] = x) }))));
+      form.field(`${row.key}:${day}`, label, { type: 'textarea', rows: 4, value: v[day], set: (x) => (v[day] = x) })))));
 }
 
 byId('add-period').addEventListener('click', () => {

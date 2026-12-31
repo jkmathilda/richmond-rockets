@@ -216,6 +216,12 @@ b {
   border-radius: 2px;
 }
 
+/* Chrome does not count the parts of a date or time field as :focus-visible. */
+input:is([type='date'], [type='time']):focus {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
 img {
   max-width: 100%;
   height: auto;

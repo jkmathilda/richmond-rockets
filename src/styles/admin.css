@@ -789,6 +789,12 @@ textarea.adm-input {
   padding: 8px 9px;
 }
 
+/* The preview box itself scrolls, also with the keyboard. */
+.adm-preview-frame .adm-schedule table {
+  min-width: min-content;
+  overflow: visible;
+}
+
 .adm-schedule caption {
   padding: 8px 0;
 }

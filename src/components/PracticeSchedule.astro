@@ -8,6 +8,12 @@
 import { schedule } from '../data/schedule';
 import { formatDate } from '../admin/format';
 
+interface Props {
+  /** The season is a heading of this level. */
+  heading?: 'h2' | 'h3';
+}
+
+const { heading: Heading = 'h3' } = Astro.props;
 const notes = schedule.notes.split(/\n\s*\n/);
 ---
 
@@ -17,7 +23,7 @@ const notes = schedule.notes.split(/\n\s*\n/);
   </p>
   <div data-schedule>
     <div class="entry-content rr-schedule">
-      <h3>{schedule.season}</h3>
+      <Heading>{schedule.season}</Heading>
       {
         schedule.noRunDates.length > 0 && (
           <p class="rr-schedule-off"><strong>No practice: </strong>{schedule.noRunDates.map((d) => formatDate(d)).join('; ')}</p>
@@ -53,7 +59,7 @@ const notes = schedule.notes.split(/\n\s*\n/);
   const edited = await editedSchedule();
   if (edited) {
     document.querySelectorAll<HTMLElement>('.practice-schedule').forEach((box) => {
-      box.querySelector('[data-schedule]')!.replaceChildren(drawSchedule(edited));
+      box.querySelector('[data-schedule]')!.replaceChildren(drawSchedule(edited, box.querySelector('h2') ? 'h2' : 'h3'));
       box.querySelector<HTMLElement>('[data-edited]')!.hidden = false;
     });
   }

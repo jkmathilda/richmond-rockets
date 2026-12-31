@@ -8,6 +8,13 @@ import { isPreview } from '../club/store';
 import { skatingLevels } from '../club/types';
 import { assetHref } from '../utils/links';
 import '../styles/volunteer.css';
+
+interface Props {
+  /** Level of the form's headings for screen readers; the look stays the same. */
+  headingLevel?: 2 | 3;
+}
+
+const { headingLevel = 3 } = Astro.props;
 ---
 
 <div class="intake">
@@ -28,8 +35,8 @@ import '../styles/volunteer.css';
 
   <form id="in-form" class="su-form" novalidate aria-labelledby="in-form-title" hidden>
     <div>
-      <h3 id="in-form-title">Skater Intake Form</h3>
-      <p>Fill in one form for each skater, to be placed on our waitlist.</p>
+      <h3 id="in-form-title" aria-level={headingLevel}>Skater Intake Form</h3>
+      <p>Fill in one form for each skater, to be placed on our waitlist. Please answer everything that is not marked optional.</p>
     </div>
 
     <div class="su-pair">
@@ -120,7 +127,7 @@ import '../styles/volunteer.css';
 
   <section id="in-done" class="su-done" aria-labelledby="in-done-title" hidden>
     <p class="su-done-status">Form complete</p>
-    <h3 id="in-done-title" tabindex="-1"></h3>
+    <h3 id="in-done-title" tabindex="-1" aria-level={headingLevel}></h3>
     {
       isPreview && (
         <p>

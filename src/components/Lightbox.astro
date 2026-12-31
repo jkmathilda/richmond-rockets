@@ -48,7 +48,7 @@
     dialog.setAttribute('aria-label', 'Photo viewer');
     dialog.innerHTML = `
       <button type="button" class="rr-lightbox-close" aria-label="Close">&times;</button>
-      <figure>
+      <figure aria-live="polite">
         <img alt="" />
         <figcaption></figcaption>
       </figure>
@@ -92,7 +92,7 @@
     index = (i + slides.length) % slides.length;
     const link = slides[index];
     image.src = link.href;
-    image.alt = captionOf(link);
+    image.alt = link.querySelector('img')?.alt.trim() || `Photo ${index + 1}`;
     caption.textContent = captionOf(link);
     caption.hidden = caption.textContent === '';
     counter.textContent = slides.length > 1 ? `${index + 1} / ${slides.length}` : '';

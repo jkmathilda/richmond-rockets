@@ -22,8 +22,14 @@
  *   - a paragraph that is all bold and also coloured or enlarged becomes a heading;
  *   - pictures big enough to fill the column get .rr-img-full.
  *
- * No text, link, image or embed is ever dropped.
+ * For screen readers and keyboards (nothing here changes the look):
+ *   - pictures, picture links and frames without a name get one (imageAlt.ts);
+ *   - a first table row of labels becomes real heading cells;
+ *   - each table sits in a .rr-table box that can be scrolled with the keyboard.
+ *
+ * No text, image or embed is ever dropped, nor any link that has something in it.
  */
+import { frameTitle, imageAlt } from './imageAlt';
 
 interface Tag {
   type: 'open' | 'close';
@@ -224,7 +230,7 @@ function prune(tokens: Token[]): Token[] {
     }
     if (t.attrs.has('id')) return;
     const block = t.name === 'p' || t.name === 'li' || HEADING.test(t.name);
-    const text = /^(strong|b|em|i|u|span)$/.test(t.name) && !t.attrs.has('class');
+    const text = /^(strong|b|em|i|u|span|a)$/.test(t.name) && !t.attrs.has('class') && !t.attrs.has('name');
     if (!block && !text && t.name !== 'div') return;
     const content = inner(tokens, i);
     const empty = content.every((c) => (c.type === 'text' ? isBlank(c.raw) : c.name === 'br'));
@@ -322,6 +328,86 @@ function markImages(tokens: Token[]) {
   }
 }
 
+/** The words between an opening tag and its closing tag, still HTML-escaped. */
+function textOf(tokens: Token[], t: Tag): string {
+  const words = inner(tokens, tokens.indexOf(t)).map((c) => (c.type === 'text' && !/^<(!--|script)/i.test(c.raw) ? c.raw : ' '));
+  return words.join('').replace(/(\s|&nbsp;)+/g, ' ').trim();
+}
+
+const toAttr = (text: string) => text.replaceAll('"', '&quot;');
+
+/** Describes pictures and frames, and names the links that hold nothing but an undescribed picture. */
+function nameMedia(tokens: Token[]) {
+  const unnamed: { link: Tag; caption: string }[] = [];
+  tokens.forEach((t, i) => {
+    if (!isOpen(t)) return;
+    if (t.name === 'iframe' && !t.attrs.get('title')) setAttr(t, 'title', frameTitle(t.attrs.get('src') ?? ''));
+    if (t.name === 'img') {
+      if (!t.attrs.get('alt')) setAttr(t, 'alt', toAttr(imageAlt(t.attrs.get('src') ?? '') ?? ''));
+      // Points at the caption next to it, which is read out anyway.
+      if (!t.attrs.get('alt') && t.attrs.has('aria-describedby')) setAttr(t, 'aria-describedby', null);
+    }
+    if (t.name !== 'a' || !t.partner || t.attrs.get('aria-label') || t.attrs.get('title')) return;
+    const images = inner(tokens, i).filter((c): c is Tag => isOpen(c) && c.name === 'img');
+    if (images.length === 0 || textOf(tokens, t)) return;
+    if (images.some((img) => img.attrs.get('alt') || imageAlt(img.attrs.get('src') ?? ''))) return;
+    const isBox = (c: Token): c is Tag =>
+      isOpen(c) && (c.name === 'figure' || /\bwp-caption\b(?!-)/.test(c.attrs.get('class') ?? ''));
+    const box = tokens.slice(0, i).findLast((c): c is Tag => isBox(c) && tokens.indexOf(c.partner!) > i);
+    const caption =
+      box &&
+      inner(tokens, tokens.indexOf(box)).find(
+        (c): c is Tag => isOpen(c) && (c.name === 'figcaption' || /\bwp-caption-text\b/.test(c.attrs.get('class') ?? '')),
+      );
+    unnamed.push({ link: t, caption: caption?.partner ? textOf(tokens, caption) : '' });
+  });
+
+  const photos = unnamed.filter(({ link, caption }) => !caption && isImageFile(link));
+  for (const { link, caption } of unnamed) {
+    const number = photos.length > 1 ? ` ${photos.findIndex((p) => p.link === link) + 1}` : '';
+    const name = !isImageFile(link)
+      ? caption || (link.attrs.get('href') ?? '').replace(/^https?:\/\/(www\.)?|\/$/g, '')
+      : caption
+        ? `View photo larger: ${caption}`
+        : `View photo${number} larger`;
+    setAttr(link, 'aria-label', toAttr(name));
+  }
+}
+
+const isImageFile = (link: Tag) => /\.(jpe?g|png|gif|webp)$/i.test(link.attrs.get('href') ?? '');
+
+/** Gives tables heading cells and a box that scrolls, named after the heading above or the column labels. */
+function wrapTables(tokens: Token[]): Token[] {
+  const before = new Map<Token, Token>();
+  const after = new Map<Token, Token>();
+  let heading = '';
+  let tableEnd: Tag | undefined;
+  tokens.forEach((t, i) => {
+    if (t === tableEnd) tableEnd = undefined;
+    if (!isOpen(t) || !t.partner || tableEnd) return;
+    if (HEADING.test(t.name)) heading = textOf(tokens, t) || heading;
+    if (t.name !== 'table') return;
+    tableEnd = t.partner;
+    const content = inner(tokens, i);
+    const row = content.find((c): c is Tag => isOpen(c) && c.name === 'tr' && c.partner !== undefined);
+    if (!row) return;
+    const cells = inner(tokens, tokens.indexOf(row)).filter((c): c is Tag => isOpen(c) && /^t[dh]$/.test(c.name));
+    if (!content.some((c) => isOpen(c) && c.name === 'th')) {
+      addClass(row, 'rr-head-row');
+      for (const cell of cells) {
+        if (!cell.partner || !textOf(tokens, cell)) continue;
+        rename(cell, 'th');
+        setAttr(cell, 'scope', 'col');
+      }
+    }
+    const labels = cells.map((cell) => (cell.partner ? textOf(tokens, cell) : '')).filter(Boolean);
+    const name = toAttr(`Table: ${heading || labels.join(', ')}`);
+    before.set(t, { type: 'text', raw: `<div class="rr-table" role="region" aria-label="${name}" tabindex="0">` });
+    after.set(t.partner, { type: 'text', raw: '</div>' });
+  });
+  return tokens.flatMap((t) => [before.get(t), t, after.get(t)].filter((x) => x !== undefined));
+}
+
 export function cleanHtml(html: string, { article = false } = {}): string {
   let tokens = parse(html.replace(/<style\b[\s\S]*?<\/style\s*>/gi, ''));
   pair(tokens);
@@ -346,5 +432,7 @@ export function cleanHtml(html: string, { article = false } = {}): string {
     normaliseHeadings(tokens);
     markImages(tokens);
   }
+  nameMedia(tokens);
+  tokens = wrapTables(tokens);
   return tokens.map(print).join('');
 }

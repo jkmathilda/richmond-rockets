@@ -100,7 +100,7 @@ function edit(stored?: Newsletter): void {
           value: b.src, set: (v) => (b.src = v),
           hint: 'Starts with https:// or, for a picture already on this site, with / (for example /logo/share.png).',
         }),
-        form.field(`${key}:alt`, 'What the picture shows', { value: b.alt, set: (v) => (b.alt = v), hint: 'Read out to people who cannot see it.' }),
+        form.field(`${key}:alt`, 'Picture description', { value: b.alt, set: (v) => (b.alt = v), hint: 'Say in a few words what the picture shows. It is read out to people who cannot see it.' }),
         form.field(`${key}:caption`, 'Caption', { value: b.caption, set: (v) => (b.caption = v), optional: true }),
       ];
     }

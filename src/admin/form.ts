@@ -120,6 +120,7 @@ export class SaveBar {
   }
 
   actions(list: SaveAction[]): void {
+    const used = this.buttons.contains(document.activeElement) ? document.activeElement!.textContent : null;
     this.buttons.replaceChildren(...list.map((a) =>
       el('button', {
         type: 'button',
@@ -130,6 +131,11 @@ export class SaveBar {
           try { await a.run(); } finally { this.busy = false; }
         },
       }, a.label)));
+    // The button that was just used is replaced: keep the keyboard focus here.
+    if (used !== null) {
+      const buttons = [...this.buttons.querySelectorAll('button')];
+      (buttons.find((b) => b.textContent === used) ?? buttons[buttons.length - 1])?.focus();
+    }
   }
 
   refresh(): void {

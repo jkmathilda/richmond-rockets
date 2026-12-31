@@ -22,7 +22,7 @@ import SiteMenu from './SiteMenu.astro';
         {
           headerSocial.map((s) => (
             <li>
-              <a href={s.href} aria-label={s.label} target="_blank" rel="noopener">
+              <a href={s.href} aria-label={`${s.label} (opens in a new tab)`} target="_blank" rel="noopener">
                 <Icon name={s.icon} />
               </a>
             </li>

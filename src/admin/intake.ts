@@ -30,6 +30,14 @@ function focusFilter(): void {
 }
 
 function draw(): void {
+  drawFilters();
+  const list = intakes.filter((x) => filter === 'all' || x.status === filter);
+  byId('list').replaceChildren(list.length
+    ? table('New skaters', ['Skater', 'Skating now', 'Shoe size', 'Contact', 'Status', 'Actions'], list.map(row))
+    : el('p', { class: 'adm-none' }, 'Nobody here.'));
+}
+
+function drawFilters(): void {
   const filters: [typeof filter, string][] = [...statuses, ['all', 'All']];
   byId('filters').replaceChildren(...filters.map(([value, label]) => {
     const n = value === 'all' ? intakes.length : intakes.filter((x) => x.status === value).length;
@@ -42,17 +50,13 @@ function draw(): void {
       },
     }, `${label} (${n})`);
   }));
-  const list = intakes.filter((x) => filter === 'all' || x.status === filter);
-  byId('list').replaceChildren(list.length
-    ? table('New skaters', ['Skater', 'Skating now', 'Shoe size', 'Contact', 'Status', 'Actions'], list.map(row))
-    : el('p', { class: 'adm-none' }, 'Nobody here.'));
 }
 
 function row(x: Intake): HTMLTableRowElement {
   const name = fullName(x);
   const select = el('select', {
     class: 'adm-input', 'aria-label': `Status of ${name}`,
-    onchange: (e: Event) => change(x, (e.target as HTMLSelectElement).value as IntakeStatus),
+    onchange: (e: Event) => change(x, e.target as HTMLSelectElement),
   }, statuses.map(([value, label]) => el('option', { value, selected: value === x.status }, label)));
   return el('tr', {},
     el('th', { scope: 'row' }, name,
@@ -68,16 +72,21 @@ function row(x: Intake): HTMLTableRowElement {
     el('td', {}, el('div', { class: 'adm-acts' }, rowButton('Delete', name, () => remove(x)))));
 }
 
-async function change(x: Intake, status: IntakeStatus): Promise<void> {
+/**
+ * The row stays where it is until a filter is chosen: with the keyboard, each arrow key can
+ * change the status, so the list must not move away in the middle of it.
+ */
+async function change(x: Intake, select: HTMLSelectElement): Promise<void> {
+  const status = select.value as IntakeStatus;
   try {
     await setIntakeStatus(x.id, status);
   } catch {
     say('Not saved: this browser did not accept the change.');
-    draw();
+    select.value = x.status;
     return;
   }
-  await refresh();
-  focusFilter();
+  x.status = status;
+  drawFilters();
   say(`${fullName(x)}: ${intakeStatuses[status]}. No email is sent, so contact them yourself.`);
 }
 

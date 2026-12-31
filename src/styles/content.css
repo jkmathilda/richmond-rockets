@@ -405,6 +405,22 @@
 
 /* ---------- Tables ---------- */
 
+/* cleanHtml puts every table in a .rr-table box, which draws the frame and
+   scrolls sideways (also with the arrow keys) when the table is too wide. */
+.entry-content .rr-table {
+  margin-bottom: var(--space-m);
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background-color: #fff;
+}
+
+.entry-content .rr-table > table {
+  margin-bottom: 0;
+  border: 0;
+  border-radius: 0;
+}
+
 .entry-content table {
   width: 100%;
   max-width: 100%;
@@ -454,8 +470,8 @@
   vertical-align: middle;
 }
 
-/* Old tables without heading cells: treat a first row of labels as the header. */
-.entry-content table:not(:has(th)) > tbody > tr:first-child > td {
+/* Old tables without heading cells: cleanHtml treats the first row as the header. */
+.entry-content .rr-head-row > * {
   background-color: var(--ink-100);
   color: var(--color-heading);
   font-weight: 700;
@@ -481,7 +497,7 @@
   border-bottom: 0;
 }
 
-.entry-content td > :last-child {
+.entry-content :is(td, th) > :last-child {
   margin-bottom: 0;
 }
 
@@ -512,6 +528,11 @@
     display: block;
     width: auto;
     overflow-x: auto;
+  }
+
+  .entry-content .rr-table > table {
+    display: table;
+    max-width: none;
   }
 
   .entry-content :is(td, th):not(:empty) {
